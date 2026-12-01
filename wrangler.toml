@@ -5,3 +5,18 @@ compatibility_date = "2026-01-21"
 [assets]
 directory = "./site"
 binding = "ASSETS"
+
+# Run the Worker before the static-asset router for page requests only.
+# Without this the asset router answers directly and src/index.ts never
+# executes -- which is why Markdown negotiation and the custom 404.html
+# were both inert. Static directories stay on the asset path (cheaper,
+# and they need no Worker logic).
+run_worker_first = [
+  "/*",
+  "!/assets/*",
+  "!/components/*",
+  "!/css/*",
+  "!/fonts/*",
+  "!/js/*",
+  "!/public/*",
+]
