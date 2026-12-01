@@ -1,2 +1,30 @@
+# ahyconsulting.com — robots.txt
+# Canonical host is https://www.ahyconsulting.com (apex redirects to www).
+
+# ---------------------------------------------------------------
+# Content Signals Policy
+# https://contentsignals.org/
+#
+# By accessing this site, you agree to the following content signals:
+#
+#   (a) If a content-signal is set to "yes", you may collect content
+#       for the corresponding purpose.
+#   (b) If a content-signal is set to "no", you may not collect content
+#       for the corresponding purpose.
+#   (c) If no content-signal is set for a purpose, this policy expresses
+#       no preference about that purpose.
+#
+#   search:   building a search index and showing links in results
+#   ai-input: feeding content into an AI answer / RAG system at query
+#             time, with attribution (AI Overviews, ChatGPT, Perplexity)
+#   ai-train: using content to train or fine-tune a generative model
+#
+# We want to be found and cited. We do not license our content for
+# model training.
+# ---------------------------------------------------------------
+
 User-agent: *
-Disallow:
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://www.ahyconsulting.com/sitemap.xml
