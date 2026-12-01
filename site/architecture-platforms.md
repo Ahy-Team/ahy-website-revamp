@@ -1,0 +1,41 @@
+---
+title: Architecture & Platforms Expertise | Ahy Consulting
+description: Explore Ahy Consulting’s approach to building robust digital architectures and scalable platforms. Discover how our technology solutions, integrations, and platform strategies drive seamless user experiences and business growth.
+canonical: https://www.ahyconsulting.com/architecture-platforms
+---
+
+# Architecture Before Platform Selection
+
+Platforms serve the system, not the other way around
+
+Platform decisions are architectural choices that shape scalability, data flow, and embedded intelligence over time.
+
+# Shopify
+
+Speed, simplicity, and operational efficiency
+
+Shopify enables fast time to market and scalable commerce while maintaining operational ease through integrations and modular extensions.
+
+# Hyvä
+
+Performance-led frontend transformation
+
+Hyvä modernizes customer experience with faster performance and reduced frontend complexity without overhauling backend systems.
+
+# React
+
+Modular, component-driven interfaces
+
+React ensures maintainable, high-performance interfaces that evolve seamlessly across channels and integrate cleanly with backend systems.
+
+# React Native
+
+Cross-platform mobile apps with native performance
+
+React Native enables fast development, code reuse across iOS and Android, and near-native performance for building modern mobile applications.
+
+Platforms as architectural choices to ensure flexibility and performance.
+
+## Placeholder Title
+
+Placeholder subtitle

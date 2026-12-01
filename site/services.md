@@ -1,0 +1,98 @@
+---
+title: What We Do | How We Create Value Through Systems
+description: We design and build scalable commerce, AI, and digital systems—focused on outcomes, architecture, and long-term adaptability, not tools.
+canonical: https://www.ahyconsulting.com/services
+---
+
+# AI & Generative Systems
+
+Intelligence designed into core workflows
+
+We design and integrate AI and generative systems that enhance decision-making, automate complex workflows, and unlock new capabilities across products and platforms. Our approach prioritises reliability, explainability, and real-world impact over experimentation.
+
+# Unified & Composable Systems
+
+Flexible, scalable systems for growing businesses
+
+We design and engineer unified systems that simplify complexity, adapt across teams and regions, and evolve with your business. Composable architectures enable faster change, regional flexibility, and long-term resilience, all grounded in real-world implementations.
+
+# Adaptive Systems
+
+Intelligence embedded into systems
+
+We embed intelligence directly into systems to automate decision-heavy workflows, surface actionable insights, and enable continuous learning. The result is systems that adapt, scale, and support smarter business outcomes.
+
+# Design & Experience Engineering
+
+Built for clarity, usability, and scalable growth
+
+We create enterprise-grade design systems and frontend architectures rooted in research, usability, and performance. Our designs and systems remain functional, accessible, and scalable as complexity and intelligence grow.
+
+# Multi-Platform Systems
+
+Intelligence and consistency across every platform
+
+We design applications that deliver seamless, consistent experiences across devices and platforms. Systems are adaptive, intelligent, and built to scale with your business as technology and complexity evolve.
+
+# COMPOSABLE
+
+# UNIFIED
+
+# INTELLIGENT
+
+# SCALABLE
+
+# Adaptive Systems That Grow With You
+
+We design systems that adapt as your business grows, markets shift, and customer expectations change. Composable architectures and intelligent automation create infrastructures that evolve continuously without constant rebuilding.
+
+# System Without Excess Complexity
+
+System decisions for speed, scale, and operations
+
+High-performing systems are designed before they are built. We define clear architecture, flows, and objectives, introducing only what creates real value. This reduces friction, improves reliability, and lets systems scale without constant rework.
+
+## System Orchestration
+
+Coordinated services and data flows that simplify change and reduce complexity across the system.
+
+## Modular Architecture
+
+Independent components designed to evolve and scale without disrupting the whole system.
+
+## Built-in Automation
+
+Automation embedded into workflows to reduce manual load and manage growing complexity.
+
+## Technologies We Work With
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+# Services, Delivered as a System
+
+## Placeholder Title
+
+Placeholder subtitle

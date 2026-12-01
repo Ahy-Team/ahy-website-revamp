@@ -1,0 +1,39 @@
+---
+title: Composable Commerce | Ahy Consulting | Modular & API-First Commerce Solutions
+description: Explore Ahy Consulting's composable commerce solutions, delivering flexible, modular, and API-first architectures that accelerate time-to-market, enhance customer experiences, and integrate best-of-breed commerce components seamlessly.
+canonical: https://www.ahyconsulting.com/composable-commerce
+---
+
+# Composable Commerce
+
+Flexible, modular architectures designed for evolving commerce ecosystems
+
+We design commerce platforms using composable principles, treating capabilities as modular components rather than monolithic systems. This enables continuous evolution, controlled flexibility, and architectures that adapt with business priorities.
+
+## Composable Architecture
+
+Capabilities are designed as flexible building blocks that can be replaced or upgraded without disrupting the broader system, balancing adaptability with governance.
+
+## Headless & Modular Systems
+
+Frontend experiences are separated from backend operations, enabling faster innovation, independent scaling, and safer experimentation across channels.
+
+## Platform Integration
+
+We help organizations select and integrate best-of-breed platforms, ensuring systems remain cohesive, performant, and designed to evolve.
+
+## Operational Flexibility
+
+Architectures adapt across channels, regions, and teams, allowing new touchpoints and workflows without destabilizing existing operations.
+
+## Performance & Scale
+
+Systems are engineered for reliability, high-volume demands, and long-term scalability without repeated replatforming.
+
+## Real-World Delivery
+
+Our composable solutions are grounded in live implementations, proven patterns, and practical outcomes rather than theoretical models.
+
+## Placeholder Title
+
+Placeholder subtitle

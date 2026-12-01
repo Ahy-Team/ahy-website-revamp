@@ -1,0 +1,64 @@
+---
+title: Commerce & AI | Ahy Consulting | AI-Driven Commerce & Intelligent Automation
+description: Discover how Ahy Consulting integrates AI into commerce systems to automate decision-heavy workflows, enhance merchandising, and provide actionable insights—delivering smarter, scalable business outcomes.
+canonical: https://www.ahyconsulting.com/commerce-ai
+---
+
+# Commerce & AI
+
+## Commerce & AI
+
+AI-Driven Commerce ▼
+
+Embed AI to improve merchandising, operations, and decision-making across the commerce ecosystem. Learn More
+
+Workflow Automation ▼
+
+Automate repetitive, high-volume decisions while maintaining human oversight and control. Learn More
+
+Embedded Intelligence ▼
+
+Integrate AI as a core capability connected directly to platforms, workflows, and insights. Learn More
+
+×
+
+### AI-Driven Commerce
+
+We embed AI into commerce systems to support smarter decisions across merchandising, operations, and business insights.
+
+#### Focus Areas
+
+- Improved product discovery and recommendations
+- Demand prediction and pricing optimisation
+- Operational visibility and efficiency
+- Data-driven decision support
+
+×
+
+### Workflow Automation
+
+We automate decision-heavy commerce workflows, reducing manual effort while preserving oversight for critical business decisions.
+
+#### Examples
+
+- Inventory allocation and replenishment
+- Promotion and pricing adjustments
+- Personalised offers
+- High-volume operational decisions
+
+×
+
+### Embedded Intelligence
+
+AI is integrated as a core system capability, ensuring insights, analytics, and recommendations are directly connected to workflows.
+
+#### Outcomes
+
+- Connected data and decision layers
+- Continuously improving systems
+- Predictable and auditable AI behaviour
+- Adaptability as business evolves
+
+## Placeholder Title
+
+Placeholder subtitle
