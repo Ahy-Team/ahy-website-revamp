@@ -5,7 +5,10 @@
 B="${1:-https://www.ahyconsulting.com}"
 CHROME="text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
 pass=0; fail=0
-chk () { if [ "$2" = "$3" ]; then echo "  PASS  $1"; pass=$((pass+1));
+# Compare content types by media type only: Cloudflare omits the
+# "; charset=utf-8" suffix in production that wrangler dev includes.
+norm () { echo "${1%%;*}" | tr -d ' '; }
+chk () { if [ "$(norm "$2")" = "$(norm "$3")" ]; then echo "  PASS  $1"; pass=$((pass+1));
          else echo "  FAIL  $1 -> expected [$2] got [$3]"; fail=$((fail+1)); fi; }
 hdr () { curl -sS -D - -o /dev/null -H "Accept: $2" "$1" | grep -i "^$3" | tr -d '\r' | awk '{print $2}'; }
 
