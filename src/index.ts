@@ -1,6 +1,55 @@
+// -----------------------------
+// AGENT DISCOVERY (Cloudflare Agent Readiness, Level 2)
+// -----------------------------
+// Public URL -> [source file under site/, Content-Type]. Served by the Worker
+// rather than as plain assets because:
+//   * /.well-known/api-catalog has no extension, so the asset router can't
+//     give it the RFC 9727 media type;
+//   * a site/auth.md would also be picked up by Markdown negotiation as the
+//     (non-existent) page /auth.
+const DISCOVERY: Record<string, [string, string]> = {
+  "/.well-known/api-catalog": [
+    "/agent-discovery/api-catalog.json",
+    'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"',
+  ],
+  "/auth.md": ["/agent-discovery/auth.md", "text/markdown; charset=utf-8"],
+};
+
+// Pages with no generated .md (keep in sync with EXCLUDE_PAGES in
+// tools/generate-markdown.py).
+const NO_MARKDOWN = new Set(["/404", "/oldservices"]);
+
+// RFC 8288 Link header for HTML pages: points agents at the machine-readable
+// resources (API catalog, OpenAPI, page index, this page's Markdown).
+function agentLinks(url: URL): string {
+  const o = url.origin;
+  const page = url.pathname === "/" ? "/index" : url.pathname.replace(/\/+$/, "");
+  const links = [
+    `<${o}/.well-known/api-catalog>; rel="api-catalog"`,
+    `<${o}/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json"`,
+    `<${o}/llms.txt>; rel="describedby"; type="text/plain"`,
+  ];
+  if (!NO_MARKDOWN.has(page)) {
+    links.push(`<${o}${page}.md>; rel="alternate"; type="text/markdown"`);
+  }
+  return links.join(", ");
+}
+
 export default {
   async fetch(request: Request, env: any): Promise<Response> {
     const url = new URL(request.url);
+
+    const discovery = DISCOVERY[url.pathname];
+    if (discovery && (request.method === "GET" || request.method === "HEAD")) {
+      const src = await env.ASSETS.fetch(new URL(discovery[0], url.origin).toString());
+      if (src.ok) {
+        const headers = new Headers(src.headers);
+        headers.set("Content-Type", discovery[1]);
+        headers.set("Access-Control-Allow-Origin", "*");
+        headers.set("Link", `<${url.origin}/.well-known/api-catalog>; rel="api-catalog"`);
+        return new Response(request.method === "HEAD" ? null : src.body, { status: 200, headers });
+      }
+    }
 
     const isPreprod = url.hostname === "preprod.ahyconsulting.com";
 
@@ -87,6 +136,7 @@ export default {
         // This URL can also answer in Markdown, so caches must key on Accept.
         res = new Response(res.body, res);
         res.headers.set("Vary", "Accept");
+        res.headers.set("Link", agentLinks(url));
       }
       return res;
     }
@@ -104,6 +154,7 @@ export default {
         // caches must be told to key on it.
         res = new Response(res.body, res);
         res.headers.set("Vary", "Accept");
+        res.headers.set("Link", agentLinks(url));
         return res;
       }
     }

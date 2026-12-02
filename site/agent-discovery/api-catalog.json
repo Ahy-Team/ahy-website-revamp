@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://www.ahyconsulting.com/",
+      "service-desc": [
+        {
+          "href": "https://www.ahyconsulting.com/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.ahyconsulting.com/llms.txt",
+          "type": "text/plain"
+        }
+      ]
+    }
+  ]
+}
