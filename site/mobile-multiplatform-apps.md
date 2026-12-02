@@ -4,7 +4,9 @@ description: Ahy Consulting specializes in mobile and multiplatform app developm
 canonical: https://www.ahyconsulting.com/mobile-multiplatform-apps
 ---
 
-# Mobile & Multiplatform App Development
+# Cross Platform Apps
+
+We build native and cross-platform applications designed to scale with your business. Our systems integrate AI and commerce capabilities to create intelligent, high-performing mobile experiences that solve real-world problems.
 
 We build mobile and cross-platform apps that deliver fast, reliable, and engaging experiences across devices.
 
@@ -26,6 +28,8 @@ Modular, maintainable, future-ready systems
 
 Apps are designed with modular architectures and clean code to allow long-term growth, easy feature updates, and integration of emerging technologies without sacrificing performance or usability.
 
-## Placeholder Title
+## Get in Touch
 
-Placeholder subtitle
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

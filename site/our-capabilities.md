@@ -4,7 +4,9 @@ description: AHY engineering capability in distributed systems, AI runtime integ
 canonical: https://www.ahyconsulting.com/our-capabilities
 ---
 
-# Advanced Systems & AI Infrastructure
+# Systems and AI
+
+We design and operate distributed systems, AI runtime integration, and system orchestration for regulated, high-stakes environments. We build for enterprise teams in banking, healthcare, and education, where downtime is a business failure.
 
 ## Core Capabilities
 
@@ -123,7 +125,5 @@ Engineers operate across multiple time zones under structured delivery protocols
 Ownership
 
 The people who design a system are the same people accountable for how it runs in production.
-
--->
 
 Core Capabilities How We Work Team Depth

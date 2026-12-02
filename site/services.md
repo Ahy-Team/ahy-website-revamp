@@ -4,6 +4,10 @@ description: We design and build scalable commerce, AI, and digital systems—fo
 canonical: https://www.ahyconsulting.com/services
 ---
 
+# What We Do
+
+We design and engineer digital systems that align technology with business intent. By combining strategy, data, and software, we help organizations reduce complexity, make better decisions, and execute change with confidence.
+
 # AI & Generative Systems
 
 Intelligence designed into core workflows
@@ -45,6 +49,8 @@ We design applications that deliver seamless, consistent experiences across devi
 # Adaptive Systems That Grow With You
 
 We design systems that adapt as your business grows, markets shift, and customer expectations change. Composable architectures and intelligent automation create infrastructures that evolve continuously without constant rebuilding.
+
+[Start a Conversation](https://calendly.com/ahyconsulting/book)
 
 # System Without Excess Complexity
 
@@ -93,6 +99,8 @@ Automation embedded into workflows to reduce manual load and manage growing comp
 
 # Services, Delivered as a System
 
-## Placeholder Title
+## Get In Touch
 
-Placeholder subtitle
+We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

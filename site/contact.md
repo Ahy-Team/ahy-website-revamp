@@ -4,7 +4,9 @@ description: Start a conversation about your challenges. We partner with teams d
 canonical: https://www.ahyconsulting.com/contact
 ---
 
-# Contact
+# Contact Us
+
+We work with organizations facing important digital decisions. Whether planning what comes next, rethinking system foundations, or navigating complexity at scale, we help turn uncertainty into clear, actionable direction.
 
 ## Let's Connect and Explore What We Can Build Together
 
@@ -67,5 +69,3 @@ Do you have any ideas or inspiration to share with us?
 By submitting this form, you allow our team to contact you via emails, WhatsApp, or phone.
 
 Submit
-
--->

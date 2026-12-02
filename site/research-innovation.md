@@ -4,6 +4,10 @@ description: Ahy Consulting drives innovation through research and emerging tech
 canonical: https://www.ahyconsulting.com/research-innovation
 ---
 
+# Research Innovation
+
+We drive applied innovation through exploration, prototyping, and emerging technologies. Our focus is on practical R&D that transforms ideas into effective systems, bridging cutting-edge research with business impact.
+
 # How we navigate change
 
 # Exploration & Prototyping
@@ -18,11 +22,11 @@ Our applied research evaluates solutions in real environments, ensuring every in
 
 We test and adapt ideas in real workflows so systems remain effective and scalable as markets and AI evolve.
 
-0% Automation
+100% Automation
 
-0% Microservices
+100% Microservices
 
-0% Engineering
+100% Engineering
 
 We explore, prototype, and apply research to ensure systems are practical, scalable, and future-ready.
 
@@ -38,6 +42,10 @@ We explore, prototype, and apply research to ensure systems are practical, scala
 
 We treat research and innovation as practical, applied disciplines. By prototyping, testing, and exploring new ideas in real-world contexts, we ensure every experiment generates tangible value and guides smarter business decisions.
 
-## Placeholder Title
+[Start a Conversation](https://calendly.com/ahyconsulting/book)
 
-Placeholder subtitle
+## Get in Touch
+
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

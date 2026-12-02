@@ -6,6 +6,8 @@ canonical: https://www.ahyconsulting.com/team
 
 # Our Team
 
+A team built around clarity, accountability and high standards. We turn complex ideas into systems that work in the real world, delivering experiences that are purposeful, reliable, and designed to last. Innovation, for us, is not about novelty, but about raising the quality of outcomes we create.
+
 Our Creative Minds Deliver Bold Ideas And Results That Matter Every Day!
 
 People-driven thinking. Digital solutions that scale.
@@ -34,6 +36,8 @@ Creative Head
 
 Design is more than visuals. It’s about emotion, clarity, and giving users an experience they remember one that feels intuitive, purposeful, and human.
 
-## Placeholder Title
+## Get In Touch
 
-Placeholder subtitle
+We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

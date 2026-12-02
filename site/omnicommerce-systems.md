@@ -4,7 +4,9 @@ description: Explore Ahy Consulting’s OmniCommerce Systems approach—unifying
 canonical: https://www.ahyconsulting.com/omnicommerce-systems
 ---
 
-# OmniCommerce Systems
+# Omni Commerce
+
+We enable brands to unify commerce across all channels, simplifying backend complexity and orchestrating operations. Our systems improve performance, efficiency, and resilience while removing technical friction.
 
 ## Omnicommerce Systems
 
@@ -32,6 +34,8 @@ Simplicity
 
 Backend complexity is organized into clear, modular components, making systems easier to maintain, adapt, and evolve as the business scales.
 
-## Placeholder Title
+## Get in Touch
 
-Placeholder subtitle
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

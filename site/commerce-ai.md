@@ -4,7 +4,9 @@ description: Discover how Ahy Consulting integrates AI into commerce systems to 
 canonical: https://www.ahyconsulting.com/commerce-ai
 ---
 
-# Commerce & AI
+# Commerce AI
+
+We empower brands with AI-driven merchandising, optimized operations, and real-time insights. By automating complex workflows, we reduce manual bottlenecks and enable intelligent, scalable commerce systems.
 
 ## Commerce & AI
 
@@ -59,6 +61,8 @@ AI is integrated as a core system capability, ensuring insights, analytics, and 
 - Predictable and auditable AI behaviour
 - Adaptability as business evolves
 
-## Placeholder Title
+## Get in Touch
 
-Placeholder subtitle
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)
