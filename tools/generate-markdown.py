@@ -206,13 +206,54 @@ def body_of(page_html):
     return m.group(1) if m else page_html
 
 
+# Pages listed under "## Optional" in llms.txt (agents may skip them).
+LLMS_OPTIONAL = {"privacy-policy", "terms-of-use"}
+
+
+def write_llms_txt(index):
+    """site/llms.txt: page index for agents (https://llmstxt.org).
+
+    Linked from the Link header, /openapi.json and the API catalog.
+    """
+    def line(slug, title, desc):
+        name = title.split("|")[0].strip() or slug.replace("-", " ").title()
+        entry = "- [%s](%s/%s.md)" % (name, BASE_URL, slug)
+        return entry + (": " + desc if desc else "")
+
+    main_pages = [i for i in index if i[0] not in LLMS_OPTIONAL]
+    optional = [i for i in index if i[0] in LLMS_OPTIONAL]
+    # Homepage first, then alphabetical.
+    main_pages.sort(key=lambda i: (i[0] != "index", i[0]))
+
+    out = [
+        "# Ahy Consulting",
+        "",
+        "> Commerce and AI systems partner: architecture, engineering and design "
+        "of commerce platforms, AI systems, and web and mobile apps.",
+        "",
+        "Every page is also served as Markdown: request it with "
+        "`Accept: text/markdown`, or use the .md links below. No accounts or "
+        "authentication exist (see %s/auth.md). Contact: %s/contact"
+        % (BASE_URL, BASE_URL),
+        "",
+        "## Pages",
+        "",
+    ]
+    out += [line(*i) for i in main_pages]
+    if optional:
+        out += ["", "## Optional", ""] + [line(*i) for i in optional]
+
+    with open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(out) + "\n")
+
+
 def main():
     pages = sorted(
         f[:-5] for f in os.listdir(SITE)
         if f.endswith(".html") and f[:-5] not in EXCLUDE_PAGES
     )
 
-    rows, problems = [], []
+    rows, problems, index = [], [], []
     for slug in pages:
         with open(os.path.join(SITE, slug + ".html"), encoding="utf-8") as fh:
             raw = fh.read()
@@ -245,6 +286,9 @@ def main():
 
         headings = len(re.findall(r"(?m)^#{1,6} ", body))
         rows.append((slug, len(body.split()), headings))
+        index.append((slug, title, desc))
+
+    write_llms_txt(index)
 
     width = max(len(r[0]) for r in rows)
     print("%-*s  %6s  %s" % (width, "page", "words", "headings"))

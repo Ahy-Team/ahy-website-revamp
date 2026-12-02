@@ -1,0 +1,93 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ahy Consulting website content",
+    "version": "1.0.0",
+    "description": "Read-only, public access to the content of www.ahyconsulting.com. Every page is available as HTML or, when requested with `Accept: text/markdown`, as clean Markdown. No authentication, accounts or API keys exist. The full list of pages is in /llms.txt and /sitemap.xml.",
+    "contact": {
+      "name": "Ahy Consulting",
+      "url": "https://www.ahyconsulting.com/contact",
+      "email": "info@ahyconsulting.com"
+    }
+  },
+  "servers": [{ "url": "https://www.ahyconsulting.com" }],
+  "security": [],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getHomepage",
+        "summary": "Homepage as HTML or Markdown",
+        "parameters": [{ "$ref": "#/components/parameters/Accept" }],
+        "responses": { "200": { "$ref": "#/components/responses/Page" } }
+      }
+    },
+    "/{page}": {
+      "get": {
+        "operationId": "getPage",
+        "summary": "Any public page as HTML or Markdown",
+        "description": "`page` is a page slug such as `about`, `services` or `contact`. Valid slugs are listed in /llms.txt and /sitemap.xml. A Markdown file is also served directly at `/{page}.md`.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+            "example": "about"
+          },
+          { "$ref": "#/components/parameters/Accept" }
+        ],
+        "responses": {
+          "200": { "$ref": "#/components/responses/Page" },
+          "404": {
+            "description": "No such page.",
+            "content": { "text/html": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getPageIndex",
+        "summary": "Index of all pages with short descriptions and Markdown links",
+        "responses": {
+          "200": {
+            "description": "Page index.",
+            "content": { "text/plain": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "/sitemap.xml": {
+      "get": {
+        "operationId": "getSitemap",
+        "summary": "XML sitemap of all public pages",
+        "responses": {
+          "200": {
+            "description": "Sitemap.",
+            "content": { "application/xml": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Accept": {
+        "name": "Accept",
+        "in": "header",
+        "required": false,
+        "description": "Send `text/markdown` to receive the page as Markdown. Anything else returns HTML.",
+        "schema": { "type": "string", "enum": ["text/markdown", "text/html"] }
+      }
+    },
+    "responses": {
+      "Page": {
+        "description": "The page. Responses carry `Vary: Accept`; Markdown responses also carry a `rel=\"canonical\"` Link header pointing to the HTML URL.",
+        "content": {
+          "text/markdown": { "schema": { "type": "string" } },
+          "text/html": { "schema": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

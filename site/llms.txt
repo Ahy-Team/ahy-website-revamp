@@ -1,0 +1,39 @@
+# Ahy Consulting
+
+> Commerce and AI systems partner: architecture, engineering and design of commerce platforms, AI systems, and web and mobile apps.
+
+Every page is also served as Markdown: request it with `Accept: text/markdown`, or use the .md links below. No accounts or authentication exist (see https://www.ahyconsulting.com/auth.md). Contact: https://www.ahyconsulting.com/contact
+
+## Pages
+
+- [Commerce & AI Systems Partner for Impact](https://www.ahyconsulting.com/index.md): Ahy Consulting partners with businesses to design resilient commerce and AI systems—focused on architecture, scale, and long-term outcomes.
+- [Who We Are](https://www.ahyconsulting.com/about.md): Ahy Consulting is a systems partner focused on architecture, AI, and commerce—bringing clarity, judgment, and long-term thinking to complex digital challenges.
+- [Architecture & Platforms Expertise](https://www.ahyconsulting.com/ai-genai-intelligent-systems.md): Explore Ahy Consulting’s approach to building robust digital architectures and scalable platforms. Discover how our technology solutions, integrations, and platform strategies drive seamless user experiences and business growth.
+- [Architecture & Platforms Expertise](https://www.ahyconsulting.com/architecture-platforms.md): Explore Ahy Consulting’s approach to building robust digital architectures and scalable platforms. Discover how our technology solutions, integrations, and platform strategies drive seamless user experiences and business growth.
+- [Careers at Ahy Consulting](https://www.ahyconsulting.com/career.md): Join a workplace that values learning, creativity, and meaningful impact. Discover opportunities to grow your career at Ahy Consulting.
+- [Commerce & AI](https://www.ahyconsulting.com/commerce-ai.md): Discover how Ahy Consulting integrates AI into commerce systems to automate decision-heavy workflows, enhance merchandising, and provide actionable insights—delivering smarter, scalable business outcomes.
+- [Composable Commerce](https://www.ahyconsulting.com/composable-commerce.md): Explore Ahy Consulting's composable commerce solutions, delivering flexible, modular, and API-first architectures that accelerate time-to-market, enhance customer experiences, and integrate best-of-breed commerce components seamlessly.
+- [Contact](https://www.ahyconsulting.com/contact.md): Start a conversation about your challenges. We partner with teams designing complex commerce and AI systems for long-term impact.
+- [Design Systems & Usability](https://www.ahyconsulting.com/design-systems-usability.md): Discover how Ahy Consulting creates intuitive design systems and enhances usability across digital products. Our approach ensures consistent, user-friendly experiences that drive engagement and satisfaction.
+- [Digital Experience Engineering](https://www.ahyconsulting.com/digital-experience-engineering.md): Ahy Consulting delivers digital experience engineering services, creating scalable, high-performance web and mobile solutions. We design robust architectures and optimize digital systems for seamless user experiences and business impact.
+- [How We Think About Systems](https://www.ahyconsulting.com/how-we-think.md): Our perspective on problem framing, architectural trade-offs, AI systems, and design how we think before choosing platforms or tools.
+- [Hyva Themes & Checkout Development for Magento](https://www.ahyconsulting.com/hyva.md): Expert Hyva Themes and Hyva Checkout development for high-performance Magento websites by Ahy Consulting.
+- [Insights & Thought Leadership](https://www.ahyconsulting.com/insights.md): Explore Ahy Consulting’s insights on digital innovation, eCommerce, design, and technology trends. Stay informed with expert articles, case studies, and industry perspectives.
+- [Mobile & Multiplatform App Development](https://www.ahyconsulting.com/mobile-multiplatform-apps.md): Ahy Consulting specializes in mobile and multiplatform app development, creating high-performance native, cross-platform, and progressive web apps. Deliver seamless user experiences on iOS, Android, and web platforms.
+- [OmniCommerce Systems](https://www.ahyconsulting.com/omnicommerce-systems.md): Explore Ahy Consulting’s OmniCommerce Systems approach—unifying commerce across channels, simplifying backend complexity, and delivering scalable, high-performance solutions for businesses at any scale.
+- [Our Approach to Digital & Product Solutions](https://www.ahyconsulting.com/our-approach.md): Discover Ahy Consulting’s structured approach to digital innovation and product development. Learn how our methodology combines strategy, design, and technology to deliver impactful solutions and exceptional user experiences.
+- [Advanced Systems & AI Infrastructure](https://www.ahyconsulting.com/our-capabilities.md): AHY engineering capability in distributed systems, AI runtime integration, control plane architecture, secure identity, and enterprise deployment. Built for reliability and validated under stress before production exposure.
+- [Our Story](https://www.ahyconsulting.com/our-story.md): Discover Ahy Consulting's journey from a technology-focused agency to a long-term partner in commerce and AI systems. Learn how we solve complex business challenges with systems thinking and integrated AI capabilities.
+- [Partners & Ecosystem](https://www.ahyconsulting.com/partners.md): We work with trusted partners across platforms and systems, building an ecosystem focused on long-term thinking, quality, and shared outcomes.
+- [Product Experience Design](https://www.ahyconsulting.com/product-experience-design.md): Discover Ahy Consulting's product experience design services, creating intuitive, user-centered digital experiences through UX/UI strategy, interaction design, and seamless interfaces that drive engagement and satisfaction.
+- [Progressive Stack Development & React Solutions](https://www.ahyconsulting.com/reactjs-development.md): Build future-ready enterprise applications with Ahy Consulting. Hire expert React, React Native, Magento, Shopify, and WordPress developers for scalable digital solutions.
+- [React Native & Progressive Stack Development](https://www.ahyconsulting.com/reactnative-development.md): Hire expert React Native developers and leverage progressive stack development for scalable, high-performance enterprise applications with Ahy Consulting.
+- [Research & Innovation Services](https://www.ahyconsulting.com/research-innovation.md): Ahy Consulting drives innovation through research and emerging technologies, delivering advanced digital solutions and insights that enhance products and customer experiences. Explore our research-led approach to digital excellence.
+- [What We Do](https://www.ahyconsulting.com/services.md): We design and build scalable commerce, AI, and digital systems—focused on outcomes, architecture, and long-term adaptability, not tools.
+- [Expert Shopify Development Services](https://www.ahyconsulting.com/shopify-development.md): Build high-performing Shopify stores with Ahy Consulting’s skilled development team for seamless eCommerce experiences.
+- [Our Team](https://www.ahyconsulting.com/team.md): Meet the experts driving Ahy Consulting's success. Our talented team blends creativity, strategy, and technology to deliver top‑quality digital solutions.
+
+## Optional
+
+- [Privacy Policy](https://www.ahyconsulting.com/privacy-policy.md): AHY Consulting LLP's Privacy Policy explains how we collect, use, disclose, store, and protect your personal information across our websites, applications, and digital services.
+- [Terms of Use](https://www.ahyconsulting.com/terms-of-use.md): AHY Consulting LLP's Terms of Use govern your access to and use of our websites, applications, software, platforms, and digital services.
