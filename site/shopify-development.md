@@ -4,7 +4,9 @@ description: Build high-performing Shopify stores with Ahy Consulting’s skille
 canonical: https://www.ahyconsulting.com/shopify-development
 ---
 
-# Expert Shopify Development Services
+# Shopify
+
+We design Shopify experiences that balance speed, flexibility, and operational clarity. Our work focuses on building commerce systems that are easy to manage, optimized for conversion, and structured to support growth without introducing technical friction.
 
 ## With 12+ years of Shopify expertise, we deliver trusted and mature development practices.
 
@@ -44,20 +46,22 @@ Our support plans ensure smooth performance with priority fixes, updates, and on
 
 Crafting digital experiences that drive results and elevate brands.
 
-# 0
+# 230
 
 Projects Delivered
 
-# 0
+# 20
 
 Years of Expertise
 
-# 0
+# 183
 
 5-Star Client Reviews
 
--->
+## Scale Your
+Shopify Store
+with Confidence
 
-## Placeholder Title
+Let’s create a commerce experience that performs.
 
-Placeholder subtitle
+[Contact Us](https://www.ahyconsulting.com/contact)

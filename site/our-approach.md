@@ -4,6 +4,10 @@ description: Discover Ahy Consulting’s structured approach to digital innovati
 canonical: https://www.ahyconsulting.com/our-approach
 ---
 
+# Our Approach
+
+We approach challenges thoughtfully, evaluating trade-offs to craft solutions that fit each business’s unique needs. Rather than one-size-fits-all, we focus on outcomes and systems that scale over time.
+
 # How we navigate change
 
 # Start With the Right Question
@@ -24,6 +28,8 @@ Our systems are modular and adaptable, integrating new capabilities including AI
 
 We focus on outcomes, surface trade-offs, and design adaptable systems that evolve with real-world conditions.
 
-## Placeholder Title
+## Get in Touch
 
-Placeholder subtitle
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

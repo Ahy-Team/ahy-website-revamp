@@ -4,7 +4,9 @@ description: Explore Ahy Consulting’s approach to building robust digital arch
 canonical: https://www.ahyconsulting.com/ai-genai-intelligent-systems
 ---
 
-# Architecture & Platforms Expertise
+# AI, GenAI Intelligent Systems
+
+We develop production-grade AI solutions, including LLMs, agents, and complex automations. Our focus is on responsible, reliable, and integrated AI that streamlines workflows and enhances decision-making.
 
 ## AI as an Embedded Capability
 
@@ -84,6 +86,8 @@ Systems built to endure change
 
 Our solutions anticipate growth, disruptions, and evolving workflows. Resilient architectures allow teams to innovate confidently while maintaining stability and performance.
 
-## Placeholder Title
+## Get in Touch
 
-Placeholder subtitle
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

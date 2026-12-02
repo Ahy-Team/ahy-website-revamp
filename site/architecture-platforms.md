@@ -4,6 +4,10 @@ description: Explore Ahy Consulting’s approach to building robust digital arch
 canonical: https://www.ahyconsulting.com/architecture-platforms
 ---
 
+# Build Platforms
+
+We design scalable, high-performing architectures guided by strategy, resilience, and long-term growth. Platform choices are framed as architectural decisions that support business outcomes, not as technology showcases.
+
 # Architecture Before Platform Selection
 
 Platforms serve the system, not the other way around
@@ -16,11 +20,15 @@ Speed, simplicity, and operational efficiency
 
 Shopify enables fast time to market and scalable commerce while maintaining operational ease through integrations and modular extensions.
 
+[Explore](https://www.ahyconsulting.com/shopify-development)
+
 # Hyvä
 
 Performance-led frontend transformation
 
 Hyvä modernizes customer experience with faster performance and reduced frontend complexity without overhauling backend systems.
+
+[Explore](https://www.ahyconsulting.com/hyva)
 
 # React
 
@@ -28,14 +36,20 @@ Modular, component-driven interfaces
 
 React ensures maintainable, high-performance interfaces that evolve seamlessly across channels and integrate cleanly with backend systems.
 
+[Explore](https://www.ahyconsulting.com/reactjs-development)
+
 # React Native
 
 Cross-platform mobile apps with native performance
 
 React Native enables fast development, code reuse across iOS and Android, and near-native performance for building modern mobile applications.
 
+[Explore](https://www.ahyconsulting.com/reactnative-development)
+
 Platforms as architectural choices to ensure flexibility and performance.
 
-## Placeholder Title
+## Get in Touch
 
-Placeholder subtitle
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

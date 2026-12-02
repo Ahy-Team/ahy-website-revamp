@@ -6,6 +6,8 @@ canonical: https://www.ahyconsulting.com/about
 
 # Who We Are
 
+We help businesses improve how they operate, decide, and scale. By aligning strategy, experience, and intelligent systems, we design digital platforms that reduce complexity, enable better decisions, and support sustainable long-term growth.
+
 ## Milestones Achieved
 
 2015
@@ -103,6 +105,8 @@ Launched new AI-driven and cloud-native service lines.
 -
 -
 
-## Placeholder Title
+## Get In Touch
 
-Placeholder subtitle
+We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

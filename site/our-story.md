@@ -4,6 +4,10 @@ description: Discover Ahy Consulting's journey from a technology-focused agency 
 canonical: https://www.ahyconsulting.com/our-story
 ---
 
+# Our Story
+
+We help businesses solve complex commerce and operational challenges by building integrated digital systems that connect strategy, user experience, and AI-driven workflows. Our focus is on long-term outcomes, not just technology.
+
 # Why the company exists
 
 # The Problem We Exist to Solve
@@ -60,6 +64,8 @@ Systems designed to evolve
 
 We design technology as part of a modular, familiar operating environment. AI is integrated as a dependable capability supporting decision-making across the system, creating outcomes that remain trusted, useful, and adaptable over time.
 
-## Placeholder Title
+## Get in Touch
 
-Placeholder subtitle
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

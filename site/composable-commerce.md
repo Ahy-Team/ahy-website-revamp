@@ -4,6 +4,11 @@ description: Explore Ahy Consulting's composable commerce solutions, delivering 
 canonical: https://www.ahyconsulting.com/composable-commerce
 ---
 
+# Composable
+Commerce
+
+We design modular commerce architectures that balance flexibility, scale, and maintainability. Our approach allows businesses to adapt across channels and regions, making systems future-ready without locking them into a single platform.
+
 # Composable Commerce
 
 Flexible, modular architectures designed for evolving commerce ecosystems
@@ -34,6 +39,8 @@ Systems are engineered for reliability, high-volume demands, and long-term scala
 
 Our composable solutions are grounded in live implementations, proven patterns, and practical outcomes rather than theoretical models.
 
-## Placeholder Title
+## Get in Touch
 
-Placeholder subtitle
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)

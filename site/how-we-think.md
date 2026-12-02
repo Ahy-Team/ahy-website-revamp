@@ -4,6 +4,10 @@ description: Our perspective on problem framing, architectural trade-offs, AI sy
 canonical: https://www.ahyconsulting.com/how-we-think
 ---
 
+# How We Think
+
+We think beyond features and trends to understand the systems underneath. By focusing on constraints, trade-offs, and long-term impact, we design solutions that remain adaptable, resilient, and aligned with evolving business realities.
+
 # Adaptive Architectures
 
 Systems built to evolve
@@ -38,11 +42,11 @@ We track how platforms, commerce, and intelligence evolve-before shifts become o
 
 We don't follow patterns blindly. Every system comes with trade-offs. We question assumptions early, surface complexity honestly, and choose architectures that support long-term outcomes-not short-term convenience.
 
-0% Automation
+100% Automation
 
-0% Microservices
+100% Microservices
 
-0% Engineering
+100% Engineering
 
 We study change early, so systems are designed for what's next, not what's familiar.
 

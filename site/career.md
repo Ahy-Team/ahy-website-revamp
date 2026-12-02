@@ -4,7 +4,9 @@ description: Join a workplace that values learning, creativity, and meaningful i
 canonical: https://www.ahyconsulting.com/career
 ---
 
-# Careers at Ahy Consulting
+# Career
+
+We work with people who value clarity, ownership, and thoughtful problem-solving. Our environment is built around learning, accountability, and creating systems that have real-world impact beyond short-term delivery.
 
 ## Join Our Team and Shape the Future With Us.
 
@@ -81,8 +83,8 @@ Manage client relationships and internal operations to ensure smooth, on-time pr
 
 [Apply Now](https://classic.ahyconsulting.com/applications/business-client-operations-executive/)
 
--->
+## Get In Touch
 
-## Placeholder Title
+We’d love to hear from you. Whether you’re exploring new opportunities or believe your ideas can help shape meaningful experiences, let’s start a conversation.
 
-Placeholder subtitle
+[Contact Us](https://www.ahyconsulting.com/contact)

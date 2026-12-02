@@ -4,6 +4,10 @@ description: Explore Ahy Consulting’s insights on digital innovation, eCommerc
 canonical: https://www.ahyconsulting.com/insights
 ---
 
+# Insights
+
+Explore articles, expert opinions, and lessons from real-world projects. Gain practical insights that reflect hands-on experience, highlighting what works, what doesn’t, and how to approach complex commerce and AI challenges.
+
 # System Insights in Action
 
 Lessons from real projects, applied to better systems
@@ -28,6 +32,8 @@ Actionable insights and reflections that teams can use immediately to improve sy
 
 # Insights, Shared as a System
 
-## Placeholder Title
+## Get in Touch
 
-Placeholder subtitle
+We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+
+[Contact Us](https://www.ahyconsulting.com/contact)
