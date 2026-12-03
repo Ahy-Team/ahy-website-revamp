@@ -14,6 +14,21 @@
           "type": "text/plain"
         }
       ]
+    },
+    {
+      "anchor": "https://www.ahyconsulting.com/mcp",
+      "service-desc": [
+        {
+          "href": "https://www.ahyconsulting.com/mcp/server-card",
+          "type": "application/mcp-server-card+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.ahyconsulting.com/.well-known/agent-skills/ahy-consulting-website/SKILL.md",
+          "type": "text/markdown"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,200 @@
+{
+  "pages": [
+    {
+      "slug": "index",
+      "title": "Commerce & AI Systems Partner for Impact",
+      "description": "Ahy Consulting partners with businesses to design resilient commerce and AI systems—focused on architecture, scale, and long-term outcomes.",
+      "url": "https://www.ahyconsulting.com/",
+      "markdown": "https://www.ahyconsulting.com/index.md"
+    },
+    {
+      "slug": "about",
+      "title": "Who We Are",
+      "description": "Ahy Consulting is a systems partner focused on architecture, AI, and commerce—bringing clarity, judgment, and long-term thinking to complex digital challenges.",
+      "url": "https://www.ahyconsulting.com/about",
+      "markdown": "https://www.ahyconsulting.com/about.md"
+    },
+    {
+      "slug": "ai-genai-intelligent-systems",
+      "title": "Architecture & Platforms Expertise",
+      "description": "Explore Ahy Consulting’s approach to building robust digital architectures and scalable platforms. Discover how our technology solutions, integrations, and platform strategies drive seamless user experiences and business growth.",
+      "url": "https://www.ahyconsulting.com/ai-genai-intelligent-systems",
+      "markdown": "https://www.ahyconsulting.com/ai-genai-intelligent-systems.md"
+    },
+    {
+      "slug": "architecture-platforms",
+      "title": "Architecture & Platforms Expertise",
+      "description": "Explore Ahy Consulting’s approach to building robust digital architectures and scalable platforms. Discover how our technology solutions, integrations, and platform strategies drive seamless user experiences and business growth.",
+      "url": "https://www.ahyconsulting.com/architecture-platforms",
+      "markdown": "https://www.ahyconsulting.com/architecture-platforms.md"
+    },
+    {
+      "slug": "career",
+      "title": "Careers at Ahy Consulting",
+      "description": "Join a workplace that values learning, creativity, and meaningful impact. Discover opportunities to grow your career at Ahy Consulting.",
+      "url": "https://www.ahyconsulting.com/career",
+      "markdown": "https://www.ahyconsulting.com/career.md"
+    },
+    {
+      "slug": "commerce-ai",
+      "title": "Commerce & AI",
+      "description": "Discover how Ahy Consulting integrates AI into commerce systems to automate decision-heavy workflows, enhance merchandising, and provide actionable insights—delivering smarter, scalable business outcomes.",
+      "url": "https://www.ahyconsulting.com/commerce-ai",
+      "markdown": "https://www.ahyconsulting.com/commerce-ai.md"
+    },
+    {
+      "slug": "composable-commerce",
+      "title": "Composable Commerce",
+      "description": "Explore Ahy Consulting's composable commerce solutions, delivering flexible, modular, and API-first architectures that accelerate time-to-market, enhance customer experiences, and integrate best-of-breed commerce components seamlessly.",
+      "url": "https://www.ahyconsulting.com/composable-commerce",
+      "markdown": "https://www.ahyconsulting.com/composable-commerce.md"
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "description": "Start a conversation about your challenges. We partner with teams designing complex commerce and AI systems for long-term impact.",
+      "url": "https://www.ahyconsulting.com/contact",
+      "markdown": "https://www.ahyconsulting.com/contact.md"
+    },
+    {
+      "slug": "design-systems-usability",
+      "title": "Design Systems & Usability",
+      "description": "Discover how Ahy Consulting creates intuitive design systems and enhances usability across digital products. Our approach ensures consistent, user-friendly experiences that drive engagement and satisfaction.",
+      "url": "https://www.ahyconsulting.com/design-systems-usability",
+      "markdown": "https://www.ahyconsulting.com/design-systems-usability.md"
+    },
+    {
+      "slug": "digital-experience-engineering",
+      "title": "Digital Experience Engineering",
+      "description": "Ahy Consulting delivers digital experience engineering services, creating scalable, high-performance web and mobile solutions. We design robust architectures and optimize digital systems for seamless user experiences and business impact.",
+      "url": "https://www.ahyconsulting.com/digital-experience-engineering",
+      "markdown": "https://www.ahyconsulting.com/digital-experience-engineering.md"
+    },
+    {
+      "slug": "how-we-think",
+      "title": "How We Think About Systems",
+      "description": "Our perspective on problem framing, architectural trade-offs, AI systems, and design how we think before choosing platforms or tools.",
+      "url": "https://www.ahyconsulting.com/how-we-think",
+      "markdown": "https://www.ahyconsulting.com/how-we-think.md"
+    },
+    {
+      "slug": "hyva",
+      "title": "Hyva Themes & Checkout Development for Magento",
+      "description": "Expert Hyva Themes and Hyva Checkout development for high-performance Magento websites by Ahy Consulting.",
+      "url": "https://www.ahyconsulting.com/hyva",
+      "markdown": "https://www.ahyconsulting.com/hyva.md"
+    },
+    {
+      "slug": "insights",
+      "title": "Insights & Thought Leadership",
+      "description": "Explore Ahy Consulting’s insights on digital innovation, eCommerce, design, and technology trends. Stay informed with expert articles, case studies, and industry perspectives.",
+      "url": "https://www.ahyconsulting.com/insights",
+      "markdown": "https://www.ahyconsulting.com/insights.md"
+    },
+    {
+      "slug": "mobile-multiplatform-apps",
+      "title": "Mobile & Multiplatform App Development",
+      "description": "Ahy Consulting specializes in mobile and multiplatform app development, creating high-performance native, cross-platform, and progressive web apps. Deliver seamless user experiences on iOS, Android, and web platforms.",
+      "url": "https://www.ahyconsulting.com/mobile-multiplatform-apps",
+      "markdown": "https://www.ahyconsulting.com/mobile-multiplatform-apps.md"
+    },
+    {
+      "slug": "omnicommerce-systems",
+      "title": "OmniCommerce Systems",
+      "description": "Explore Ahy Consulting’s OmniCommerce Systems approach—unifying commerce across channels, simplifying backend complexity, and delivering scalable, high-performance solutions for businesses at any scale.",
+      "url": "https://www.ahyconsulting.com/omnicommerce-systems",
+      "markdown": "https://www.ahyconsulting.com/omnicommerce-systems.md"
+    },
+    {
+      "slug": "our-approach",
+      "title": "Our Approach to Digital & Product Solutions",
+      "description": "Discover Ahy Consulting’s structured approach to digital innovation and product development. Learn how our methodology combines strategy, design, and technology to deliver impactful solutions and exceptional user experiences.",
+      "url": "https://www.ahyconsulting.com/our-approach",
+      "markdown": "https://www.ahyconsulting.com/our-approach.md"
+    },
+    {
+      "slug": "our-capabilities",
+      "title": "Advanced Systems & AI Infrastructure",
+      "description": "AHY engineering capability in distributed systems, AI runtime integration, control plane architecture, secure identity, and enterprise deployment. Built for reliability and validated under stress before production exposure.",
+      "url": "https://www.ahyconsulting.com/our-capabilities",
+      "markdown": "https://www.ahyconsulting.com/our-capabilities.md"
+    },
+    {
+      "slug": "our-story",
+      "title": "Our Story",
+      "description": "Discover Ahy Consulting's journey from a technology-focused agency to a long-term partner in commerce and AI systems. Learn how we solve complex business challenges with systems thinking and integrated AI capabilities.",
+      "url": "https://www.ahyconsulting.com/our-story",
+      "markdown": "https://www.ahyconsulting.com/our-story.md"
+    },
+    {
+      "slug": "partners",
+      "title": "Partners & Ecosystem",
+      "description": "We work with trusted partners across platforms and systems, building an ecosystem focused on long-term thinking, quality, and shared outcomes.",
+      "url": "https://www.ahyconsulting.com/partners",
+      "markdown": "https://www.ahyconsulting.com/partners.md"
+    },
+    {
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "description": "AHY Consulting LLP's Privacy Policy explains how we collect, use, disclose, store, and protect your personal information across our websites, applications, and digital services.",
+      "url": "https://www.ahyconsulting.com/privacy-policy",
+      "markdown": "https://www.ahyconsulting.com/privacy-policy.md"
+    },
+    {
+      "slug": "product-experience-design",
+      "title": "Product Experience Design",
+      "description": "Discover Ahy Consulting's product experience design services, creating intuitive, user-centered digital experiences through UX/UI strategy, interaction design, and seamless interfaces that drive engagement and satisfaction.",
+      "url": "https://www.ahyconsulting.com/product-experience-design",
+      "markdown": "https://www.ahyconsulting.com/product-experience-design.md"
+    },
+    {
+      "slug": "reactjs-development",
+      "title": "Progressive Stack Development & React Solutions",
+      "description": "Build future-ready enterprise applications with Ahy Consulting. Hire expert React, React Native, Magento, Shopify, and WordPress developers for scalable digital solutions.",
+      "url": "https://www.ahyconsulting.com/reactjs-development",
+      "markdown": "https://www.ahyconsulting.com/reactjs-development.md"
+    },
+    {
+      "slug": "reactnative-development",
+      "title": "React Native & Progressive Stack Development",
+      "description": "Hire expert React Native developers and leverage progressive stack development for scalable, high-performance enterprise applications with Ahy Consulting.",
+      "url": "https://www.ahyconsulting.com/reactnative-development",
+      "markdown": "https://www.ahyconsulting.com/reactnative-development.md"
+    },
+    {
+      "slug": "research-innovation",
+      "title": "Research & Innovation Services",
+      "description": "Ahy Consulting drives innovation through research and emerging technologies, delivering advanced digital solutions and insights that enhance products and customer experiences. Explore our research-led approach to digital excellence.",
+      "url": "https://www.ahyconsulting.com/research-innovation",
+      "markdown": "https://www.ahyconsulting.com/research-innovation.md"
+    },
+    {
+      "slug": "services",
+      "title": "What We Do",
+      "description": "We design and build scalable commerce, AI, and digital systems—focused on outcomes, architecture, and long-term adaptability, not tools.",
+      "url": "https://www.ahyconsulting.com/services",
+      "markdown": "https://www.ahyconsulting.com/services.md"
+    },
+    {
+      "slug": "shopify-development",
+      "title": "Expert Shopify Development Services",
+      "description": "Build high-performing Shopify stores with Ahy Consulting’s skilled development team for seamless eCommerce experiences.",
+      "url": "https://www.ahyconsulting.com/shopify-development",
+      "markdown": "https://www.ahyconsulting.com/shopify-development.md"
+    },
+    {
+      "slug": "team",
+      "title": "Our Team",
+      "description": "Meet the experts driving Ahy Consulting's success. Our talented team blends creativity, strategy, and technology to deliver top‑quality digital solutions.",
+      "url": "https://www.ahyconsulting.com/team",
+      "markdown": "https://www.ahyconsulting.com/team.md"
+    },
+    {
+      "slug": "terms-of-use",
+      "title": "Terms of Use",
+      "description": "AHY Consulting LLP's Terms of Use govern your access to and use of our websites, applications, software, platforms, and digital services.",
+      "url": "https://www.ahyconsulting.com/terms-of-use",
+      "markdown": "https://www.ahyconsulting.com/terms-of-use.md"
+    }
+  ]
+}

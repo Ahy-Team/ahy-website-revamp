@@ -4,6 +4,8 @@
 
 Every page is also served as Markdown: request it with `Accept: text/markdown`, or use the .md links below. No accounts or authentication exist (see https://www.ahyconsulting.com/auth.md). Contact: https://www.ahyconsulting.com/contact
 
+Agents can also use the read-only MCP server at https://www.ahyconsulting.com/mcp (Streamable HTTP, no authentication; server card at https://www.ahyconsulting.com/mcp/server-card) and the agent skill listed in https://www.ahyconsulting.com/.well-known/agent-skills/index.json
+
 ## Pages
 
 - [Commerce & AI Systems Partner for Impact](https://www.ahyconsulting.com/index.md): Ahy Consulting partners with businesses to design resilient commerce and AI systems—focused on architecture, scale, and long-term outcomes.

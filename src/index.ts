@@ -1,18 +1,34 @@
+import { handleMcp } from "./mcp";
+
 // -----------------------------
-// AGENT DISCOVERY (Cloudflare Agent Readiness, Level 2)
+// AGENT DISCOVERY (Cloudflare Agent Readiness, Levels 2 and 3)
 // -----------------------------
 // Public URL -> [source file under site/, Content-Type]. Served by the Worker
 // rather than as plain assets because:
 //   * /.well-known/api-catalog has no extension, so the asset router can't
 //     give it the RFC 9727 media type;
 //   * a site/auth.md would also be picked up by Markdown negotiation as the
-//     (non-existent) page /auth.
+//     (non-existent) page /auth;
+//   * the asset router can't serve /.well-known/* or the media types below.
+const SKILLS = "/agent-discovery/agent-skills";
+const SERVER_CARD = "/agent-discovery/mcp-server-card.json";
 const DISCOVERY: Record<string, [string, string]> = {
   "/.well-known/api-catalog": [
     "/agent-discovery/api-catalog.json",
     'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"',
   ],
   "/auth.md": ["/agent-discovery/auth.md", "text/markdown; charset=utf-8"],
+  // Agent Skills discovery (index.json is written by tools/generate-markdown.py).
+  "/.well-known/agent-skills/index.json": [`${SKILLS}/index.json`, "application/json"],
+  "/.well-known/agent-skills/ahy-consulting-website/SKILL.md": [
+    `${SKILLS}/ahy-consulting-website/SKILL.md`,
+    "text/markdown; charset=utf-8",
+  ],
+  // MCP Server Card: /mcp/server-card is the location the current spec
+  // (SEP-2127) recommends; /.well-known/mcp/server-card.json is the earlier
+  // draft's location, which Cloudflare's Agent Readiness scanner checks.
+  "/mcp/server-card": [SERVER_CARD, "application/mcp-server-card+json"],
+  "/.well-known/mcp/server-card.json": [SERVER_CARD, "application/json"],
 };
 
 // Pages with no generated .md (keep in sync with EXCLUDE_PAGES in
@@ -46,9 +62,15 @@ export default {
         const headers = new Headers(src.headers);
         headers.set("Content-Type", discovery[1]);
         headers.set("Access-Control-Allow-Origin", "*");
+        headers.set("Access-Control-Expose-Headers", "ETag");
         headers.set("Link", `<${url.origin}/.well-known/api-catalog>; rel="api-catalog"`);
         return new Response(request.method === "HEAD" ? null : src.body, { status: 200, headers });
       }
+    }
+
+    // Read-only MCP server (src/mcp.ts).
+    if (url.pathname === "/mcp") {
+      return handleMcp(request, env);
     }
 
     const isPreprod = url.hostname === "preprod.ahyconsulting.com";
