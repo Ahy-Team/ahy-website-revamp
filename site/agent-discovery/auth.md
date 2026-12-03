@@ -8,6 +8,8 @@ Agent authentication and registration for **www.ahyconsulting.com** (Ahy Consult
 
 There is no authorization server, OAuth or OpenID metadata, API key or agent registration endpoint on this site. Everything below is public and read-only:
 
+- **MCP server:** [/mcp](https://www.ahyconsulting.com/mcp) (Streamable HTTP, read-only tools, no authentication). Server card: [/mcp/server-card](https://www.ahyconsulting.com/mcp/server-card)
+- **Agent skill:** [/.well-known/agent-skills/index.json](https://www.ahyconsulting.com/.well-known/agent-skills/index.json)
 - **Pages as Markdown:** request any page with `Accept: text/markdown`, or fetch `/{page}.md` directly.
 - **Page index:** [/llms.txt](https://www.ahyconsulting.com/llms.txt) and [/sitemap.xml](https://www.ahyconsulting.com/sitemap.xml)
 - **API catalog:** [/.well-known/api-catalog](https://www.ahyconsulting.com/.well-known/api-catalog), which describes the read-only content interface in [/openapi.json](https://www.ahyconsulting.com/openapi.json)

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.ahyconsulting/website",
+  "version": "1.0.0",
+  "title": "Ahy Consulting website",
+  "description": "Read-only access to the public pages of www.ahyconsulting.com as Markdown.",
+  "websiteUrl": "https://www.ahyconsulting.com/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.ahyconsulting.com/mcp",
+      "supportedProtocolVersions": ["2025-11-25", "2025-06-18", "2025-03-26"]
+    }
+  ]
+}

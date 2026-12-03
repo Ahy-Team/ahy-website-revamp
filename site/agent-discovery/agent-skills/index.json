@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "ahy-consulting-website",
+      "type": "skill-md",
+      "description": "Read, search and cite the public website of Ahy Consulting (www.ahyconsulting.com), a commerce and AI systems partner. Use when a user asks about Ahy Consulting's services, expertise, case studies, approach, partners, careers or how to get in touch.",
+      "url": "/.well-known/agent-skills/ahy-consulting-website/SKILL.md",
+      "digest": "sha256:7c064bc7020c0ec2fa204689ba4bb54c632a845520902c2ee0c4ff71397f0a2c"
+    }
+  ]
+}
