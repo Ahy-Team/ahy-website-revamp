@@ -100,32 +100,19 @@ We design digital systems for businesses that think long-term. Through deliberat
 
 Hear what our clients have to say about working with us.
 
--
--
--
--
-
--
-
-I've been working with Ahy Consulting for almost a year on SEO and website maintenance, and I couldn't be happier with the results. Very easy to work with and patient in explaining the technical aspects. Their expertise has freed up my time to focus on running my business, making it well worth the investment.
+- I've been working with Ahy Consulting for almost a year on SEO and website maintenance, and I couldn't be happier with the results. Very easy to work with and patient in explaining the technical aspects. Their expertise has freed up my time to focus on running my business, making it well worth the investment.
 
 Matt Graber, Founder, Cool Hand Movers
 
--
-
-I worked with AHY on a large project, and they were amazing, consummate professionals who went the extra mile in both execution and ideas. It was a real pleasure working with them.
+- I worked with AHY on a large project, and they were amazing, consummate professionals who went the extra mile in both execution and ideas. It was a real pleasure working with them.
 
 Chad Mummert, Manager, Heated Details
 
--
-
-Fantastic work! Having Ahy Consulting on the team made a huge difference. Thank you for being so flexible. Really admirable how Mr. Harpreet Singh (the brain of Ahy Consulting) handled our project from conception to completion.
+- Fantastic work! Having Ahy Consulting on the team made a huge difference. Thank you for being so flexible. Really admirable how Mr. Harpreet Singh (the brain of Ahy Consulting) handled our project from conception to completion.
 
 Bill Voss, CEO, EVEREST
 
--
-
-They were very responsive to any changes or recommendations I had, resolving most issues within a day or two. Everything was completed on time, and they were always ready for new challenges. No matter the industry, their team delivers something innovative and worthwhile.
+- They were very responsive to any changes or recommendations I had, resolving most issues within a day or two. Everything was completed on time, and they were always ready for new challenges. No matter the industry, their team delivers something innovative and worthwhile.
 
 Gyan Shah, Partner, The Flag Corporation
 
