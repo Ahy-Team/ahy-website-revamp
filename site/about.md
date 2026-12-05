@@ -100,11 +100,6 @@ Launched new AI-driven and cloud-native service lines.
 
 ## For each project, it seems natural to us to...
 
--
--
--
--
-
 ## Get In Touch
 
 We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.

@@ -72,30 +72,30 @@ Automation embedded into workflows to reduce manual load and manage growing comp
 
 ## Technologies We Work With
 
--
--
--
--
--
--
--
--
--
--
--
+- GitHub
+- React
+- Vue
+- WordPress
+- Shopify
+- HTML5
+- Tailwind CSS
+- Laravel
+- PHP
+- Embeddings
+- Hugging Face
 
--
--
--
--
--
--
--
--
--
--
--
--
+- Figma
+- JavaScript
+- Docker
+- Git
+- GraphQL
+- Next.js
+- MongoDB
+- MySQL
+- PostgreSQL
+- Chroma
+- LLM
+- Ollama
 
 # Services, Delivered as a System
 
