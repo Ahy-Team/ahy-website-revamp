@@ -1,4 +1,4 @@
-# ahyconsulting.com — robots.txt
+# ahyconsulting.com - robots.txt
 # Canonical host is https://www.ahyconsulting.com (apex redirects to www).
 
 # ---------------------------------------------------------------

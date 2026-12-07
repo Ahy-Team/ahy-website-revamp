@@ -35,6 +35,19 @@ const DISCOVERY: Record<string, [string, string]> = {
 // tools/generate-markdown.py).
 const NO_MARKDOWN = new Set(["/404", "/oldservices"]);
 
+// Cloudflare serves .txt, .md and .xml files without a charset, so browsers
+// (and agents that trust the header) fall back to Windows-1252 and garble
+// UTF-8: "—" shows as "â€”", "Hyvä" as "HyvÃ¤". Every file here is UTF-8.
+function withUtf8(res: Response): Response {
+  const type = res.headers.get("Content-Type") || "";
+  if (!/^(text\/(plain|markdown|xml)|application\/xml)\b/i.test(type) || /charset=/i.test(type)) {
+    return res;
+  }
+  const out = new Response(res.body, res);
+  out.headers.set("Content-Type", `${type}; charset=utf-8`);
+  return out;
+}
+
 // RFC 8288 Link header for HTML pages: points agents at the machine-readable
 // resources (API catalog, OpenAPI, page index, this page's Markdown).
 function agentLinks(url: URL): string {
@@ -159,6 +172,8 @@ export default {
         res = new Response(res.body, res);
         res.headers.set("Vary", "Accept");
         res.headers.set("Link", agentLinks(url));
+      } else {
+        res = withUtf8(res); // robots.txt, llms.txt, sitemap.xml, *.md
       }
       return res;
     }
