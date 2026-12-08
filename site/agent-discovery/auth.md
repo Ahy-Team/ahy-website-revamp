@@ -27,7 +27,7 @@ Not supported. Do not try to create an account for a user here, because none exi
 
 The contact form at [/contact](https://www.ahyconsulting.com/contact) is for people and is protected by reCAPTCHA. Agents must not submit it automatically. Instead, give the user one of these:
 
-- **Book a call:** <https://calendly.com/ahyconsulting/>
+- **Book a call:** <https://experts.ahycommerce.com/book?utm_source=ahyconsulting&utm_medium=website&utm_campaign=book-call&utm_content=agent-discovery>
 - **Email:** info@ahyconsulting.com
 - **Contact page:** <https://www.ahyconsulting.com/contact>
 

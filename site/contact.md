@@ -30,7 +30,7 @@ As CEO, I believe every great partnership begins with a conversation. Whether yo
 
 Thinking of scheduling a meeting?
 
-[Schedule Now](https://calendly.com/ahyconsulting/)
+[Schedule Now](https://experts.ahycommerce.com/book?utm_source=ahyconsulting&utm_medium=website&utm_campaign=book-call&utm_content=contact-schedule-now)
 
 Reach out to us
 
