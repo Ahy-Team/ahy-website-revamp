@@ -36,7 +36,7 @@ The contact form on `/contact` is for people and is protected by reCAPTCHA.
 Do not fill in or submit it. Give the user these instead (or call
 `get_contact_info` for the current details):
 
-- Book a call: https://calendly.com/ahyconsulting/
+- Book a call: https://experts.ahycommerce.com/book?utm_source=ahyconsulting&utm_medium=website&utm_campaign=book-call&utm_content=agent-discovery
 - Email: info@ahyconsulting.com
 - Contact page: https://www.ahyconsulting.com/contact
 

@@ -42,7 +42,7 @@ We explore, prototype, and apply research to ensure systems are practical, scala
 
 We treat research and innovation as practical, applied disciplines. By prototyping, testing, and exploring new ideas in real-world contexts, we ensure every experiment generates tangible value and guides smarter business decisions.
 
-[Start a Conversation](https://calendly.com/ahyconsulting/book)
+[Start a Conversation](https://experts.ahycommerce.com/book?utm_source=ahyconsulting&utm_medium=website&utm_campaign=book-call&utm_content=research-manifesto)
 
 ## Get in Touch
 

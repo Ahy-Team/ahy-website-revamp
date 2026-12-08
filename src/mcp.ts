@@ -182,7 +182,7 @@ async function callTool(name: string, args: Json, env: any, origin: string) {
     const uniq = (xs: string[]) => [...new Set(xs)];
     const emails = uniq([...md.matchAll(/\(mailto:([^)\s]+)\)/g)].map((m) => m[1]));
     const phones = uniq([...md.matchAll(/\[([^\]]+)\]\(tel:([^)\s]+)\)/g)].map((m) => `${m[1]} (${m[2]})`));
-    const booking = uniq([...md.matchAll(/\((https:\/\/calendly\.com\/[^)\s]*)\)/g)].map((m) => m[1]));
+    const booking = uniq([...md.matchAll(/\((https:\/\/experts\.ahycommerce\.com\/book[^)\s]*)\)/g)].map((m) => m[1]));
     const out = ["Contact Ahy Consulting:", ""];
     if (booking.length) out.push(`- Book a call: ${booking.join(", ")}`);
     if (emails.length) out.push(`- Email: ${emails.join(", ")}`);
