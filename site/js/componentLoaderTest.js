@@ -26,7 +26,17 @@ class ComponentLoader {
 
         // Critical components (load immediately)
         this.criticalComponents = new Set(['header', 'hero', 'rotatingBadge', 'aboutUs']);
-        
+
+        // Full homepage component list. Once content is baked in at build
+        // time, [data-component] placeholders no longer exist in the DOM,
+        // so loadAll() can't discover the non-critical ones that way --
+        // this is the fallback that still gets their CSS/JS loaded.
+        this.allHomepageComponents = [
+            'header', 'hero', 'rotatingBadge', 'aboutUs',
+            'philosophy', 'techStack', 'marqueeReveal', 'whatWeDo',
+            'featured-work', 'diveInWork', 'testimonial', 'preFooter', 'footer'
+        ];
+
         // Components that need GSAP
         this.gsapDependent = new Set([
             'hero', 'aboutUs', 'philosophy', 'techStack',
@@ -294,30 +304,39 @@ class ComponentLoader {
 
         const startTime = performance.now();
 
+        // Build-time rendering: the content is already baked into the HTML,
+        // and its CSS is already declared in <head> (see
+        // component_css_links() in tools/generate-markdown.py) -- so
+        // there's no placeholder to fill and no stylesheet left to load.
+        // Just the JS (animations) still needs loading.
+        const alreadyRendered = document.querySelectorAll(`[data-component="${name}"]`).length === 0;
+
         try {
-            // Load HTML
-            const res = await fetch(`${this.componentsPath}${name}.html?v=${this.version}`);
-            const html = await res.text();
+            if (!alreadyRendered) {
+                // Load HTML
+                const res = await fetch(`${this.componentsPath}${name}.html?v=${this.version}`);
+                const html = await res.text();
 
-            await this.yieldToMain();
-            
-            // Load CSS
-            await this.loadCSS(name);
-            await this.yieldToMain();
+                await this.yieldToMain();
 
-            // Insert HTML
-            await this.insertHTML(name, html);
-            await this.yieldToMain();
-            
+                // Load CSS
+                await this.loadCSS(name);
+                await this.yieldToMain();
+
+                // Insert HTML
+                await this.insertHTML(name, html);
+                await this.yieldToMain();
+            }
+
             // Load JS (wait for GSAP if needed)
             if (this.gsapDependent.has(name)) {
                 await this.waitForGSAP(5000);
             }
-            
+
             await this.loadJS(name);
 
             this.loadedComponents.add(name);
-            
+
             const duration = Math.round(performance.now() - startTime);
             console.log(`[Loader] ✓ ${name} (${duration}ms)`);
         } catch (err) {
@@ -453,16 +472,32 @@ class ComponentLoader {
         // Dispatch event
         document.dispatchEvent(new CustomEvent('componentsLoaded'));
 
-        // Collect all remaining components
-        document.querySelectorAll('[data-component]').forEach(el => {
-            const name = el.getAttribute('data-component');
-            if (!name || critical.includes(name)) return;
-            
-            this.remainingComponents.add(name);
-            this.observer.observe(el);
-        });
-        
-        console.log(`[Loader] ${this.remainingComponents.size} components waiting for scroll`);
+        const placeholders = document.querySelectorAll('[data-component]');
+        if (placeholders.length) {
+            // Collect all remaining components
+            placeholders.forEach(el => {
+                const name = el.getAttribute('data-component');
+                if (!name || critical.includes(name)) return;
+
+                this.remainingComponents.add(name);
+                this.observer.observe(el);
+            });
+
+            console.log(`[Loader] ${this.remainingComponents.size} components waiting for scroll`);
+        } else {
+            // Build-time rendered: no placeholders left to discover or
+            // observe (content and CSS for every component are already in
+            // the page). These sections are below the fold, same as
+            // before -- so their JS (GSAP wiring) stays gated behind the
+            // same first-scroll event as previously, keeping the same
+            // loading timeline a visitor sees today. loadComponent() will
+            // skip the now-redundant HTML fetch for each of these.
+            this.allHomepageComponents
+                .filter(name => !critical.includes(name))
+                .forEach(name => this.remainingComponents.add(name));
+
+            console.log(`[Loader] Build-time rendered page: ${this.remainingComponents.size} components' JS waiting for scroll`);
+        }
     }
 
     destroy() {
