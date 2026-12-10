@@ -420,6 +420,1637 @@
         <link rel="stylesheet" href="/css/main.css?v=dev" media="print" onload="this.media = 'all'" />
 
         <link rel="icon" href="/assets/ahy-favicon.png" type="image/png" />
+            <style>
+/*PERFECTLY ALIGNED Menu Component CSS */
+
+/* Logo */
+.ahy-logo {
+    width: 50px;
+    height: 50px;
+    z-index: 9999;
+    position: fixed;
+    top: 2.2rem;
+    left: 2rem;
+}
+
+.ahy-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+    position: relative;
+    z-index: 9999;
+}
+
+.ahy-logo:hover img {
+    transform: rotate(360deg);
+}
+
+/* Toggle Button */
+.menu-toggle {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    width: 120px;
+    height: 60px;
+    background-color: #0f0f0f;
+    border-radius: 8em;
+    transition: width 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    transform-origin: right;
+    cursor: pointer;
+    z-index: 1002;
+    font-family: var(--ahy-heading-font-tomorrow);
+    display: flex;
+    align-items: center;
+}
+
+.menu-toggle.opened {
+    width: 60px;
+}
+
+.menu-copy {
+    position: absolute;
+    top: 50%;
+    left: 30px;
+    transform: translateY(-50%);
+    color: white;
+    transition: left 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+}
+
+.menu-copy p {
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1;
+}
+
+.menu-toggle.is-hover .menu-copy {
+    left: 20px;
+}
+
+.menu-toggle.opened .menu-copy {
+    opacity: 0;
+}
+
+/* Toggle Icon */
+.menu-toggle-icon {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 100%;
+    clip-path: circle(10% at 50% 50%);
+    background-color: var(--primary-theme-color);
+    border: 1px solid black;
+    transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.menu-toggle.is-hover .menu-toggle-icon {
+    clip-path: circle(35% at 50% 50%);
+}
+
+.menu-toggle.opened .menu-toggle-icon {
+    clip-path: circle(50% at 50% 50%);
+    transform: translateY(-50%) scale(1.125);
+}
+
+/* Hamburger */
+.hamburger {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+    opacity: 0;
+}
+
+.menu-toggle.is-hover .hamburger,
+.menu-toggle.opened .hamburger {
+    top: 50%;
+    opacity: 1;
+}
+
+.menu-bar {
+    position: absolute;
+    width: 15px;
+    height: 1.5px;
+    background-color: #fff;
+    transition: all 250ms ease-out;
+}
+
+.menu-bar[data-position="top"] {
+    transform: translateY(3px);
+}
+
+.menu-bar[data-position="bottom"] {
+    transform: translateY(-3px);
+}
+
+.menu-toggle.opened .menu-bar[data-position="top"] {
+    transform: translateY(0) rotate(45deg) scaleX(1.05);
+}
+
+.menu-toggle.opened .menu-bar[data-position="bottom"] {
+    transform: translateY(0) rotate(-45deg) scaleX(1.05);
+}
+
+/* Overlay Blocks (BG animation) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.overlay.active {
+    pointer-events: auto;
+}
+
+.block {
+    flex: 1;
+    height: 100%;
+    background: #1a1a1a;
+    transform: translateY(-100%);
+    margin-right: -2px;
+}
+
+/* Modern Menu */
+.overlay-menu {
+    pointer-events: none;
+    z-index: 1001;
+}
+
+.overlay-menu.active {
+    pointer-events: auto;
+}
+
+.modern-menu {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+}
+
+.modern-menu-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+}
+
+.modern-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.modern-menu-item {
+    font-size: clamp(0.5rem, 2vw, 2rem);
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: var(--ahy-weight-semibold);
+    text-transform: uppercase;
+    margin: 1rem 0;
+    opacity: 0;
+    transform: translateY(40px);
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: white;
+    position: relative;
+}
+
+.modern-menu-item:hover {
+    transform: translateY(40px) translateX(10px);
+    color: var(--primary-theme-color);
+}
+
+.menu-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.menu-link,
+.menu-link:visited,
+.menu-link:active,
+.menu-link:focus {
+    color: white !important;
+    text-decoration: none !important;
+}
+
+.modern-menu-item:hover .menu-link {
+    color: var(--primary-theme-color) !important;
+}
+
+/* Submenu Styles */
+.has-submenu {
+    display: block;
+    position: relative;
+}
+
+.submenu {
+    overflow: hidden;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--primary-theme-color);
+    border-radius: 6px;
+    margin: 0 auto;
+    margin-top: 0.3rem;
+    margin-bottom: 0.3rem;
+    width: 85%;
+    max-width: 500px;
+
+    /* GSAP-controlled animation states */
+    height: 0;
+    opacity: 0;
+    padding: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+
+    list-style: none;
+    z-index: 10;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ====================================
+   PERFECTLY ALIGNED GRID LAYOUTS
+   ==================================== */
+
+/* 1-4 items: Single column, centered */
+.submenu[data-count="1"],
+.submenu[data-count="2"],
+.submenu[data-count="3"],
+.submenu[data-count="4"] {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+}
+
+/* 5-6 items: 2 equal columns with fixed widths */
+.submenu[data-count="5"],
+.submenu[data-count="6"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 800px;
+    align-items: start;
+}
+
+/* For 5 items, span the last item */
+.submenu[data-count="5"] .submenu-item:nth-child(5) {
+    grid-column: 1 / -1;
+}
+
+/* 7-12 items: 2 columns with equal distribution */
+.submenu[data-count="7"],
+.submenu[data-count="8"],
+.submenu[data-count="9"],
+.submenu[data-count="10"],
+.submenu[data-count="11"],
+.submenu[data-count="12"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 900px;
+    align-items: start;
+}
+
+/* For odd counts, span the last item */
+.submenu[data-count="7"] .submenu-item:nth-child(7),
+.submenu[data-count="9"] .submenu-item:nth-child(9),
+.submenu[data-count="11"] .submenu-item:nth-child(11) {
+    grid-column: 1 / -1;
+}
+
+/* Remove default borders */
+.submenu-item {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Add subtle separators between items */
+.submenu[data-count] .submenu-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Remove border from last items in each column */
+.submenu[data-count="2"] .submenu-item:last-child,
+.submenu[data-count="3"] .submenu-item:last-child,
+.submenu[data-count="4"] .submenu-item:last-child {
+    border-bottom: none;
+}
+
+/* For 2-column grids, add vertical separator */
+.submenu[data-count="5"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="6"] .submenu-item:nth-child(odd),
+.submenu[data-count="7"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="8"] .submenu-item:nth-child(odd),
+.submenu[data-count="9"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="10"] .submenu-item:nth-child(odd),
+.submenu[data-count="11"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="12"] .submenu-item:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Remove bottom border from last row items */
+.submenu[data-count="6"] .submenu-item:nth-child(5),
+.submenu[data-count="6"] .submenu-item:nth-child(6),
+.submenu[data-count="8"] .submenu-item:nth-child(7),
+.submenu[data-count="8"] .submenu-item:nth-child(8),
+.submenu[data-count="10"] .submenu-item:nth-child(9),
+.submenu[data-count="10"] .submenu-item:nth-child(10),
+.submenu[data-count="12"] .submenu-item:nth-child(11),
+.submenu[data-count="12"] .submenu-item:nth-child(12) {
+    border-bottom: none;
+}
+
+/* Remove border from spanning items */
+.submenu[data-count="5"] .submenu-item:nth-child(5),
+.submenu[data-count="7"] .submenu-item:nth-child(7),
+.submenu[data-count="9"] .submenu-item:nth-child(9),
+.submenu[data-count="11"] .submenu-item:nth-child(11) {
+    border-bottom: none;
+    border-right: none;
+}
+
+.submenu-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.75rem;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 0.8rem;
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.8px;
+    opacity: 0.88;
+    line-height: 1.3;
+    white-space: nowrap;
+    min-height: 3.2rem;
+}
+
+.submenu-item .submenu-link::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    margin-left: 12px;
+    display: inline-block;
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z'/></svg>");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    background-color: rgba(255, 255, 255, 0.5);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.submenu-link:hover {
+    background: linear-gradient(90deg,
+            rgba(236, 25, 101, 0.08) 0%,
+            rgba(236, 25, 101, 0.12) 100%);
+    color: #ffffff !important;
+    opacity: 1;
+    padding-left: 2.25rem;
+}
+
+.submenu-item:hover .submenu-link::after {
+    background-color: var(--primary-theme-color);
+    transform: translate(4px, -4px);
+}
+
+/* Indicator for items with submenu */
+.has-submenu .menu-link::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid currentColor;
+    margin-left: 10px;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.has-submenu.open .menu-link::after {
+    transform: rotate(180deg);
+}
+@media (max-width: 1440px) {
+    .modern-menu-item {
+        font-size: 2.1rem;
+        margin: 0.7rem 0;
+    }
+}
+/* Responsive Styles for Mobile */
+@media (max-width: 768px) {
+    .modern-menu-container {
+        text-align: left;
+        padding-left: 2rem;
+    }
+
+    .modern-menu-item {
+        font-size: 2rem;
+    }
+
+    .modern-menu-item:hover {
+        transform: translateY(40px) translateX(0);
+    }
+
+    /* Reset all grid layouts to single column on mobile */
+    .submenu[data-count] {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: none !important;
+        max-width: 100% !important;
+        width: 90% !important;
+        margin-left: 1rem;
+    }
+
+    /* Reset all special grid positioning */
+    .submenu-item {
+        grid-column: auto !important;
+        max-width: 100% !important;
+        border-right: none !important;
+    }
+
+    .submenu-link {
+        padding: 0.9rem 1.25rem;
+        font-size: 0.85rem;
+        white-space: normal;
+        min-height: auto;
+    }
+
+    .submenu-link:hover {
+        padding-left: 1.75rem;
+    }
+
+    .ahy-logo {
+        width: 50px;
+        height: 50px;
+        z-index: 10;
+        position: fixed;
+        top: 1.7rem;
+        left: 0.7rem;
+    }
+
+    .menu-toggle {
+        position: fixed;
+        top: 1.5rem;
+        right: 0.7rem;
+        width: 120px;
+        height: 60px;
+        background-color: #0f0f0f;
+        border-radius: 8em;
+        transition: width 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+        transform-origin: right;
+        cursor: pointer;
+        z-index: 1002;
+        font-family: var(--ahy-heading-font-tomorrow);
+        display: flex;
+        align-items: center;
+    }
+}
+
+@media (max-width: 1330px) {
+    .menu-toggle-icon {
+        height: 62px;
+    }
+}
+
+.menu-link a {
+    text-decoration: none !important;
+    color: white !important;
+}
+
+.modern-menu-item:hover .menu-link a {
+    color: var(--primary-theme-color) !important;
+}
+
+.menu-copy {
+    left: 30px;
+    transform: translateX(0);
+    transition: transform 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    will-change: transform;
+    top: 40%;
+}
+
+.menu-toggle.is-hover .menu-copy {
+    transform: translateX(-3px);
+}
+
+.menu-copy {
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+
+</style>
+        <style>
+/* ===========================================
+   HERO SECTION - DESKTOP STYLES
+   =========================================== */
+.hero,
+.intro {
+    width: 100vw;
+    padding: 2.5em;
+}
+
+.hero {
+    /* Use fixed height calculation for consistency across devices */
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height - more consistent on mobile */
+    min-height: 600px; /* Minimum to prevent content squishing */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4rem;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.intro {
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    z-index: 100;
+}
+
+.hero h1 {
+    position: relative;
+    left: -0.05em;
+    color: floralwhite;
+    font-weight: var(--ahy-weight-semibold);
+    font-size: 14vw;
+    letter-spacing: -10px;
+    top: 5rem;
+    text-transform: uppercase;
+    line-height: 1;
+    will-change: transform;
+    z-index: 2;
+    font-family: var(--ahy-heading-font-tomorrow);
+    user-select: none;
+}
+
+.hero-copy {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+    font-family: var(--ahy-body-font-grandstander);
+}
+
+.hero-copy p {
+    text-transform: uppercase;
+    font-weight: var(--ahy-weight-extrabold);
+    font-size: large;
+    font-family: var(--ahy-body-font-grandstander);
+    white-space: nowrap;
+}
+
+/* Wave Container */
+.wave-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.wave-container svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.outro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* ===========================================
+   DESKTOP VIDEO CONTAINER
+   =========================================== */
+.video-container-desktop {
+    position: relative;
+    transform: translateY(-105%) scale(0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    will-change: transform;
+    z-index: 100;
+}
+
+.video-container-desktop .video-title p {
+    position: relative;
+    font-size: 78px;
+    font-weight: var(--ahy-weight-semibold);
+    font-family: var(--ahy-body-font-grandstander);
+}
+
+/* ===========================================
+   MOBILE VIDEO CONTAINER - Hidden by default
+   =========================================== */
+.video-container-mobile {
+    display: none;
+}
+
+/* ===========================================
+   VIDEO PREVIEW STYLES (shared)
+   =========================================== */
+.video-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 1.5rem;
+    background-color: #b9b9b3;
+    overflow: hidden;
+}
+
+.video-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+.intro video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.5rem;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* ===========================================
+   MOBILE STYLES (≤ 900px)
+   =========================================== */
+@media (max-width: 900px) {
+    /* Hide intro section entirely on mobile - managed by JS but CSS fallback */
+    .intro {
+        display: none !important;
+        height: 0 !important;
+        overflow: hidden !important;
+    }
+    
+    /* Hero section - centered content */
+    .hero {
+        height: 100dvh;
+        min-height: 500px;
+        max-height: none;
+        padding: 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 2.5rem;
+        overflow: hidden;
+        z-index: 1;
+        box-sizing: border-box;
+    }
+
+    .hero h1 {
+        font-size: 12vw;
+        top: 0;
+        letter-spacing: -2px;
+        flex-shrink: 0;
+    }
+
+    .hero-copy {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0 1rem;
+        flex-shrink: 0;
+        margin-top: 3rem;
+        max-width: 80%;
+    }
+
+    .hero-copy p {
+        white-space: normal;
+        text-align: center;
+        font-size: 0.9rem;
+        font-size:1.25rem !important
+    }
+
+    /* Hide desktop video on mobile */
+    .video-container-desktop {
+        display: none !important;
+    }
+
+    /* Mobile video container - matches desktop shape, scales on scroll */
+    .video-container-mobile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 85%;
+        max-width: 400px;
+        margin: 0 auto;
+        margin-top: 3rem;
+        z-index: 10;
+        position: relative;
+        transform: scale(0.75);
+        transform-origin: center center;
+        will-change: transform;
+        gap: 1rem;
+    }
+
+    .video-container-mobile .video-preview {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        background-color: #b9b9b3;
+    }
+
+    .video-container-mobile .video-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 1.5rem;
+        overflow: hidden;
+    }
+
+    .video-container-mobile video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 1.5rem;
+    }
+
+    .video-container-mobile .video-title {
+        flex-shrink: 0;
+    }
+
+    .video-container-mobile .video-title p {
+        margin: 0;
+        font-size: 1.6rem;
+        font-weight: var(--ahy-weight-semibold);
+        text-align: center;
+        font-family: var(--ahy-body-font-grandstander);
+        line-height: 1.2;
+    }
+}
+
+/* ===========================================
+   SMALL MOBILE STYLES (≤ 480px)
+   =========================================== */
+@media (max-width: 480px) {
+    .hero {
+        padding-top: 6rem;
+        gap: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 13vw;
+        line-height: 1.1;
+    }
+
+    .video-container-mobile {
+        width: 95%;
+        max-height: 45vh;
+    }
+
+    .video-container-mobile .video-title p {
+        font-size: 1.2rem;
+    }
+}
+
+/* ===========================================
+   ABOUT SECTION POSITIONING
+   =========================================== */
+.about-scroll-container {
+    position: relative;
+    z-index: 2;
+    margin-top: 0;
+    /* GPU acceleration for smooth transitions */
+    transform: translateZ(0);
+}
+
+</style>
+        <style>
+.count-title {
+    font-family: var(--ahy-body-font-grandstander);
+}
+#progress{
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: var(--ahy-weight-bold);
+}
+
+.about-content-wrapper {
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: absolute;
+    bottom: 100px;
+    min-height: fit-content;
+}
+.about-content {
+    color: white;
+}
+.about-counter-box i {
+    display: block;
+    margin: 0 auto 10px auto;
+    font-size: 48px;
+    color: #ff2c7d;
+}
+
+/* Small SVG icon used for counters */
+.about-counter-box .counter-icon {
+    display: block;
+    margin: 0 auto 6px auto;
+    width: 32px;
+    height: auto;
+}
+
+.about-scroll-container {
+    height: 200vh;
+    position: relative;
+    /* background-color: white; */
+    padding: 0px;
+    margin-top: 0; /* avoid artificial offset that breaks pin start */
+}
+
+.about-sticky-wrap {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-main-frame {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+    /* background: radial-gradient(#000000d9, #000000); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-direction: column; /* keep 3D logo above counters */
+}
+
+.about-center-content {
+    position: relative;
+    width: 25%;
+    height: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    top: -100px;
+}
+
+.about-center-content canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+/* Fallback image on mobile (replaces 3D canvas) */
+.about-center-content img.logo-fallback {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Static illustration (small and centered) */
+.about-center-content img.logo-static {
+    /* Fill the same area as the overlay so the image covers the center-content area */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* use contain so the image is fully visible */
+    z-index: 1; /* below the overlay which is z-index:2 */
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .about-center-content img.logo-static {
+        /* On small screens, avoid cropping: make image smaller and contain */
+        position: static; /* let the flex wrapper center it */
+        width: auto;
+        height: auto;
+        max-width: 85%;
+        max-height: 60%;
+        object-fit: contain; /* preserve whole image without cropping */
+    }
+}
+
+/* Floating animation wrapper for the illustration */
+.about-center-content .logo-static-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    pointer-events: none;
+    animation: logoFloat 6s ease-in-out infinite;
+}
+
+.about-center-content .logo-static {
+    /* Fill the full area to match overlay width/height */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* cover ensures the image fills the area */
+    transition: transform 140ms ease-out;
+    will-change: transform;
+    z-index: 1;
+}
+
+@keyframes logoFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-22px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Black overlay above the fallback image (mobile only since created in JS on mobile) */
+.about-center-content .logo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Bottom counters container with arc style */
+.about-bottom-panel {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: clamp(30px, 6vw, 80px);
+    z-index: 2;
+    justify-content: center;
+    align-items: flex-end;
+    bottom: 100px;
+}
+
+.about-counter-box {
+    text-align: center;
+    user-select: none;
+    color: rgb(255, 255, 255);
+    font-family: var(--ahy-body-font-grandstander);
+    /* arc positioning approximation */
+    transform-origin: bottom center;
+}
+
+.about-counter-box:nth-child(1) {
+    transform: translateY(15px) rotate(-12deg);
+}
+.about-counter-box:nth-child(2) {
+    transform: translateY(0) rotate(0deg);
+}
+.about-counter-box:nth-child(3) {
+    transform: translateY(15px) rotate(12deg);
+}
+
+.count {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    color: rgb(255, 255, 255);
+    margin-bottom: 6px;
+    font-family: var(--ahy-heading-font-tomorrow);
+}
+
+.count::after {
+    content: "+";
+}
+
+.about-counter-box h6 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: rgb(255, 255, 255);
+    margin: 0;
+}
+
+#progress-container {
+    position: relative;
+    z-index: 10;
+    color: rgb(255, 255, 255);
+    font-size: 5.2rem;
+    user-select: none;
+    pointer-events: none;
+    text-align: center;
+    width: 100%;
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: var(--ahy-weight-medium);
+}
+
+#progress-container[style*="display: none"] {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Responsive: wider logo/canvas and less negative top on small screens */
+@media (max-width: 600px) {
+    .about-center-content {
+        width: 92vw;
+        min-width: 0;
+        padding-left: 8px;
+        padding-right: 8px;
+        top: -150px;
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+    }
+    .about-center-content canvas {
+        max-width: 100vw;
+        padding: 0;
+    }
+    .about-content-wrapper {
+        width: 98%;
+        bottom: 20px;
+    }
+    .about-content {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .about-center-content {
+        width: 98vw;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .about-center-content canvas {
+        max-width: 100vw;
+    }
+ 
+}
+
+/* Our Partners Section Styles */
+.our-partner-section {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    z-index: 3;
+}
+
+.our-partner-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.our-partner-text-column {
+    flex: 1;
+    min-width: 280px;
+    padding: 15px;
+}
+
+.our-partner-text-column p {
+    font-size: 16px;
+    color: #ffffff;
+    line-height: 1.5;
+    font-family: var(--ahy-body-font-grandstander);
+}
+
+.our-partner-logo-grid {
+    display: flex;
+}
+
+.our-partner-logo-wrapper {
+    height: 80px;
+    overflow: hidden;
+    position: relative;
+    border-left: 1px solid #858383;
+    margin-top: 12px;
+}
+
+.our-partner-logo-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    min-width: 200px;
+}
+
+.our-partner-logo-column li {
+    list-style: none;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.our-partner-logo-column img {
+    width: 120px;
+    height: 50px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* Responsive for Our Partners */
+@media (max-width: 900px) {
+    /* On tablets/phones, let scroll pass through the 3D canvas */
+    .about-center-content canvas {
+        pointer-events: none;
+        touch-action: auto;
+    }
+    .about-center-content img.logo-fallback {
+        pointer-events: none;
+        touch-action: auto;
+    }
+    #progress-container {
+        font-size: 2.5rem;
+    }
+    .our-partner-section {
+        width: 95%;
+        bottom: 100px;
+    }
+
+    .our-partner-container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .our-partner-logo-column {
+        padding-left: 0;
+        min-width: none;
+    }
+
+    .our-partner-text-column {
+        border-right: none;
+        padding: 0 0 20px 0;
+        text-align: center;
+    }
+
+    .our-partner-logo-grid {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, auto);
+        gap: 0;
+    }
+
+    .our-partner-logo-wrapper {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        height: 70px;
+        margin-top: 0;
+    }
+
+    .our-partner-logo-column li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 70px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .our-partner-logo-column img {
+        display: block;
+        max-height: 45px;
+        max-width: 110px;
+        object-fit: contain;
+        position: relative;
+        /* right:17%; */
+    }
+
+    .our-partner-logo-wrapper:nth-child(2),
+    .our-partner-logo-wrapper:nth-child(4) {
+        border-left: none;
+    }
+
+    .our-partner-logo-wrapper:nth-child(3),
+    .our-partner-logo-wrapper:nth-child(4) {
+        border-top: none;
+    }
+    .chowdhary-logo{
+        height: 60px !important;
+    }
+
+    .about-bottom-panel{
+        bottom: 190px;
+    }
+}
+@media (min-width:1024px) and (max-width:2590px) {
+    
+    .chowdhary-logo{
+        height: 70px !important;
+    }
+    .digital-ocean-logo{
+        height: 80px !important;
+    }
+    .pay-u-logo{
+        height: 40px !important;
+    }
+}
+
+/* Add this to your aboutUs.css file in the mobile media query section */
+
+@media (max-width: 900px) {
+    /* Ensure aboutUs starts immediately after hero without gaps */
+    .about-scroll-container {
+        margin-top: 0;
+        padding-top: 0;
+    }
+    
+    /* Ensure the sticky wrap doesn't have extra offset */
+    .about-sticky-wrap {
+        top: 0;
+    }
+    
+    /* Adjust main frame to fill viewport properly */
+    .about-main-frame {
+        min-height: 100vh;
+        height: 100vh;
+    }
+    
+    /* Center the logo/content better on mobile */
+    .about-center-content {
+        width: 92vw;
+        min-width: 0;
+        padding-left: 8px;
+        padding-right: 8px;
+        top: -80px; /* Adjusted from -150px to reduce downward shift */
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Add center alignment */
+    }
+    
+    /* On tablets/phones, let scroll pass through the 3D canvas */
+    .about-center-content canvas {
+        pointer-events: none;
+        touch-action: auto;
+    }
+    
+    .about-center-content img.logo-fallback {
+        pointer-events: none;
+        touch-action: auto;
+    }
+    
+    #progress-container {
+        font-size: 2.5rem;
+    }
+    
+    .our-partner-section {
+        width: 95%;
+        bottom: 100px;
+    }
+    
+    .our-partner-container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .our-partner-logo-column {
+        padding-left: 0;
+        min-width: none;
+    }
+    
+    .our-partner-text-column {
+        border-right: none;
+        padding: 0 0 20px 0;
+        text-align: center;
+    }
+    
+    .our-partner-logo-grid {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, auto);
+        gap: 0;
+    }
+    
+    .our-partner-logo-wrapper {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        height: 70px;
+        margin-top: 0;
+    }
+    
+    .our-partner-logo-column li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 70px;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .our-partner-logo-column img {
+        display: block;
+        max-height: 45px;
+        max-width: 110px;
+        object-fit: contain;
+        position: relative;
+    }
+    
+    .our-partner-logo-wrapper:nth-child(2),
+    .our-partner-logo-wrapper:nth-child(4) {
+        border-left: none;
+    }
+    
+    .our-partner-logo-wrapper:nth-child(3),
+    .our-partner-logo-wrapper:nth-child(4) {
+        border-top: none;
+    }
+    
+    .chowdhary-logo {
+        height: 60px !important;
+    }
+    
+    .about-bottom-panel {
+        bottom: 190px;
+    }
+}
+        /* .our-partner-container{
+            display: flex;
+            justify-content: center;
+        }                                      */
+      .our-partner-text-column {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+
+      }
+      .our-partner-text-column p {
+          margin: 0 0 1.5rem 0;
+      }
+      .our-partner-text-column .blreveal-static-btn {
+          --btn-bg: #ffffff;
+          --btn-text: #000;
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+          background: var(--btn-bg);
+          color: var(--btn-text);
+          padding: clamp(0.6rem, 1.5vw, 1rem) clamp(1.2rem, 3vw, 2rem);
+          border-radius: 24px;
+          font-family: var(--ahy-body-font-grandstander);
+          font-size: clamp(1rem, 1.5vw, 1.1rem);
+          font-weight: 800;
+          text-decoration: none;
+          white-space: nowrap;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .our-partner-text-column .blreveal-static-btn:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 10px 20px -2px var(--primary-color);
+      }
+           /* OUR CAPABILITIES title — scales 320px → 3000px */
+      #progress {
+          font-size: clamp(2.2rem, 6.5vw, 10rem);
+          line-height: 1.1;
+          margin-bottom: clamp(1.5rem, 4vw, 3rem);
+      }
+
+      /* paragraph → button spacing */
+      .our-partner-text-column p {
+          margin: 0 0 clamp(1.8rem, 3vw, 2rem) 0;
+      }
+        @media (max-width: 480px) {
+      .our-partner-section {
+          bottom: auto;
+          top: 40%;
+      }
+  }
+
+@media (min-width:1024px) and (max-width:1440px){
+    .about-center-content{
+        width: 35%;
+    }
+}
+@media (min-width:768px) and (max-width:1440px){
+    .about-center-content{
+        width: 40%;
+    }
+}
+@media (min-width:425px) and (max-width:767px){
+    .about-center-content{
+        width: 65vw;
+    }
+}
+@media (max-width:424px){
+    .about-center-content{
+        width: 95vw;
+    }
+}
+</style>
+        <link rel="stylesheet" href="/css/components/philosophy.css?v=dev" media="print" onload="this.media='all'">
+        <link rel="stylesheet" href="/css/components/techStack.css?v=dev" media="print" onload="this.media='all'">
+        <link rel="stylesheet" href="/css/components/marqueeReveal.css?v=dev" media="print" onload="this.media='all'">
+        <link rel="stylesheet" href="/css/components/whatWeDo.css?v=dev" media="print" onload="this.media='all'">
+        <link rel="stylesheet" href="/css/components/featured-work.css?v=dev" media="print" onload="this.media='all'">
+        <link rel="stylesheet" href="/css/components/diveInWork.css?v=dev" media="print" onload="this.media='all'">
+        <link rel="stylesheet" href="/css/components/testimonial.css?v=dev" media="print" onload="this.media='all'">
+        <link rel="stylesheet" href="/css/components/preFooter.css?v=dev" media="print" onload="this.media='all'">
+        <link rel="stylesheet" href="/css/components/footer.css?v=dev" media="print" onload="this.media='all'">
+        <style>
+.rotating-badge {
+    position: fixed;
+    right: 35px;
+    bottom: 45px;
+    width: 120px;
+    height: 120px;
+    z-index: 999;
+    pointer-events: none; /* allow clicks only on center */
+}
+
+.rotating-badge__wrap {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: visible; /* allow circular text to extend outside */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+.rotating-badge__progress {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    pointer-events: none;
+    display: block;
+}
+
+.rotating-badge__progress .progress-bg {
+    opacity: 1;
+}
+.rotating-badge__progress .progress-fg {
+    transform-origin: center center;
+    stroke: var(--primary-theme-color);
+}
+
+/* layering: progress behind text but above other background */
+.rotating-badge__progress {
+    z-index: 0;
+}
+.rotating-badge__text {
+    z-index: 1;
+}
+.rotating-badge__center {
+    z-index: 2;
+}
+
+.rotating-badge__text {
+    position: absolute;
+    width: 240px; /* a bit larger than container so circle fits */
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    text-align: center;
+    font-family: var(--ahy-body-font-grandstander);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    color: floralwhite;
+    pointer-events: none;
+    transform-origin: center center;
+    text-transform: uppercase;
+}
+
+.rotating-badge__center {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(11, 11, 11, 0.12);
+    pointer-events: auto; /* allow clicking */
+    text-decoration: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.rotating-badge__center svg {
+    display: block;
+}
+.rotating-badge__center img,
+.rotating-badge__center svg {
+    display: block;
+    width: 60%;
+    height: 60%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Slightly scale down on small screens */
+@media (max-width: 700px) {
+    .rotating-badge {
+        width: 92px;
+        height: 92px;
+        right: 10px;
+        bottom: 10px;
+    }
+    .rotating-badge__text {
+        width: 220px;
+        font-size: 16px;
+    }
+    .rotating-badge__center {
+        width: 48px;
+        height: 48px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .rotating-badge__text {
+        transition: none !important;
+    }
+}
+@media (max-width: 700px) {
+    .rotating-badge__text {
+        display: none !important;
+    }
+}
+
+</style>
     </head>
 
     <body class="home-page">
@@ -613,7 +2244,116 @@
                 </div>
             </div>
         </div>
-        <div data-component="header"></div>
+        
+<!-- Menu Component -->
+<div class="ahy-logo" style="z-index: 10">
+    <a href="/" title="homepage">
+        <img src="/assets/ahy-logo.webp" alt="Ahy Logo" loading="eager" fetchpriority="high" decoding="async" width="160" height="48" style="display: block" />
+    </a>
+</div>
+
+<div class="menu-toggle closed">
+    <div class="menu-toggle-icon">
+        <div class="hamburger">
+            <div class="menu-bar" data-position="top"></div>
+            <div class="menu-bar" data-position="bottom"></div>
+        </div>
+    </div>
+
+    <div class="menu-copy">
+        <p>Menu</p>
+    </div>
+</div>
+<div class="overlay">
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+</div>
+
+<div class="overlay-menu modern-menu">
+    <nav class="modern-menu-container">
+        <ul class="modern-menu-list">
+            <li class="modern-menu-item">
+                <a href="/" class="menu-link">Home</a>
+            </li>
+
+            <!-- Who We Are -->
+            <li class="modern-menu-item has-submenu">
+                <p class="menu-link"><a href="/about">Who We Are</a></p>
+                <ul class="submenu">
+                    <li class="submenu-item">
+                        <a href="/our-story" class="submenu-link">Our Story</a>
+                    </li>
+                    <li class="submenu-item">
+                        <a href="/team" class="submenu-link">Our Team</a>
+                    </li>
+                    <!-- <li class="submenu-item">
+                        <a href="/partners" class="submenu-link">Partners</a>
+                    </li> -->
+                </ul>
+            </li>
+
+            <!-- What We Do -->
+            <li class="modern-menu-item has-submenu">
+                <p class="menu-link"><a href="/services">What We Do</a></p>
+                <ul class="submenu">
+                    <li class="submenu-item"><a href="/omnicommerce-systems" class="submenu-link">OmniCommerce Systems</a></li>
+                    <li class="submenu-item"><a href="/composable-commerce" class="submenu-link">Composable Commerce</a></li>
+                    <li class="submenu-item"><a href="/commerce-ai" class="submenu-link">Commerce & AI</a></li>
+                    <li class="submenu-item"><a href="/product-experience-design" class="submenu-link">Product & Experience Design</a></li>
+                    <li class="submenu-item"><a href="/digital-experience-engineering" class="submenu-link">Digital Experience Engineering</a></li>
+                    <li class="submenu-item"><a href="/mobile-multiplatform-apps" class="submenu-link">Mobile & Multi-Platform Apps</a></li>
+                    <li class="submenu-item"><a href="/research-innovation" class="submenu-link">Research & Innovation</a></li>
+
+                    <!-- <li class="submenu-item"><a href="/hyva" class="submenu-link">Hyvä Themes</a></li>
+                    <li class="submenu-item"><a href="/shopify-development" class="submenu-link">Shopify</a></li>
+                    <li class="submenu-item"><a href="/reactjs-development" class="submenu-link">ReactJs</a></li>
+                    <li class="submenu-item"><a href="/reactnative-development" class="submenu-link">React Native</a></li> -->
+                </ul>
+            </li>
+
+            <!-- How We Think -->
+            <li class="modern-menu-item has-submenu">
+                <p class="menu-link"><a href="/how-we-think">How We Think</a></p>
+                <ul class="submenu">
+                    <li class="submenu-item"><a href="/our-approach" class="submenu-link">Our Approach</a></li>
+                    <li class="submenu-item"><a href="/architecture-platforms" class="submenu-link">Architecture & Platforms</a></li>
+                    <li class="submenu-item"><a href="/ai-genai-intelligent-systems" class="submenu-link">AI, GenAI & Intelligent Systems</a></li>
+                    <li class="submenu-item"><a href="/design-systems-usability" class="submenu-link">Design Systems & Usability</a></li>
+                    <li class="submenu-item"><a href="/insights" class="submenu-link">Insights</a></li>
+                </ul>
+            </li>
+
+            <li class="modern-menu-item">
+                <a href="https://casestudies.ahyconsulting.com/project-list?utm_source=ahyconsulting&utm_medium=referral&utm_campaign=crosssite" class="menu-link">Case Studies</a>
+                <ul class="submenu"></ul>
+            </li>
+            <li class="modern-menu-item">
+                <a href="/our-capabilities" class="menu-link">Our Capabilities</a>
+                 <ul class="submenu"></ul>
+            </li>
+             <li class="modern-menu-item">
+                <a href="/partners" class="menu-link">Our Partners</a>
+                 <ul class="submenu"></ul>
+            </li>
+            <li class="modern-menu-item">
+                <a href="/career" class="menu-link">Career</a>
+                 <ul class="submenu"></ul>
+            </li>
+
+            <li class="modern-menu-item">
+                <a href="/contact" class="menu-link">Contact</a>
+                 <ul class="submenu"></ul>
+            </li>
+        </ul>
+    </nav>
+</div>
+
 
         <!-- Background -->
         <div class="gradient-blobs">
@@ -664,23 +2404,1043 @@
         <div id="smooth-wrapper">
             <div id="smooth-content">
                 <main>
-                    <div data-component="hero"></div>
-                    <div data-component="aboutUs"></div>
-                    <div data-component="philosophy"></div>
-                    <div data-component="techStack"></div>
-                    <div data-component="marqueeReveal"></div>
-                    <div data-component="whatWeDo"></div>
-                    <div data-component="featured-work"></div>
-                    <div data-component="diveInWork"></div>
-                    <div data-component="testimonial"></div>
-                    <div data-component="preFooter"></div>
+                    
+<section class="hero">
+
+  <h1 class="anti-text-selection">Ahy Consulting</h1>
+
+  <div class="hero-copy">
+    <p>From pixels to performance, we design results.</p>
+  </div>
+
+  <div class="video-container-mobile">
+    <div class="video-preview">
+      <div class="video-wrapper" style="background-color: black;">
+        <video poster="/assets/poster-showreel-mobile.webp" class="mobile-video" loop muted playsinline preload="none"
+          src="/assets/ahy_showreel_mobile.mp4">
+          <track kind="captions" srclang="en" label="English">
+        </video>
+      </div>
+    </div>
+    <div class="video-title">
+      <p>PRO Showreel</p>
+      <p id="showreel-year-mobile"></p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="intro">
+  <div class="video-container-desktop">
+    <div class="video-preview">
+      <div class="video-wrapper">
+        <video poster="/assets/poster-showreel-desktop.webp" class="desktop-video" loop muted playsinline
+          preload="none" src="/assets/ahy_showreel_desktop.mp4">
+          <track kind="captions" srclang="en" label="English">
+        </video>
+      </div>
+    </div>
+    <div class="video-title">
+      <p>PRO Showreel</p>
+      <p id="showreel-year-desktop"></p>
+    </div>
+  </div>
+
+
+
+</section>
+
+<!-- Hero styles are now in css/components/hero.css -->
+<!-- Only critical above-the-fold styles kept inline for fast first paint -->
+<style>
+  /* Critical: Prevent layout shift before CSS loads */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .video-container-mobile {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .video-container-mobile {
+      display: flex;
+    }
+
+    .video-container-desktop {
+      display: none !important;
+    }
+
+    .intro {
+      display: none !important;
+    }
+  }
+
+  .intro video,
+  .video-container-desktop video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.5rem;
+    object-fit: cover !important;
+    /* 🔥 THIS is the key */
+    pointer-events: none;
+  }
+</style>
+
+
+                    
+<section class="about-scroll-container">
+    <div class="about-sticky-wrap">
+        <div class="about-main-frame">
+            <div class="about-center-content">
+                <div id="progress-container">
+                    <div class="alfa-slab-one-regular" id="progress">
+                        OUR <br />
+                        CAPABILITIES
+                    </div>
+
+                </div>
+            </div>
+            <div class="about-bottom-panel">
+                <div class="about-counter-box" id="counter1">
+                    <img src="assets/tick-2.svg" alt="Tick" class="counter-icon" loading="lazy" decoding="async"
+                        height="100%" width="100%" />
+                    <span class="count">230</span>
+                    <p>Projects Delivered</p>
+                </div>
+                <div class="about-counter-box" id="counter2">
+                    <img src="assets/arrow-up.svg" alt="Arrow up" class="counter-icon" loading="lazy" decoding="async"
+                        height="100%" width="100%" />
+                    <span class="count">20</span>
+                    <p>Years of expertise</p>
+                </div>
+                <div class="about-counter-box" id="counter3">
+                    <img src="assets/star.svg" alt="Star" class="counter-icon" loading="lazy" decoding="async"
+                        height="100%" width="100%" />
+                    <span class="count">183</span>
+                    <p>Client Reviews</p>
+                </div>
+            </div>
+
+            <!-- Our Partners Section (integrated) -->
+            <section class="our-partner-section">
+                <div class="our-partner-container">
+                    <div class="our-partner-text-column">
+                        <p>                                                                                                                                                                                           
+                            Every business challenge requires a different combination of expertise. Explore the capabilities we bring together to design, engineer, modernize, and evolve intelligent digital systems.
+                        </p>                                                                                                                                                                                          
+                        <a href="/our-capabilities" class="blreveal-static-btn">                                                                                                         
+                            Explore Our Capabilities           
+                        </a>                                                                                                                                                                                          
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+
+<!-- <style>
+        /* .our-partner-container{
+            display: flex;
+            justify-content: center;
+        }                                     
+      .our-partner-text-column {                                                                                                                                                                    
+          display: flex;                  
+          flex-direction: column;                                                                                                                                                                   
+          align-items: center;                                                                                                                                                                      
+          text-align: center;
+          max-width: 70%;                                                                                                                                                                       
+      }                                                                                                                                                                                             
+      .our-partner-text-column p {
+          margin: 0 0 1.5rem 0;                                                                                                                                                                     
+      }                                                                                                                                                                                             
+      .our-partner-text-column .blreveal-static-btn {
+          --btn-bg: #ffffff;                                                                                                                                                                        
+          --btn-text: #000;               
+          display: inline-flex;                                                                                                                                                                     
+          justify-content: center;                                                                                                                                                                  
+          align-items: center;
+          background: var(--btn-bg);                                                                                                                                                                
+          color: var(--btn-text);             
+          padding: clamp(0.6rem, 1.5vw, 1rem) clamp(1.2rem, 3vw, 2rem);
+          border-radius: 24px;                
+          font-family: var(--ahy-body-font-grandstander);                                                                                                                                           
+          font-size: clamp(1rem, 1.5vw, 1.1rem);
+          font-weight: 800;                                                                                                                                                                         
+          text-decoration: none;          
+          white-space: nowrap;                                                                                                                                                                      
+          transition: transform 0.3s ease, box-shadow 0.3s ease;                                                                                                                                    
+      }
+      .our-partner-text-column .blreveal-static-btn:hover {                                                                                                                                         
+          transform: translateY(-4px);        
+          box-shadow: 0 10px 20px -2px var(--primary-color);                                                                                                                                        
+      }        
+           /* OUR CAPABILITIES title — scales 320px → 3000px */                                                                                                                                          
+      /* #progress {                             
+          font-size: clamp(2.2rem, 6.5vw, 10rem);                                                                                                                                                     
+          line-height: 1.1;                   
+          margin-bottom: clamp(1.5rem, 4vw, 3rem);                                                                                                                                                  
+      }                                                                                                                                                                                              */
+                                                                                                                                                                                                    
+      /* paragraph → button spacing */                                                                                                                                                              
+      /* .our-partner-text-column p {                                                                                                                                                                  
+          margin: 0 0 clamp(1.8rem, 3vw, 2rem) 0;                                                                                                                                                   
+      }
+        @media (max-width: 480px) {
+      .our-partner-section {                                                                                                                                                                        
+          bottom: auto;                       
+          top: 40%;                                                                                                                                                                                 
+      }                                                                                                                                                                                              */
+  /* }  */
+  </style>  -->
+
+                    
+<section class="philosophy-wrapper">
+  <div id="philosophy-smooth-wrapper">
+    <div class="philosophy-stage" id="philosophy-smooth-content">
+
+
+      <section class="philosophy-intro philosophy-slide--0" id="philosophy-slide-0">
+        <div class="philosophy-intro__content">
+          <h1 class="philosophy-intro__title ">How We Think</h1>
+          <p class="philosophy-intro__txt">
+            Technology decisions shape businesses long after implementation is complete. 
+            We approach technology as a strategic lever, one that reduces operational drag, enables scale, and creates long-term advantage. 
+            <span class="highlighted-text-philosophy">Our responsibility is not to push tools or trends, but to design clear, resilient systems that produce clarity, resilience and results.</span>
+          </p>
+        </div>
+        <picture>
+          <source srcset="/assets/philosophy-new-1.webp" media="(min-width: 1400px)">
+          <source srcset="/assets/philosophy-new-1.webp" media="(min-width: 1024px)">
+          <source srcset="/assets/philosophy-new-1-mobile.webp" media="(min-width: 600px)">
+          <img class="philosophy-intro__img philosophy-intro__img--1" src="/assets/philosophy-new-1-mobile.webp"
+            alt="Philosophy Intro Image" loading="lazy" height="100%" width="100%">
+        </picture>
+
+        <picture>
+          <source type="image/webp" srcset="/assets/philosophy-new-2-390.webp 390w, /assets/philosophy-new-2-390.webp 780w, /assets/philosophy-new-2-390 1170w" sizes="(max-width:600px) 90vw, 390px">
+          <img class="philosophy-intro__img philosophy-intro__img--2" src="/assets/philosophy-new-2-390.webp" alt="Philosophy Image" width="390" height="585" decoding="async" fetchpriority="high">
+        </picture>
+      </section>
+
+
+      <section class="philosophy-slide philosophy-slide--1" id="philosophy-slide-1">
+        <div class="philosophy-col philosophy-col--1">
+          <div class="philosophy-col__content philosophy-col__content--1">
+            <h2 class="philosophy-col__content-title ">
+              <span class="philosophy-line__inner spacing-fix ">Precision</span><br />
+              <span class="philosophy-line__inner">Evolved</span>
+            </h2>
+            <div class="philosophy-col__content-wrap">
+              <p class="philosophy-col__content-txt">
+                In a market driven by speed, we choose intent.
+                <span class="brush-pink">Precision</span>, to us, is the discipline of making fewer but better decisions, across systems, experiences, and long-term direction. 
+                We help businesses move forward with clarity, designing solutions that remain relevant as scale, complexity and expectations evolve. 
+              </p>
+              <p class="philosophy-slide-link">
+                <span class="philosophy-slide-link__circ"></span>
+                <span class="philosophy-slide-link__line"></span>
+              </p>
+            </div>
+          </div>
+          <!-- <a href="#philosophy-slide-2" class="philosophy-slide__scroll-link">
+            <div class="philosophy-slide__scroll-line"></div>
+          </a> -->
+        </div>
+        <div class="philosophy-col philosophy-col--2">
+          <div class="philosophy-col__image-wrap">
+       <picture>
+          <!-- Mobile first -->
+          <source srcset="/assets/precision_mobile_resized.webp" media="(max-width: 599px)">
+
+          <!-- Tablet -->
+          <source srcset="/assets/precision_desktop.webp" media="(max-width: 1399px)">
+
+          <!-- Large desktop -->
+          <source srcset="/assets/precision_zmylvd.webp" media="(min-width: 1400px)">
+
+          <!-- Fallback -->
+          <img
+            src="/assets/precision_mobile.webp"
+            alt="Philosophy Image"
+            width="100%"
+            height="100%"
+            loading="lazy">
+        </picture>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="philosophy-slide philosophy-slide--2" id="philosophy-slide-2">
+        <div class="philosophy-col philosophy-col--1">
+          <div class="philosophy-col__content philosophy-col__content--2">
+            <h2 class="philosophy-col__content-title">
+              <span class="philosophy-line__inner spacing-fix">Clarity</span><br />
+              <span class="philosophy-line__inner">Engineered</span>
+            </h2>
+            <div class="philosophy-col__content-wrap">
+              <div class="philosophy-col__content-txt">
+                <p>
+                  We build and evolve <span class="brush-pink">business-critical platforms</span> across:
+                </p>
+                <ul>
+                  <li>OmniCommerce experiences that unify channels and customer journeys</li>
+                  <li>Commerce &amp; AI systems that drive automation and operational intelligence</li>
+                  <li>GenAI-enabled platforms that support decision-making, personalization, and scale</li>
+                </ul>
+                <p>
+                  We believe clarity is designed, not discovered.
+                </p>
+              </div>
+
+              <p class="philosophy-slide-link">
+                <span class="philosophy-slide-link__circ"></span>
+                <span class="philosophy-slide-link__line"></span>
+              </p>
+            </div>
+
+          </div>
+          <!-- <a href="#philosophy-slide-3" class="philosophy-slide__scroll-link">
+            <div class="philosophy-slide__scroll-line"></div>
+          </a> -->
+        </div>
+        <div class="philosophy-col philosophy-col--2">
+          <div class="philosophy-col__image-wrap">
+            <picture>
+              <source srcset="/assets/clarity-1_sdxk8r.webp" media="(min-width: 1400px)">
+              <source srcset="/assets/clarity-1_sdxk8r.webp" media="(min-width: 1024px)">
+              <source srcset="/assets/clarity-1_sdxk8r.webp" media="(min-width: 600px)">
+              <img class="philosophy-img philosophy-img--1" src="/assets/clarity-1_sdxk8r.webp"
+                alt="Clarity slide image" loading="lazy">
+            </picture>
+          </div>
+        </div>
+      </section>
+
+      <section class="philosophy-slide philosophy-slide--3" id="philosophy-slide-3">
+        <div class="philosophy-col philosophy-col--1">
+          <div class="philosophy-col__content philosophy-col__content--3">
+            <h2 class="philosophy-col__content-title">
+              <span class="philosophy-line__inner spacing-fix">Evolving</span><br />
+              <span class="philosophy-line__inner ">Excellence</span>
+            </h2>
+            <div class="philosophy-col__content-wrap">
+              <p class="philosophy-col__content-txt">
+                Change is constant. Direction is a choice.
+                We <span class="brush-pink">evolve with intent,</span> advancing how systems are conceived, built and sustained.
+                Our commitment to excellence is not defined by trends, but by long-term relevance and resilience.
+              </p>
+              <p class="philosophy-slide-link">
+                <span class="philosophy-slide-link__circ"></span>
+                <span class="philosophy-slide-link__line"></span>
+              </p>
+            </div>
+          </div>
+          <!-- <a href="#philosophy-slide-4" class="philosophy-slide__scroll-link">
+            <div class="philosophy-slide__scroll-line"></div>
+          </a> -->
+        </div>
+        <div class="philosophy-col philosophy-col--2">
+          <div class="philosophy-col__image-wrap">
+            <img class="philosophy-img philosophy-img--1" src="/assets/evolution_11zon.webp" alt="Philosophy Image" />
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+                    
+<section class="footer">
+    <div class="object-container">
+        <div class="object html">
+           AI Solutions
+        </div>
+
+        <div class="object css">
+            Search & Discovery
+        </div>
+        <div class="object js">
+            eCommerce
+        </div>
+        <div class="object react">
+            Automation
+        </div>
+        <div class="object node">
+            System Integration
+        </div>
+        <div class="object sql">
+           Cloud Engineering
+        </div>
+        <div class="object git">
+            API Development
+        </div>
+        <div class="object docker">
+            Performance Optimization
+        </div>
+        <div class="object aws">
+           
+            DevOps
+        </div>
+        <div class="object php">
+            
+
+            Security
+        </div>
+        <div class="object magento">
+            
+            Technical Architecture
+        </div>
+         <div class="object magento">
+            
+            Digital Modernization
+        </div>
+    </div>
+
+    <div class="footer-content">
+        <h1>
+            <span class="code">Code.</span>
+            <span class="create">Create.</span>
+            <span class="conquer">Conquer.</span>
+            <br />
+            <span class="subtitle">Building What's Next</span>
+        </h1>
+    </div>
+</section>
+
+                    
+<section class="marquee-section">
+
+    <div class="marquee-cards">
+        <!-- CARD 1 -->
+        <div class="marquee-card">
+            <div class="marquee-card-marquee">
+                <div class="marquee-track">
+                    <h1>INNOVATION</h1>
+                    <h1>TECHNOLOGY</h1>
+                    <h1>STRATEGY</h1>
+                    <h1>GROWTH</h1>
+                </div>
+            </div>
+            <div class="marquee-card-wrapper">
+                <div class="marquee-card-img">
+                    <div class="marquee-overlay"></div>
+                    <div class="marquee-img" style="
+                        background-image:url('/assets/marquee-reveal-bg-img.webp');
+                        background-size:cover;
+                        background-position:center;
+                    "></div>
+                    <div class="marquee-card-content">
+                        <div class="marquee-card-title">
+                            <h1 class="marquee-title">
+                                What <span style="color: #e21861;">We</span> Do
+                            </h1>
+                        </div>
+                        <div class="marquee-card-description">
+                            <p class="marquee-description">
+                                We design digital systems for businesses that think long-term. 
+                                Through deliberate strategy and disciplined execution, we create platforms built to scale without friction, adapt without disruption, and endure beyond launch.
+                                Progress, for us, is measured in longevity, not just speed.
+                            </p>
+                        </div>
+                        <a class="blreveal-center-btn" href="/services"
+                            data-default="Explore Our Approach" data-hover="Our Areas of Expertise">
+                            <!-- Wrapper for Grid Stacking -->
+                            <div class="blreveal-btn-text-wrapper">
+                                <!-- Text inserted via JS -->
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+                    
+<section class="featured-body">
+    <section class="featured-services">
+        <div class="featured-services-header">
+            <svg class="svg-desktop" xmlns="http://www.w3.org/2000/svg" viewBox="0 13.5 541.5999755859375 36.400001525878906"
+                data-asc="0.984" width="90%" height="150px">
+                <defs />
+                <g fill="#ffffff">
+                    <g transform="translate(0, 0)">
+                        <path
+                            d="M12.90 49.90Q9.30 49.90 6.38 48.28Q3.45 46.65 1.73 43.53Q0 40.40 0 35.90L0 27.50Q0 20.75 3.80 17.13Q7.60 13.50 14.10 13.50Q20.55 13.50 24.08 16.93Q27.60 20.35 27.60 26.20L27.60 26.40L21.10 26.40L21.10 26Q21.10 24.15 20.33 22.65Q19.55 21.15 18 20.28Q16.45 19.40 14.10 19.40Q10.60 19.40 8.60 21.55Q6.60 23.70 6.60 27.40L6.60 36Q6.60 39.65 8.60 41.88Q10.60 44.10 14.20 44.10Q17.80 44.10 19.45 42.20Q21.10 40.30 21.10 37.40L21.10 36.90L12.80 36.90L12.80 31.30L27.60 31.30L27.60 49.20L21.50 49.20L21.50 45.85L20.60 45.85Q20.25 46.70 19.48 47.65Q18.70 48.60 17.15 49.25Q15.60 49.90 12.90 49.90ZM33.90 49.20L33.90 14.20L40.50 14.20L40.50 43.20L56.50 43.20L56.50 49.20L33.90 49.20ZM61 49.20L61 14.20L67.60 14.20L67.60 49.20L61 49.20ZM74.20 49.20L74.20 14.20L86.45 14.20L92.50 44.70L93.40 44.70L99.45 14.20L111.70 14.20L111.70 49.20L105.30 49.20L105.30 19.05L104.40 19.05L98.40 49.20L87.50 49.20L81.50 19.05L80.60 19.05L80.60 49.20L74.20 49.20ZM118.30 49.20L118.30 14.20L132.70 14.20Q136 14.20 138.53 15.52Q141.05 16.85 142.47 19.25Q143.90 21.65 143.90 24.95L143.90 25.65Q143.90 28.90 142.43 31.33Q140.95 33.75 138.43 35.08Q135.90 36.40 132.70 36.40L124.90 36.40L124.90 49.20L118.30 49.20M124.90 30.40L132.05 30.40Q134.40 30.40 135.85 29.10Q137.30 27.80 137.30 25.55L137.30 25.05Q137.30 22.80 135.85 21.50Q134.40 20.20 132.05 20.20L124.90 20.20L124.90 30.40ZM160.65 49.90Q156.60 49.90 153.50 48.45Q150.40 47 148.65 44.30Q146.90 41.60 146.90 37.80L146.90 36.40L153.40 36.40L153.40 37.80Q153.40 40.95 155.35 42.53Q157.30 44.10 160.65 44.10Q164.05 44.10 165.72 42.75Q167.40 41.40 167.40 39.30Q167.40 37.85 166.57 36.95Q165.75 36.05 164.17 35.48Q162.60 34.90 160.35 34.40L159.20 34.15Q155.60 33.35 153.02 32.13Q150.45 30.90 149.07 28.90Q147.70 26.90 147.70 23.70Q147.70 20.50 149.22 18.23Q150.75 15.95 153.52 14.73Q156.30 13.50 160.05 13.50Q163.80 13.50 166.72 14.77Q169.65 16.05 171.32 18.58Q173 21.10 173 24.90L173 26.40L166.50 26.40L166.50 24.90Q166.50 22.90 165.72 21.68Q164.95 20.45 163.50 19.88Q162.05 19.30 160.05 19.30Q157.05 19.30 155.63 20.43Q154.20 21.55 154.20 23.50Q154.20 24.80 154.88 25.70Q155.55 26.60 156.90 27.20Q158.25 27.80 160.35 28.25L161.50 28.50Q165.25 29.30 168.02 30.55Q170.80 31.80 172.35 33.85Q173.90 35.90 173.90 39.10Q173.90 42.30 172.27 44.73Q170.65 47.15 167.67 48.53Q164.70 49.90 160.65 49.90ZM178.80 49.20L178.80 14.20L201.30 14.20L201.30 20.20L185.40 20.20L185.40 28.55L199.90 28.55L199.90 34.55L185.40 34.55L185.40 43.20L201.60 43.20L201.60 49.20L178.80 49.20ZM232.80 49.90Q226.20 49.90 222.30 46.28Q218.40 42.65 218.40 35.90L218.40 27.50Q218.40 20.75 222.30 17.13Q226.20 13.50 232.80 13.50Q239.40 13.50 243.30 17.13Q247.20 20.75 247.20 27.50L247.20 35.90Q247.20 42.65 243.30 46.28Q239.40 49.90 232.80 49.90M232.80 44Q236.50 44 238.55 41.85Q240.60 39.70 240.60 36.10L240.60 27.30Q240.60 23.70 238.55 21.55Q236.50 19.40 232.80 19.40Q229.15 19.40 227.07 21.55Q225.00 23.70 225.00 27.30L225.00 36.10Q225.00 39.70 227.07 41.85Q229.15 44 232.80 44ZM253 49.20L253 14.20L275 14.20L275 20.20L259.60 20.20L259.60 28.65L273.80 28.65L273.80 34.65L259.60 34.65L259.60 49.20L253 49.20ZM306.00 49.90Q299.40 49.90 295.50 46.28Q291.60 42.65 291.60 35.90L291.60 27.50Q291.60 20.75 295.50 17.13Q299.40 13.50 306.00 13.50Q312.60 13.50 316.50 17.13Q320.40 20.75 320.40 27.50L320.40 35.90Q320.40 42.65 316.50 46.28Q312.60 49.90 306.00 49.90M306.00 44Q309.70 44 311.75 41.85Q313.80 39.70 313.80 36.10L313.80 27.30Q313.80 23.70 311.75 21.55Q309.70 19.40 306.00 19.40Q302.35 19.40 300.27 21.55Q298.20 23.70 298.20 27.30L298.20 36.10Q298.20 39.70 300.27 41.85Q302.35 44 306.00 44ZM339.70 49.90Q335.40 49.90 332.32 48.33Q329.25 46.75 327.63 43.83Q326 40.90 326 36.90L326 14.20L332.60 14.20L332.60 37.10Q332.60 40.30 334.42 42.15Q336.25 44 339.70 44Q343.15 44 344.97 42.15Q346.80 40.30 346.80 37.10L346.80 14.20L353.40 14.20L353.40 36.90Q353.40 40.90 351.77 43.83Q350.15 46.75 347.07 48.33Q344 49.90 339.70 49.90ZM359.80 49.20L359.80 14.20L375 14.20Q378.30 14.20 380.75 15.35Q383.20 16.50 384.55 18.60Q385.90 20.70 385.90 23.55L385.90 24.15Q385.90 27.30 384.40 29.25Q382.90 31.20 380.70 32.10L380.70 33Q382.70 33.10 383.80 34.38Q384.90 35.65 384.90 37.75L384.90 49.20L378.30 49.20L378.30 38.70Q378.30 37.50 377.68 36.75Q377.05 36 375.60 36L366.40 36L366.40 49.20L359.80 49.20M366.40 30L374.30 30Q376.65 30 377.98 28.73Q379.30 27.45 379.30 25.35L379.30 24.85Q379.30 22.75 378 21.48Q376.70 20.20 374.30 20.20L366.40 20.20L366.40 30ZM406.60 49.20L402 14.20L408.55 14.20L411.95 44.60L412.85 44.60L417.25 14.20L428.65 14.20L433.05 44.60L433.95 44.60L437.35 14.20L443.90 14.20L439.30 49.20L427.90 49.20L423.40 18.10L422.50 18.10L418 49.20L406.60 49.20ZM462.00 49.90Q455.40 49.90 451.50 46.28Q447.60 42.65 447.60 35.90L447.60 27.50Q447.60 20.75 451.50 17.13Q455.40 13.50 462.00 13.50Q468.60 13.50 472.50 17.13Q476.40 20.75 476.40 27.50L476.40 35.90Q476.40 42.65 472.50 46.28Q468.60 49.90 462.00 49.90M462.00 44Q465.70 44 467.75 41.85Q469.80 39.70 469.80 36.10L469.80 27.30Q469.80 23.70 467.75 21.55Q465.70 19.40 462.00 19.40Q458.35 19.40 456.27 21.55Q454.20 23.70 454.20 27.30L454.20 36.10Q454.20 39.70 456.27 41.85Q458.35 44 462.00 44ZM482.20 49.20L482.20 14.20L497.40 14.20Q500.70 14.20 503.15 15.35Q505.60 16.50 506.95 18.60Q508.30 20.70 508.30 23.55L508.30 24.15Q508.30 27.30 506.80 29.25Q505.30 31.20 503.10 32.10L503.10 33Q505.10 33.10 506.20 34.38Q507.30 35.65 507.30 37.75L507.30 49.20L500.70 49.20L500.70 38.70Q500.70 37.50 500.07 36.75Q499.45 36 498 36L488.80 36L488.80 49.20L482.20 49.20M488.80 30L496.70 30Q499.05 30 500.38 28.73Q501.70 27.45 501.70 25.35L501.70 24.85Q501.70 22.75 500.40 21.48Q499.10 20.20 496.70 20.20L488.80 20.20L488.80 30ZM513.80 49.20L513.80 14.20L520.40 14.20L520.40 28.10L521.30 28.10L532.65 14.20L541.10 14.20L526.50 31.45L541.60 49.20L532.90 49.20L521.30 35L520.40 35L520.40 49.20L513.80 49.20Z" />
+                    </g>
+                </g>
+            </svg>
+
+            <svg class="svg-mobile" xmlns="http://www.w3.org/2000/svg" viewBox="0 18.600000381469727 174.1999969482422 41.650001525878906" data-asc="1.193" width="174.1999969482422" height="41.650001525878906"><defs/><g fill="#ffffff"><g transform="translate(0, 0)"><path d="M11.10 60.25Q6.90 60.25 4.48 58.50Q2.05 56.75 1.02 53.58Q0 50.40 0 46.25L0 32.65Q0 28.35 1.10 25.20Q2.20 22.05 4.88 20.33Q7.55 18.60 12.15 18.60Q16.65 18.60 19.23 20.10Q21.80 21.60 22.90 24.25Q24.00 26.90 24.00 30.45L24.00 33.05L15.25 33.05L15.25 29.75Q15.25 28.45 15.08 27.35Q14.90 26.25 14.28 25.58Q13.65 24.90 12.25 24.90Q10.80 24.90 10.15 25.68Q9.50 26.45 9.32 27.60Q9.15 28.75 9.15 30.00L9.15 48.75Q9.15 50.10 9.43 51.28Q9.70 52.45 10.43 53.18Q11.15 53.90 12.50 53.90Q13.90 53.90 14.65 53.15Q15.40 52.40 15.70 51.20Q16 50.00 16 48.65L16 43.90L12.35 43.90L12.35 38.65L24.05 38.65L24.05 59.65L18.15 59.65L17.65 56.30Q16.85 58.00 15.30 59.13Q13.75 60.25 11.10 60.25ZM29.65 59.65L29.65 19.15L38.60 19.15L38.60 53.60L47.90 53.60L47.90 59.65L29.65 59.65ZM51.85 59.65L51.85 19.15L60.80 19.15L60.80 59.65L51.85 59.65ZM66.70 59.65L67.40 19.15L77.00 19.15L81.45 42.70L86.25 19.15L95.50 19.15L96.20 59.65L89.85 59.65L89.10 32.70L84.40 59.65L78.75 59.65L73.75 32.50L73.15 59.65L66.70 59.65ZM102.05 59.65L102.05 19.15L115.65 19.15Q119.30 19.15 121.65 20.53Q124.00 21.90 125.15 24.53Q126.30 27.15 126.30 30.90Q126.30 35.60 124.75 38.08Q123.20 40.55 120.55 41.50Q117.90 42.45 114.60 42.45L111.00 42.45L111.00 59.65L102.05 59.65M111.00 36.20L114.00 36.20Q115.65 36.20 116.50 35.60Q117.35 35 117.63 33.80Q117.90 32.60 117.90 30.75Q117.90 29.20 117.68 28.03Q117.45 26.85 116.60 26.15Q115.75 25.45 113.95 25.45L111.00 25.45L111.00 36.20ZM140.95 60.25Q137.15 60.25 134.60 58.90Q132.05 57.55 130.75 54.73Q129.45 51.90 129.30 47.40L136.95 46.25Q137 48.85 137.43 50.45Q137.85 52.05 138.63 52.75Q139.40 53.45 140.50 53.45Q141.90 53.45 142.32 52.50Q142.75 51.55 142.75 50.50Q142.75 48.00 141.55 46.28Q140.35 44.55 138.30 42.80L134.80 39.75Q132.50 37.80 130.93 35.33Q129.35 32.85 129.35 29.20Q129.35 24.05 132.40 21.33Q135.45 18.60 140.70 18.60Q143.95 18.60 145.93 19.70Q147.90 20.80 148.93 22.58Q149.95 24.35 150.32 26.33Q150.70 28.30 150.75 30.10L143.05 31.05Q143 29.25 142.82 27.93Q142.65 26.60 142.10 25.88Q141.55 25.15 140.40 25.15Q139.15 25.15 138.57 26.20Q138 27.25 138 28.30Q138 30.55 139.07 31.98Q140.15 33.40 141.90 34.95L145.25 37.90Q147.90 40.15 149.72 43Q151.55 45.85 151.55 50.05Q151.55 52.90 150.25 55.23Q148.95 57.55 146.57 58.90Q144.20 60.25 140.95 60.25ZM155.90 59.65L155.90 19.15L174.10 19.15L174.10 25.25L164.85 25.25L164.85 35.30L171.90 35.30L171.90 41.50L164.85 41.50L164.85 53.60L174.20 53.60L174.20 59.65L155.90 59.65Z"/></g></g></svg>
+        </div>
+
+        <div class="featured-services-header">
+            <svg class="svg-desktop" xmlns="http://www.w3.org/2000/svg" viewBox="0 13.5 541.5999755859375 36.400001525878906"
+                data-asc="0.984" width="90%" height="150px">
+                <defs />
+                <g fill="#ffffff">
+                    <g transform="translate(0, 0)">
+                        <path
+                            d="M12.90 49.90Q9.30 49.90 6.38 48.28Q3.45 46.65 1.73 43.53Q0 40.40 0 35.90L0 27.50Q0 20.75 3.80 17.13Q7.60 13.50 14.10 13.50Q20.55 13.50 24.08 16.93Q27.60 20.35 27.60 26.20L27.60 26.40L21.10 26.40L21.10 26Q21.10 24.15 20.33 22.65Q19.55 21.15 18 20.28Q16.45 19.40 14.10 19.40Q10.60 19.40 8.60 21.55Q6.60 23.70 6.60 27.40L6.60 36Q6.60 39.65 8.60 41.88Q10.60 44.10 14.20 44.10Q17.80 44.10 19.45 42.20Q21.10 40.30 21.10 37.40L21.10 36.90L12.80 36.90L12.80 31.30L27.60 31.30L27.60 49.20L21.50 49.20L21.50 45.85L20.60 45.85Q20.25 46.70 19.48 47.65Q18.70 48.60 17.15 49.25Q15.60 49.90 12.90 49.90ZM33.90 49.20L33.90 14.20L40.50 14.20L40.50 43.20L56.50 43.20L56.50 49.20L33.90 49.20ZM61 49.20L61 14.20L67.60 14.20L67.60 49.20L61 49.20ZM74.20 49.20L74.20 14.20L86.45 14.20L92.50 44.70L93.40 44.70L99.45 14.20L111.70 14.20L111.70 49.20L105.30 49.20L105.30 19.05L104.40 19.05L98.40 49.20L87.50 49.20L81.50 19.05L80.60 19.05L80.60 49.20L74.20 49.20ZM118.30 49.20L118.30 14.20L132.70 14.20Q136 14.20 138.53 15.52Q141.05 16.85 142.47 19.25Q143.90 21.65 143.90 24.95L143.90 25.65Q143.90 28.90 142.43 31.33Q140.95 33.75 138.43 35.08Q135.90 36.40 132.70 36.40L124.90 36.40L124.90 49.20L118.30 49.20M124.90 30.40L132.05 30.40Q134.40 30.40 135.85 29.10Q137.30 27.80 137.30 25.55L137.30 25.05Q137.30 22.80 135.85 21.50Q134.40 20.20 132.05 20.20L124.90 20.20L124.90 30.40ZM160.65 49.90Q156.60 49.90 153.50 48.45Q150.40 47 148.65 44.30Q146.90 41.60 146.90 37.80L146.90 36.40L153.40 36.40L153.40 37.80Q153.40 40.95 155.35 42.53Q157.30 44.10 160.65 44.10Q164.05 44.10 165.72 42.75Q167.40 41.40 167.40 39.30Q167.40 37.85 166.57 36.95Q165.75 36.05 164.17 35.48Q162.60 34.90 160.35 34.40L159.20 34.15Q155.60 33.35 153.02 32.13Q150.45 30.90 149.07 28.90Q147.70 26.90 147.70 23.70Q147.70 20.50 149.22 18.23Q150.75 15.95 153.52 14.73Q156.30 13.50 160.05 13.50Q163.80 13.50 166.72 14.77Q169.65 16.05 171.32 18.58Q173 21.10 173 24.90L173 26.40L166.50 26.40L166.50 24.90Q166.50 22.90 165.72 21.68Q164.95 20.45 163.50 19.88Q162.05 19.30 160.05 19.30Q157.05 19.30 155.63 20.43Q154.20 21.55 154.20 23.50Q154.20 24.80 154.88 25.70Q155.55 26.60 156.90 27.20Q158.25 27.80 160.35 28.25L161.50 28.50Q165.25 29.30 168.02 30.55Q170.80 31.80 172.35 33.85Q173.90 35.90 173.90 39.10Q173.90 42.30 172.27 44.73Q170.65 47.15 167.67 48.53Q164.70 49.90 160.65 49.90ZM178.80 49.20L178.80 14.20L201.30 14.20L201.30 20.20L185.40 20.20L185.40 28.55L199.90 28.55L199.90 34.55L185.40 34.55L185.40 43.20L201.60 43.20L201.60 49.20L178.80 49.20ZM232.80 49.90Q226.20 49.90 222.30 46.28Q218.40 42.65 218.40 35.90L218.40 27.50Q218.40 20.75 222.30 17.13Q226.20 13.50 232.80 13.50Q239.40 13.50 243.30 17.13Q247.20 20.75 247.20 27.50L247.20 35.90Q247.20 42.65 243.30 46.28Q239.40 49.90 232.80 49.90M232.80 44Q236.50 44 238.55 41.85Q240.60 39.70 240.60 36.10L240.60 27.30Q240.60 23.70 238.55 21.55Q236.50 19.40 232.80 19.40Q229.15 19.40 227.07 21.55Q225.00 23.70 225.00 27.30L225.00 36.10Q225.00 39.70 227.07 41.85Q229.15 44 232.80 44ZM253 49.20L253 14.20L275 14.20L275 20.20L259.60 20.20L259.60 28.65L273.80 28.65L273.80 34.65L259.60 34.65L259.60 49.20L253 49.20ZM306.00 49.90Q299.40 49.90 295.50 46.28Q291.60 42.65 291.60 35.90L291.60 27.50Q291.60 20.75 295.50 17.13Q299.40 13.50 306.00 13.50Q312.60 13.50 316.50 17.13Q320.40 20.75 320.40 27.50L320.40 35.90Q320.40 42.65 316.50 46.28Q312.60 49.90 306.00 49.90M306.00 44Q309.70 44 311.75 41.85Q313.80 39.70 313.80 36.10L313.80 27.30Q313.80 23.70 311.75 21.55Q309.70 19.40 306.00 19.40Q302.35 19.40 300.27 21.55Q298.20 23.70 298.20 27.30L298.20 36.10Q298.20 39.70 300.27 41.85Q302.35 44 306.00 44ZM339.70 49.90Q335.40 49.90 332.32 48.33Q329.25 46.75 327.63 43.83Q326 40.90 326 36.90L326 14.20L332.60 14.20L332.60 37.10Q332.60 40.30 334.42 42.15Q336.25 44 339.70 44Q343.15 44 344.97 42.15Q346.80 40.30 346.80 37.10L346.80 14.20L353.40 14.20L353.40 36.90Q353.40 40.90 351.77 43.83Q350.15 46.75 347.07 48.33Q344 49.90 339.70 49.90ZM359.80 49.20L359.80 14.20L375 14.20Q378.30 14.20 380.75 15.35Q383.20 16.50 384.55 18.60Q385.90 20.70 385.90 23.55L385.90 24.15Q385.90 27.30 384.40 29.25Q382.90 31.20 380.70 32.10L380.70 33Q382.70 33.10 383.80 34.38Q384.90 35.65 384.90 37.75L384.90 49.20L378.30 49.20L378.30 38.70Q378.30 37.50 377.68 36.75Q377.05 36 375.60 36L366.40 36L366.40 49.20L359.80 49.20M366.40 30L374.30 30Q376.65 30 377.98 28.73Q379.30 27.45 379.30 25.35L379.30 24.85Q379.30 22.75 378 21.48Q376.70 20.20 374.30 20.20L366.40 20.20L366.40 30ZM406.60 49.20L402 14.20L408.55 14.20L411.95 44.60L412.85 44.60L417.25 14.20L428.65 14.20L433.05 44.60L433.95 44.60L437.35 14.20L443.90 14.20L439.30 49.20L427.90 49.20L423.40 18.10L422.50 18.10L418 49.20L406.60 49.20ZM462.00 49.90Q455.40 49.90 451.50 46.28Q447.60 42.65 447.60 35.90L447.60 27.50Q447.60 20.75 451.50 17.13Q455.40 13.50 462.00 13.50Q468.60 13.50 472.50 17.13Q476.40 20.75 476.40 27.50L476.40 35.90Q476.40 42.65 472.50 46.28Q468.60 49.90 462.00 49.90M462.00 44Q465.70 44 467.75 41.85Q469.80 39.70 469.80 36.10L469.80 27.30Q469.80 23.70 467.75 21.55Q465.70 19.40 462.00 19.40Q458.35 19.40 456.27 21.55Q454.20 23.70 454.20 27.30L454.20 36.10Q454.20 39.70 456.27 41.85Q458.35 44 462.00 44ZM482.20 49.20L482.20 14.20L497.40 14.20Q500.70 14.20 503.15 15.35Q505.60 16.50 506.95 18.60Q508.30 20.70 508.30 23.55L508.30 24.15Q508.30 27.30 506.80 29.25Q505.30 31.20 503.10 32.10L503.10 33Q505.10 33.10 506.20 34.38Q507.30 35.65 507.30 37.75L507.30 49.20L500.70 49.20L500.70 38.70Q500.70 37.50 500.07 36.75Q499.45 36 498 36L488.80 36L488.80 49.20L482.20 49.20M488.80 30L496.70 30Q499.05 30 500.38 28.73Q501.70 27.45 501.70 25.35L501.70 24.85Q501.70 22.75 500.40 21.48Q499.10 20.20 496.70 20.20L488.80 20.20L488.80 30ZM513.80 49.20L513.80 14.20L520.40 14.20L520.40 28.10L521.30 28.10L532.65 14.20L541.10 14.20L526.50 31.45L541.60 49.20L532.90 49.20L521.30 35L520.40 35L520.40 49.20L513.80 49.20Z" />
+                    </g>
+                </g>
+            </svg>
+
+            <svg class="svg-mobile" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 18.700000762939453 141.10000610351562 41.5" data-asc="1.193" width="141.10000610351562"
+                height="41.5">
+                <defs />
+                <g fill="#ffffff">
+                    <g transform="translate(0, 0)">
+                        <path
+                            d="M11.60 60.20Q7.30 60.20 4.75 58.60Q2.20 57.00 1.10 54.00Q0 51.00 0 46.90L0 31.75Q0 27.65 1.10 24.73Q2.20 21.80 4.75 20.25Q7.30 18.70 11.60 18.70Q16 18.70 18.53 20.25Q21.05 21.80 22.18 24.73Q23.30 27.65 23.30 31.75L23.30 46.95Q23.30 51.00 22.18 53.98Q21.05 56.95 18.53 58.58Q16 60.20 11.60 60.20M11.60 54.75Q13.45 54.75 14.33 53.95Q15.20 53.15 15.50 51.75Q15.80 50.35 15.80 48.70L15.80 30.05Q15.80 28.35 15.50 27.00Q15.20 25.65 14.33 24.88Q13.45 24.10 11.60 24.10Q9.85 24.10 8.95 24.88Q8.05 25.65 7.75 27.00Q7.45 28.35 7.45 30.05L7.45 48.70Q7.45 50.35 7.73 51.75Q8 53.15 8.90 53.95Q9.80 54.75 11.60 54.75ZM28.75 59.65L28.75 19.15L45.40 19.15L45.40 24.25L36.15 24.25L36.15 36.05L43.70 36.05L43.70 41.20L36.15 41.20L36.15 59.65L28.75 59.65ZM72.55 60.20Q68.25 60.20 65.70 58.60Q63.15 57.00 62.05 54.00Q60.95 51.00 60.95 46.90L60.95 31.75Q60.95 27.65 62.05 24.73Q63.15 21.80 65.70 20.25Q68.25 18.70 72.55 18.70Q76.95 18.70 79.48 20.25Q82 21.80 83.13 24.73Q84.25 27.65 84.25 31.75L84.25 46.95Q84.25 51.00 83.13 53.98Q82 56.95 79.48 58.58Q76.95 60.20 72.55 60.20M72.55 54.75Q74.40 54.75 75.28 53.95Q76.15 53.15 76.45 51.75Q76.75 50.35 76.75 48.70L76.75 30.05Q76.75 28.35 76.45 27.00Q76.15 25.65 75.28 24.88Q74.40 24.10 72.55 24.10Q70.80 24.10 69.90 24.88Q69 25.65 68.70 27.00Q68.40 28.35 68.40 30.05L68.40 48.70Q68.40 50.35 68.68 51.75Q68.95 53.15 69.85 53.95Q70.75 54.75 72.55 54.75ZM100.80 60.20Q96.30 60.20 93.80 58.55Q91.30 56.90 90.35 53.85Q89.40 50.80 89.40 46.55L89.40 19.15L96.60 19.15L96.60 47.40Q96.60 49.30 96.85 50.98Q97.10 52.65 98.03 53.68Q98.95 54.70 100.80 54.70Q102.75 54.70 103.63 53.68Q104.50 52.65 104.78 50.98Q105.05 49.30 105.05 47.40L105.05 19.15L112.20 19.15L112.20 46.55Q112.20 50.80 111.25 53.85Q110.30 56.90 107.83 58.55Q105.35 60.20 100.80 60.20ZM118 59.65L118 19.15L127.70 19.15Q131.80 19.15 134.63 20.13Q137.45 21.10 138.93 23.45Q140.40 25.80 140.40 29.85Q140.40 32.30 139.95 34.25Q139.50 36.20 138.43 37.58Q137.35 38.95 135.45 39.70L141.10 59.65L133.70 59.65L128.80 41.10L125.40 41.10L125.40 59.65L118 59.65M125.40 36.45L127.70 36.45Q129.85 36.45 131.13 35.83Q132.40 35.20 132.95 33.83Q133.50 32.45 133.50 30.30Q133.50 27.25 132.38 25.73Q131.25 24.20 128.10 24.20L125.40 24.20L125.40 36.45Z" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <div class="featured-services-header">
+            <svg class="svg-desktop" xmlns="http://www.w3.org/2000/svg" viewBox="0 13.5 541.5999755859375 36.400001525878906"
+                data-asc="0.984" width="90%" height="150px">
+                <defs />
+                <g fill="#ffffff">
+                    <g transform="translate(0, 0)">
+                        <path
+                            d="M12.90 49.90Q9.30 49.90 6.38 48.28Q3.45 46.65 1.73 43.53Q0 40.40 0 35.90L0 27.50Q0 20.75 3.80 17.13Q7.60 13.50 14.10 13.50Q20.55 13.50 24.08 16.93Q27.60 20.35 27.60 26.20L27.60 26.40L21.10 26.40L21.10 26Q21.10 24.15 20.33 22.65Q19.55 21.15 18 20.28Q16.45 19.40 14.10 19.40Q10.60 19.40 8.60 21.55Q6.60 23.70 6.60 27.40L6.60 36Q6.60 39.65 8.60 41.88Q10.60 44.10 14.20 44.10Q17.80 44.10 19.45 42.20Q21.10 40.30 21.10 37.40L21.10 36.90L12.80 36.90L12.80 31.30L27.60 31.30L27.60 49.20L21.50 49.20L21.50 45.85L20.60 45.85Q20.25 46.70 19.48 47.65Q18.70 48.60 17.15 49.25Q15.60 49.90 12.90 49.90ZM33.90 49.20L33.90 14.20L40.50 14.20L40.50 43.20L56.50 43.20L56.50 49.20L33.90 49.20ZM61 49.20L61 14.20L67.60 14.20L67.60 49.20L61 49.20ZM74.20 49.20L74.20 14.20L86.45 14.20L92.50 44.70L93.40 44.70L99.45 14.20L111.70 14.20L111.70 49.20L105.30 49.20L105.30 19.05L104.40 19.05L98.40 49.20L87.50 49.20L81.50 19.05L80.60 19.05L80.60 49.20L74.20 49.20ZM118.30 49.20L118.30 14.20L132.70 14.20Q136 14.20 138.53 15.52Q141.05 16.85 142.47 19.25Q143.90 21.65 143.90 24.95L143.90 25.65Q143.90 28.90 142.43 31.33Q140.95 33.75 138.43 35.08Q135.90 36.40 132.70 36.40L124.90 36.40L124.90 49.20L118.30 49.20M124.90 30.40L132.05 30.40Q134.40 30.40 135.85 29.10Q137.30 27.80 137.30 25.55L137.30 25.05Q137.30 22.80 135.85 21.50Q134.40 20.20 132.05 20.20L124.90 20.20L124.90 30.40ZM160.65 49.90Q156.60 49.90 153.50 48.45Q150.40 47 148.65 44.30Q146.90 41.60 146.90 37.80L146.90 36.40L153.40 36.40L153.40 37.80Q153.40 40.95 155.35 42.53Q157.30 44.10 160.65 44.10Q164.05 44.10 165.72 42.75Q167.40 41.40 167.40 39.30Q167.40 37.85 166.57 36.95Q165.75 36.05 164.17 35.48Q162.60 34.90 160.35 34.40L159.20 34.15Q155.60 33.35 153.02 32.13Q150.45 30.90 149.07 28.90Q147.70 26.90 147.70 23.70Q147.70 20.50 149.22 18.23Q150.75 15.95 153.52 14.73Q156.30 13.50 160.05 13.50Q163.80 13.50 166.72 14.77Q169.65 16.05 171.32 18.58Q173 21.10 173 24.90L173 26.40L166.50 26.40L166.50 24.90Q166.50 22.90 165.72 21.68Q164.95 20.45 163.50 19.88Q162.05 19.30 160.05 19.30Q157.05 19.30 155.63 20.43Q154.20 21.55 154.20 23.50Q154.20 24.80 154.88 25.70Q155.55 26.60 156.90 27.20Q158.25 27.80 160.35 28.25L161.50 28.50Q165.25 29.30 168.02 30.55Q170.80 31.80 172.35 33.85Q173.90 35.90 173.90 39.10Q173.90 42.30 172.27 44.73Q170.65 47.15 167.67 48.53Q164.70 49.90 160.65 49.90ZM178.80 49.20L178.80 14.20L201.30 14.20L201.30 20.20L185.40 20.20L185.40 28.55L199.90 28.55L199.90 34.55L185.40 34.55L185.40 43.20L201.60 43.20L201.60 49.20L178.80 49.20ZM232.80 49.90Q226.20 49.90 222.30 46.28Q218.40 42.65 218.40 35.90L218.40 27.50Q218.40 20.75 222.30 17.13Q226.20 13.50 232.80 13.50Q239.40 13.50 243.30 17.13Q247.20 20.75 247.20 27.50L247.20 35.90Q247.20 42.65 243.30 46.28Q239.40 49.90 232.80 49.90M232.80 44Q236.50 44 238.55 41.85Q240.60 39.70 240.60 36.10L240.60 27.30Q240.60 23.70 238.55 21.55Q236.50 19.40 232.80 19.40Q229.15 19.40 227.07 21.55Q225.00 23.70 225.00 27.30L225.00 36.10Q225.00 39.70 227.07 41.85Q229.15 44 232.80 44ZM253 49.20L253 14.20L275 14.20L275 20.20L259.60 20.20L259.60 28.65L273.80 28.65L273.80 34.65L259.60 34.65L259.60 49.20L253 49.20ZM306.00 49.90Q299.40 49.90 295.50 46.28Q291.60 42.65 291.60 35.90L291.60 27.50Q291.60 20.75 295.50 17.13Q299.40 13.50 306.00 13.50Q312.60 13.50 316.50 17.13Q320.40 20.75 320.40 27.50L320.40 35.90Q320.40 42.65 316.50 46.28Q312.60 49.90 306.00 49.90M306.00 44Q309.70 44 311.75 41.85Q313.80 39.70 313.80 36.10L313.80 27.30Q313.80 23.70 311.75 21.55Q309.70 19.40 306.00 19.40Q302.35 19.40 300.27 21.55Q298.20 23.70 298.20 27.30L298.20 36.10Q298.20 39.70 300.27 41.85Q302.35 44 306.00 44ZM339.70 49.90Q335.40 49.90 332.32 48.33Q329.25 46.75 327.63 43.83Q326 40.90 326 36.90L326 14.20L332.60 14.20L332.60 37.10Q332.60 40.30 334.42 42.15Q336.25 44 339.70 44Q343.15 44 344.97 42.15Q346.80 40.30 346.80 37.10L346.80 14.20L353.40 14.20L353.40 36.90Q353.40 40.90 351.77 43.83Q350.15 46.75 347.07 48.33Q344 49.90 339.70 49.90ZM359.80 49.20L359.80 14.20L375 14.20Q378.30 14.20 380.75 15.35Q383.20 16.50 384.55 18.60Q385.90 20.70 385.90 23.55L385.90 24.15Q385.90 27.30 384.40 29.25Q382.90 31.20 380.70 32.10L380.70 33Q382.70 33.10 383.80 34.38Q384.90 35.65 384.90 37.75L384.90 49.20L378.30 49.20L378.30 38.70Q378.30 37.50 377.68 36.75Q377.05 36 375.60 36L366.40 36L366.40 49.20L359.80 49.20M366.40 30L374.30 30Q376.65 30 377.98 28.73Q379.30 27.45 379.30 25.35L379.30 24.85Q379.30 22.75 378 21.48Q376.70 20.20 374.30 20.20L366.40 20.20L366.40 30ZM406.60 49.20L402 14.20L408.55 14.20L411.95 44.60L412.85 44.60L417.25 14.20L428.65 14.20L433.05 44.60L433.95 44.60L437.35 14.20L443.90 14.20L439.30 49.20L427.90 49.20L423.40 18.10L422.50 18.10L418 49.20L406.60 49.20ZM462.00 49.90Q455.40 49.90 451.50 46.28Q447.60 42.65 447.60 35.90L447.60 27.50Q447.60 20.75 451.50 17.13Q455.40 13.50 462.00 13.50Q468.60 13.50 472.50 17.13Q476.40 20.75 476.40 27.50L476.40 35.90Q476.40 42.65 472.50 46.28Q468.60 49.90 462.00 49.90M462.00 44Q465.70 44 467.75 41.85Q469.80 39.70 469.80 36.10L469.80 27.30Q469.80 23.70 467.75 21.55Q465.70 19.40 462.00 19.40Q458.35 19.40 456.27 21.55Q454.20 23.70 454.20 27.30L454.20 36.10Q454.20 39.70 456.27 41.85Q458.35 44 462.00 44ZM482.20 49.20L482.20 14.20L497.40 14.20Q500.70 14.20 503.15 15.35Q505.60 16.50 506.95 18.60Q508.30 20.70 508.30 23.55L508.30 24.15Q508.30 27.30 506.80 29.25Q505.30 31.20 503.10 32.10L503.10 33Q505.10 33.10 506.20 34.38Q507.30 35.65 507.30 37.75L507.30 49.20L500.70 49.20L500.70 38.70Q500.70 37.50 500.07 36.75Q499.45 36 498 36L488.80 36L488.80 49.20L482.20 49.20M488.80 30L496.70 30Q499.05 30 500.38 28.73Q501.70 27.45 501.70 25.35L501.70 24.85Q501.70 22.75 500.40 21.48Q499.10 20.20 496.70 20.20L488.80 20.20L488.80 30ZM513.80 49.20L513.80 14.20L520.40 14.20L520.40 28.10L521.30 28.10L532.65 14.20L541.10 14.20L526.50 31.45L541.60 49.20L532.90 49.20L521.30 35L520.40 35L520.40 49.20L513.80 49.20Z" />
+                    </g>
+                </g>
+            </svg>
+
+            <svg class="svg-mobile" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 18.700000762939453 116.55000305175781 41.5" data-asc="1.193" width="116.55000305175781"
+                height="41.5">
+                <defs />
+                <g fill="#ffffff">
+                    <g transform="translate(0, 0)">
+                        <path
+                            d="M5.75 59.65L0 19.15L6.20 19.15L9.55 45.40L13.75 19.25L18.80 19.25L23.10 45.40L26.40 19.15L32.50 19.15L26.85 59.65L20.85 59.65L16.35 32.50L11.90 59.65L5.75 59.65ZM48.10 60.20Q43.80 60.20 41.25 58.60Q38.70 57.00 37.60 54.00Q36.50 51.00 36.50 46.90L36.50 31.75Q36.50 27.65 37.60 24.73Q38.70 21.80 41.25 20.25Q43.80 18.70 48.10 18.70Q52.50 18.70 55.03 20.25Q57.55 21.80 58.68 24.73Q59.80 27.65 59.80 31.75L59.80 46.95Q59.80 51.00 58.68 53.98Q57.55 56.95 55.03 58.58Q52.50 60.20 48.10 60.20M48.10 54.75Q49.95 54.75 50.83 53.95Q51.70 53.15 52 51.75Q52.30 50.35 52.30 48.70L52.30 30.05Q52.30 28.35 52 27.00Q51.70 25.65 50.83 24.88Q49.95 24.10 48.10 24.10Q46.35 24.10 45.45 24.88Q44.55 25.65 44.25 27.00Q43.95 28.35 43.95 30.05L43.95 48.70Q43.95 50.35 44.23 51.75Q44.50 53.15 45.40 53.95Q46.30 54.75 48.10 54.75ZM65.25 59.65L65.25 19.15L74.95 19.15Q79.05 19.15 81.88 20.13Q84.70 21.10 86.18 23.45Q87.65 25.80 87.65 29.85Q87.65 32.30 87.20 34.25Q86.75 36.20 85.68 37.58Q84.60 38.95 82.70 39.70L88.35 59.65L80.95 59.65L76.05 41.10L72.65 41.10L72.65 59.65L65.25 59.65M72.65 36.45L74.95 36.45Q77.10 36.45 78.38 35.83Q79.65 35.20 80.20 33.83Q80.75 32.45 80.75 30.30Q80.75 27.25 79.63 25.73Q78.50 24.20 75.35 24.20L72.65 24.20L72.65 36.45ZM93.30 59.65L93.30 19.15L100.70 19.15L100.70 36.95L108.70 19.15L115.75 19.15L108 37.25L116.55 59.65L109.20 59.65L102.40 41.20L100.70 44.30L100.70 59.65L93.30 59.65Z" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+        <!-- <div class="featured-services-header">
+            <svg class="svg-desktop" width="90%" height="150px" xmlns="http://www.w3.org/2000/svg" viewBox="0 13.5 541.5999755859375 36.400001525878906"
+                data-asc="0.984" width="90%" height="150px">
+                <defs />
+                <g fill="#ffffff">
+                    <g transform="translate(0, 0)">
+                        <path
+                            d="M12.90 49.90Q9.30 49.90 6.38 48.28Q3.45 46.65 1.73 43.53Q0 40.40 0 35.90L0 27.50Q0 20.75 3.80 17.13Q7.60 13.50 14.10 13.50Q20.55 13.50 24.08 16.93Q27.60 20.35 27.60 26.20L27.60 26.40L21.10 26.40L21.10 26Q21.10 24.15 20.33 22.65Q19.55 21.15 18 20.28Q16.45 19.40 14.10 19.40Q10.60 19.40 8.60 21.55Q6.60 23.70 6.60 27.40L6.60 36Q6.60 39.65 8.60 41.88Q10.60 44.10 14.20 44.10Q17.80 44.10 19.45 42.20Q21.10 40.30 21.10 37.40L21.10 36.90L12.80 36.90L12.80 31.30L27.60 31.30L27.60 49.20L21.50 49.20L21.50 45.85L20.60 45.85Q20.25 46.70 19.48 47.65Q18.70 48.60 17.15 49.25Q15.60 49.90 12.90 49.90ZM33.90 49.20L33.90 14.20L40.50 14.20L40.50 43.20L56.50 43.20L56.50 49.20L33.90 49.20ZM61 49.20L61 14.20L67.60 14.20L67.60 49.20L61 49.20ZM74.20 49.20L74.20 14.20L86.45 14.20L92.50 44.70L93.40 44.70L99.45 14.20L111.70 14.20L111.70 49.20L105.30 49.20L105.30 19.05L104.40 19.05L98.40 49.20L87.50 49.20L81.50 19.05L80.60 19.05L80.60 49.20L74.20 49.20ZM118.30 49.20L118.30 14.20L132.70 14.20Q136 14.20 138.53 15.52Q141.05 16.85 142.47 19.25Q143.90 21.65 143.90 24.95L143.90 25.65Q143.90 28.90 142.43 31.33Q140.95 33.75 138.43 35.08Q135.90 36.40 132.70 36.40L124.90 36.40L124.90 49.20L118.30 49.20M124.90 30.40L132.05 30.40Q134.40 30.40 135.85 29.10Q137.30 27.80 137.30 25.55L137.30 25.05Q137.30 22.80 135.85 21.50Q134.40 20.20 132.05 20.20L124.90 20.20L124.90 30.40ZM160.65 49.90Q156.60 49.90 153.50 48.45Q150.40 47 148.65 44.30Q146.90 41.60 146.90 37.80L146.90 36.40L153.40 36.40L153.40 37.80Q153.40 40.95 155.35 42.53Q157.30 44.10 160.65 44.10Q164.05 44.10 165.72 42.75Q167.40 41.40 167.40 39.30Q167.40 37.85 166.57 36.95Q165.75 36.05 164.17 35.48Q162.60 34.90 160.35 34.40L159.20 34.15Q155.60 33.35 153.02 32.13Q150.45 30.90 149.07 28.90Q147.70 26.90 147.70 23.70Q147.70 20.50 149.22 18.23Q150.75 15.95 153.52 14.73Q156.30 13.50 160.05 13.50Q163.80 13.50 166.72 14.77Q169.65 16.05 171.32 18.58Q173 21.10 173 24.90L173 26.40L166.50 26.40L166.50 24.90Q166.50 22.90 165.72 21.68Q164.95 20.45 163.50 19.88Q162.05 19.30 160.05 19.30Q157.05 19.30 155.63 20.43Q154.20 21.55 154.20 23.50Q154.20 24.80 154.88 25.70Q155.55 26.60 156.90 27.20Q158.25 27.80 160.35 28.25L161.50 28.50Q165.25 29.30 168.02 30.55Q170.80 31.80 172.35 33.85Q173.90 35.90 173.90 39.10Q173.90 42.30 172.27 44.73Q170.65 47.15 167.67 48.53Q164.70 49.90 160.65 49.90ZM178.80 49.20L178.80 14.20L201.30 14.20L201.30 20.20L185.40 20.20L185.40 28.55L199.90 28.55L199.90 34.55L185.40 34.55L185.40 43.20L201.60 43.20L201.60 49.20L178.80 49.20ZM232.80 49.90Q226.20 49.90 222.30 46.28Q218.40 42.65 218.40 35.90L218.40 27.50Q218.40 20.75 222.30 17.13Q226.20 13.50 232.80 13.50Q239.40 13.50 243.30 17.13Q247.20 20.75 247.20 27.50L247.20 35.90Q247.20 42.65 243.30 46.28Q239.40 49.90 232.80 49.90M232.80 44Q236.50 44 238.55 41.85Q240.60 39.70 240.60 36.10L240.60 27.30Q240.60 23.70 238.55 21.55Q236.50 19.40 232.80 19.40Q229.15 19.40 227.07 21.55Q225.00 23.70 225.00 27.30L225.00 36.10Q225.00 39.70 227.07 41.85Q229.15 44 232.80 44ZM253 49.20L253 14.20L275 14.20L275 20.20L259.60 20.20L259.60 28.65L273.80 28.65L273.80 34.65L259.60 34.65L259.60 49.20L253 49.20ZM306.00 49.90Q299.40 49.90 295.50 46.28Q291.60 42.65 291.60 35.90L291.60 27.50Q291.60 20.75 295.50 17.13Q299.40 13.50 306.00 13.50Q312.60 13.50 316.50 17.13Q320.40 20.75 320.40 27.50L320.40 35.90Q320.40 42.65 316.50 46.28Q312.60 49.90 306.00 49.90M306.00 44Q309.70 44 311.75 41.85Q313.80 39.70 313.80 36.10L313.80 27.30Q313.80 23.70 311.75 21.55Q309.70 19.40 306.00 19.40Q302.35 19.40 300.27 21.55Q298.20 23.70 298.20 27.30L298.20 36.10Q298.20 39.70 300.27 41.85Q302.35 44 306.00 44ZM339.70 49.90Q335.40 49.90 332.32 48.33Q329.25 46.75 327.63 43.83Q326 40.90 326 36.90L326 14.20L332.60 14.20L332.60 37.10Q332.60 40.30 334.42 42.15Q336.25 44 339.70 44Q343.15 44 344.97 42.15Q346.80 40.30 346.80 37.10L346.80 14.20L353.40 14.20L353.40 36.90Q353.40 40.90 351.77 43.83Q350.15 46.75 347.07 48.33Q344 49.90 339.70 49.90ZM359.80 49.20L359.80 14.20L375 14.20Q378.30 14.20 380.75 15.35Q383.20 16.50 384.55 18.60Q385.90 20.70 385.90 23.55L385.90 24.15Q385.90 27.30 384.40 29.25Q382.90 31.20 380.70 32.10L380.70 33Q382.70 33.10 383.80 34.38Q384.90 35.65 384.90 37.75L384.90 49.20L378.30 49.20L378.30 38.70Q378.30 37.50 377.68 36.75Q377.05 36 375.60 36L366.40 36L366.40 49.20L359.80 49.20M366.40 30L374.30 30Q376.65 30 377.98 28.73Q379.30 27.45 379.30 25.35L379.30 24.85Q379.30 22.75 378 21.48Q376.70 20.20 374.30 20.20L366.40 20.20L366.40 30ZM406.60 49.20L402 14.20L408.55 14.20L411.95 44.60L412.85 44.60L417.25 14.20L428.65 14.20L433.05 44.60L433.95 44.60L437.35 14.20L443.90 14.20L439.30 49.20L427.90 49.20L423.40 18.10L422.50 18.10L418 49.20L406.60 49.20ZM462.00 49.90Q455.40 49.90 451.50 46.28Q447.60 42.65 447.60 35.90L447.60 27.50Q447.60 20.75 451.50 17.13Q455.40 13.50 462.00 13.50Q468.60 13.50 472.50 17.13Q476.40 20.75 476.40 27.50L476.40 35.90Q476.40 42.65 472.50 46.28Q468.60 49.90 462.00 49.90M462.00 44Q465.70 44 467.75 41.85Q469.80 39.70 469.80 36.10L469.80 27.30Q469.80 23.70 467.75 21.55Q465.70 19.40 462.00 19.40Q458.35 19.40 456.27 21.55Q454.20 23.70 454.20 27.30L454.20 36.10Q454.20 39.70 456.27 41.85Q458.35 44 462.00 44ZM482.20 49.20L482.20 14.20L497.40 14.20Q500.70 14.20 503.15 15.35Q505.60 16.50 506.95 18.60Q508.30 20.70 508.30 23.55L508.30 24.15Q508.30 27.30 506.80 29.25Q505.30 31.20 503.10 32.10L503.10 33Q505.10 33.10 506.20 34.38Q507.30 35.65 507.30 37.75L507.30 49.20L500.70 49.20L500.70 38.70Q500.70 37.50 500.07 36.75Q499.45 36 498 36L488.80 36L488.80 49.20L482.20 49.20M488.80 30L496.70 30Q499.05 30 500.38 28.73Q501.70 27.45 501.70 25.35L501.70 24.85Q501.70 22.75 500.40 21.48Q499.10 20.20 496.70 20.20L488.80 20.20L488.80 30ZM513.80 49.20L513.80 14.20L520.40 14.20L520.40 28.10L521.30 28.10L532.65 14.20L541.10 14.20L526.50 31.45L541.60 49.20L532.90 49.20L521.30 35L520.40 35L520.40 49.20L513.80 49.20Z" />
+                    </g>
+                </g>
+            </svg>
+        </div> -->
+    </section>
+</section>
+
+                    
+<section class="featuredWork-section">
+    <div class="featuredWork-container">
+        <div class="featuredWork-mainWrapper">
+
+            <!-- 1. VIDEO ITEM -->
+            <a class="fw-item item-video" id="videoItem" href="https://casestudies.ahyconsulting.com/everest"
+                target="_blank" rel="noopener noreferrer" aria-label="Everest - Outdoor Camping">
+                <img src="/assets/featured-work-everest.webp" class="fw-media" alt="Featured Work Image">
+
+                <!-- ADDED: Small Content for Video Item -->
+                <div class="fw-cardContent" id="videoSmallContent">
+                    <div class="fw-title card-title">EVEREST</div>
+                    <div>OUTDOOR GEAR MARKETPLACE</div>
+                </div>
+
+                <div class="fw-overlay" id="videoOverlay">
+                    <div class="featuredWork-marquee">
+                        <div class="marquee-inner">
+                            <div class="marquee-text video-text">EVEREST</div>
+                            <div class="marquee-text video-text">EVEREST</div>
+                            <div class="marquee-text video-text">EVEREST</div>
+                            <div class="marquee-text video-text">EVEREST</div>
+                        </div>
+                    </div>
+                    <div class="fw-schema"></div>
+                </div>
+            </a>
+
+            <!-- 2. CARD 1 -->
+            <a class="fw-item item-card card-1" id="card1" href="https://casestudies.ahyconsulting.com/freewheel"
+                target="_blank" rel="noopener noreferrer" aria-label="FreeWheel">
+                <img src="/assets/freewheel-new.webp" class="fw-media" alt="Featured Work Image">
+
+                <div class="fw-cardContent" id="card1SmallContent">
+                    <div class="fw-title card-title">FREEWHEEL</div>
+                    <div>BIKE SHOP</div>
+                </div>
+
+                <div class="fw-overlay" id="card1Overlay">
+                    <div class="featuredWork-marquee">
+                        <div class="marquee-inner">
+                            <div class="marquee-text card1-text">FREEWHEEL</div>
+                            <div class="marquee-text card1-text">FREEWHEEL</div>
+                            <div class="marquee-text card1-text">FREEWHEEL</div>
+                            <div class="marquee-text card1-text">FREEWHEEL</div>
+                        </div>
+                    </div>
+                    <div class="fw-schema"></div>
+                </div>
+            </a>
+
+            <!-- 3. CARD 2 -->
+            <a class="fw-item item-card card-2" id="card2" href="https://casestudies.ahyconsulting.com/gabrielny"
+                target="_blank" rel="noopener noreferrer" aria-label="Gabriel - Jewelry">
+                <img alt="Featured Work Image"
+                    src="/assets/gabriel.webp"
+                    class="fw-media">
+
+                <div class="fw-cardContent" id="card2SmallContent">
+                    <div class="fw-title card-title">GABRIEL</div>
+                    <div>JEWELRY</div>
+                </div>
+
+                <div class="fw-overlay" id="card2Overlay">
+                    <div class="featuredWork-marquee">
+                        <div class="marquee-inner">
+                            <div class="marquee-text card2-text">GABRIEL</div>
+                            <div class="marquee-text card2-text">GABRIEL</div>
+                            <div class="marquee-text card2-text">GABRIEL</div>
+                            <div class="marquee-text card2-text">GABRIEL</div>
+                        </div>
+                    </div>
+                    <div class="fw-schema"></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+                    
+<section class="ditork-section">
+  <h2 class="ditork-title">Dive Into Our Work</h2>
+  <a class="diveInWork-center-btn" href="https://casestudies.ahyconsulting.com" target="_blank"
+    rel="noopener noreferrer" data-default="Our Portfolio" data-hover="Success Stories" aria-label="Explore Now">
+    <div class="diveInWork-btn-text-wrapper"><!-- JS will populate text layers --></div>
+  </a>
+</section>
+
+                    
+<section class="testimonials-section">
+    <div class="testimonials-section-container">
+        <div class="section-headings">
+            <h2 class="testimonial-title">The Testimonials</h2>
+            <p class="testimonial-sub-title">Hear what our clients have to say about working with us.</p>
+        </div>
+        <div class="testimonials-layout-wrapper">
+            <div class="sticky-images-container">
+                <span class="active-testimonial-image-highlight"></span>
+                <ul class="testimonial-images-list">
+                    <li class="testimonial-image-container active">
+                        <picture class="testimonial-person-img">
+                            <img src="assets/home-testimonials/cool-hand-moovers.webp"
+                                alt="Random">
+                        </picture>
+
+                    </li>
+                    <li class="testimonial-image-container">
+                        <picture class="testimonial-person-img">
+                            <img src="assets/home-testimonials/heated-details.webp"
+                                alt="random">
+                        </picture>
+
+                    </li>
+                    <li class="testimonial-image-container" style="background-color: white;">
+                        <picture class="testimonial-person-img">
+                            <img src="assets/home-testimonials/everest-logo.webp"
+                                alt="random">
+                        </picture>
+                    </li>
+                    <li class="testimonial-image-container" style="background-color: white;">
+                        <picture class="testimonial-person-img">
+                            <img src="assets/home-testimonials/the-flag-corporation.webp"
+                                alt="random">
+                        </picture>
+                    </li>
+                </ul>
+            </div>
+
+            <ul class="testimonials-content-layout-wrapper">
+                <li class="testimonial-content-container">
+                    <p class="testimonial-text testimonial-text-1" role="text">
+
+                        I've been working with Ahy Consulting for almost a year on SEO and website maintenance, and
+                        I couldn't be happier with the results. Very easy to work with and patient in explaining the
+                        technical aspects. Their expertise has freed up my time to focus on running my business,
+                        making it well worth the investment.
+                    </p>
+                    <div class="testimonial-extra-info-container">
+                        <p class="testimonial-person-info">
+                            <span class="testimonial-name">Matt Graber,</span>
+                            <span class="testimonial-designation">&nbspFounder,&nbsp Cool Hand Movers</span>
+                        </p>
+                    </div>
+                </li>
+
+                <li class="testimonial-content-container">
+                    <p class="testimonial-text testimonial-text-2" role="text">
+
+                        I worked with AHY on a large project, and they were amazing, consummate professionals who
+                        went the extra mile in both execution and ideas. It was a real pleasure working with them.
+                    </p>
+                    <div class="testimonial-extra-info-container">
+                        <p class="testimonial-person-info">
+                            <span class="testimonial-name">Chad Mummert,</span>
+                            <span class="testimonial-designation">&nbspManager,&nbsp Heated Details</span>
+                        </p>
+                    </div>
+                </li>
+
+                <li class="testimonial-content-container">
+                    <p class="testimonial-text testimonial-text-3" role="text">
+                        Fantastic work! Having Ahy Consulting on the team made a huge difference. Thank you for
+                        being so flexible. Really admirable how Mr. Harpreet Singh (the brain of Ahy Consulting)
+                        handled our project from conception to completion.
+                    </p>
+                    <div class="testimonial-extra-info-container">
+                        <p class="testimonial-person-info">
+                            <span class="testimonial-name">Bill Voss,</span>
+                            <span class="testimonial-designation">&nbspCEO,&nbsp EVEREST</span>
+                        </p>
+                    </div>
+                </li>
+
+                <li class="testimonial-content-container">
+                    <p class="testimonial-text testimonial-text-4" role="text">
+                        They were very responsive to any changes or recommendations I had, resolving most issues
+                        within a day or two. Everything was completed on time, and they were always ready for new
+                        challenges. No matter the industry, their team delivers something innovative and worthwhile.
+                    </p>
+                    <div class="testimonial-extra-info-container">
+                        <p class="testimonial-person-info">
+                            <span class="testimonial-name">Gyan Shah,</span>
+                            <span class="testimonial-designation">&nbspPartner,&nbsp The Flag Corporation</span>
+                        </p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+                    
+<!-- Main Section -->
+<section class="prefooter-section-sub-hero no-margin">
+    <!-- Parallax Pills Background -->
+    <div class="prefooter-parallax-pills">
+        <div class="parallax-pill pill-1" data-speed="0.8"></div>
+        <div class="parallax-pill pill-2" data-speed="1.5"></div>
+        <div class="parallax-pill pill-3" data-speed="0.5"></div>
+        <div class="parallax-pill pill-4" data-speed="1.2"></div>
+        <div class="parallax-pill pill-5" data-speed="0.9"></div>
+        <div class="parallax-pill pill-6" data-speed="1.8"></div>
+        <div class="parallax-pill pill-7" data-speed="0.6"></div>
+        <div class="parallax-pill pill-8" data-speed="1.4"></div>
+        <div class="parallax-pill pill-9" data-speed="0.7"></div>
+        <div class="parallax-pill pill-10" data-speed="1.1"></div>
+        <div class="parallax-pill pill-11" data-speed="0.4"></div>
+        <div class="parallax-pill pill-12" data-speed="1.6"></div>
+        <div class="parallax-pill pill-13" data-speed="0.95"></div>
+        <div class="parallax-pill pill-14" data-speed="1.3"></div>
+        <div class="parallax-pill pill-15" data-speed="0.55"></div>
+        <div class="parallax-pill pill-16" data-speed="1.7"></div>
+        <div class="parallax-pill pill-17" data-speed="0.85"></div>
+        <div class="parallax-pill pill-18" data-speed="1.25"></div>
+        <div class="parallax-pill pill-19" data-speed="0.65"></div>
+        <div class="parallax-pill pill-20" data-speed="1.45"></div>
+        <!-- Extra pills at bottom/ends -->
+        <div class="parallax-pill pill-21" data-speed="0.75"></div>
+        <div class="parallax-pill pill-22" data-speed="1.35"></div>
+        <div class="parallax-pill pill-23" data-speed="0.5"></div>
+        <div class="parallax-pill pill-24" data-speed="1.55"></div>
+        <div class="parallax-pill pill-25" data-speed="0.9"></div>
+        <div class="parallax-pill pill-26" data-speed="1.2"></div>
+        <div class="parallax-pill pill-27" data-speed="0.6"></div>
+        <div class="parallax-pill pill-28" data-speed="1.4"></div>
+        <div class="parallax-pill pill-29" data-speed="0.8"></div>
+        <div class="parallax-pill pill-30" data-speed="1.65"></div>
+    </div>
+
+    <!-- Prefooter Content (Above) -->
+    <div class="prefooter-appearance-1">
+        <div class="prefooter-heading-style-h2 is-fancy">
+            TURN COMPLEXITY INTO<br />
+            <span class="highlight-blue">SCALABLE, AUTOMATED</span> <br />AND INTELLIGENT SYSTEMS.
+        </div>
+
+        <!-- NEW LINE -->
+        <!-- <div class="prefooter-heading-style-h2 is-fancy">
+            Empowering Businesses <br />
+            With <span class="highlight-blue">Next-Gen Innovation</span>
+        </div> -->
+    </div>
+
+    <!-- <div class="prefooter-appearance-3">
+        <div class="prefooter-heading-style-h2 is-fancy">Your <span class="highlight-blue">Vision</span>, Our <span
+                class="highlight-blue">Code</span></div>
+
+        
+        <div class="prefooter-heading-style-h2 is-fancy">Innovation That <span class="highlight-blue">Transforms</span>
+        </div>
+    </div> -->
+
+    <!-- <div class="prefooter-appearance-2">
+        <div class="prefooter-heading-style-h2 prefooter-is-fancy">Book a Free <span
+                class="highlight-blue">Consultation</span> with us.</div>
+        <div class="prefooter-heading-style-h2 prefooter-is-fancy">Digital <span class="highlight-blue">Dreams</span>
+            <span style="color: #777">Delivered.</span>
+        </div>
+
+        <div class="prefooter-heading-style-h2 prefooter-is-fancy" style="padding-bottom: 10px;">Crafting <span
+                class="highlight-blue">Impactful</span> Experiences.</div>
+    </div> -->
+
+    <div class="prefooter-center-container">
+        <div class="prefooter-center-text">
+            LAUNCH YOUR NEXT <br />
+            <span class="highlight-blue">DIGITAL LEAP</span> <br />TODAY.
+        </div>
+
+        <!-- Replaced button: uses data-default + data-hover and JS-inserted text -->
+        <a class="prefooter-center-btn" href="https://experts.ahycommerce.com/book?utm_source=ahyconsulting&amp;utm_medium=website&amp;utm_campaign=book-call&amp;utm_content=home-prefooter" target="_blank" data-default="Start a Conversation"
+            data-hover="Schedule Now" aria-label="Book Your Slot - opens in new tab">
+            <div class="btn-text-wrapper"><!-- JS will populate text layers --></div>
+        </a>
+    </div>
+
+    <!-- Airplane Animation Layer (Behind) -->
+    <div class="plane-animation-container">
+        <svg viewBox="0 0 1500 1000" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="trailGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color: rgba(102, 126, 234, 0); stop-opacity: 0" />
+                    <stop offset="50%" style="stop-color: #667eea; stop-opacity: 0.8" />
+                    <stop offset="100%" style="stop-color: #764ba2; stop-opacity: 1" />
+                </linearGradient>
+            </defs>
+            <path id="motionPath"
+                d="M -92 17.713 c 154.32 237.253 348.7 486.913 585.407 466.93 c 137.542 -17.257 247.733 -123.595 279.259 -239.307 c 27.368 -100.43 -21.323 -229.59 -140.017 -241.76 c -118.693 -12.172 -208.268 98.897 -231.122 199.803 c -34.673 151.333 12.324 312.301 125.096 429.074 C 639.395 749.225 863 930 1406 817"
+                stroke="none" stroke-width="0" fill="none" />
+            <g id="trailLines"></g>
+        </svg>
+        <div class="animated-object">
+            <div class="paper-plane">
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none"
+                    viewBox="0 0 309 152" aria-hidden="true">
+                    <g data-svg-origin="298.6579895019531 129.64499282836914"
+                        transform="matrix(0.99999,-0.00328,0.00328,0.99999,-0.42225,0.98089)">
+                        <path fill="#F5A9FF" d="m82.78 35.086 215.877 94.559L79 92l3.78-56.914Z"></path>
+                        <path fill="url(#paint0_linear_2272_56525)" d="m82.78 35.086 215.877 94.559L79 92l3.78-56.914Z">
+                        </path>
+                        <path fill="url(#pattern-scroll-smooth-plane-0)" fill-opacity=".34"
+                            d="m82.78 35.086 215.877 94.559L79 92l3.78-56.914Z"></path>
+                        <path fill="url(#paint1_linear_2272_56525)"
+                            d="m82.781 35.085 52.044-23.564 163.833 118.123-215.877-94.56Z"></path>
+                        <path fill="url(#pattern-scroll-smooth-plane-1)" fill-opacity=".6"
+                            d="m82.781 35.085 52.044-23.564 163.833 118.123-215.877-94.56Z"
+                            style="mix-blend-mode: multiply"></path>
+                    </g>
+                    <g data-svg-origin="298.77699303627014 130.95899963378906"
+                        transform="matrix(0.99999,0.00328,-0.00328,0.99999,0.43253,-0.97868)">
+                        <path fill="url(#paint2_linear_2272_56525)"
+                            d="M76.828 107.147 291.17 126.73l-216.516 4.229 2.175-23.812Z"></path>
+                        <path fill="#000" fill-opacity=".2"
+                            d="M76.828 107.147 291.17 126.73l-216.516 4.229 2.175-23.812Z"></path>
+                        <path fill="url(#paint3_linear_2272_56525)"
+                            d="M76.828 107.147 291.17 126.73l-216.516 4.229 2.175-23.812Z"></path>
+                        <path fill="url(#pattern-scroll-smooth-plane-2)" fill-opacity=".34"
+                            d="M76.828 107.147 291.17 126.73l-216.516 4.229 2.175-23.812Z"></path>
+                        <path fill="url(#paint4_linear_2272_56525)"
+                            d="M298.777 130.425 1.903 103.302l53.998-44.957 242.876 72.08Z"></path>
+                        <path fill="url(#pattern-scroll-smooth-plane-3)" fill-opacity=".6"
+                            d="M298.777 130.425 1.903 103.302l53.998-44.957 242.876 72.08Z"
+                            style="mix-blend-mode: multiply"></path>
+                    </g>
+                    <defs>
+                        <linearGradient id="paint0_linear_2272_56525" x1="154.593" x2="160.643" y1="48.892" y2="131.658"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset=".199" stop-color="#6F4D70"></stop>
+                            <stop offset="1" stop-color="#12195A"></stop>
+                        </linearGradient>
+                        <linearGradient id="paint1_linear_2272_56525" x1="66.623" x2="112.939" y1="2.042" y2="199.069"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset=".27" stop-color="#FEC5FB"></stop>
+                            <stop offset=".838" stop-color="#00BAE2"></stop>
+                        </linearGradient>
+                        <linearGradient id="paint2_linear_2272_56525" x1="112.454" x2="109.954" y1="132.998" y2="94.498"
+                            gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#2F3CC0"></stop>
+                            <stop offset=".706" stop-color="#FFD6EC"></stop>
+                        </linearGradient>
+                        <linearGradient id="paint3_linear_2272_56525" x1="246.499" x2="260.599" y1="203" y2="92.441"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset=".199" stop-color="#6F4D70"></stop>
+                            <stop offset=".845" stop-color="#12195A"></stop>
+                        </linearGradient>
+                        <linearGradient id="paint4_linear_2272_56525" x1="-18.792" x2="-15.789" y1="49.95" y2="152.351"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset=".27" stop-color="#FEC5FB"></stop>
+                            <stop offset=".838" stop-color="#00BAE2"></stop>
+                        </linearGradient>
+                        <pattern id="pattern-scroll-smooth-plane-0" width="1" height="1"
+                            patternContentUnits="objectBoundingBox">
+                            <use xlink:href="#svg-noise" transform="matrix(.00075 0 0 .00225 0 -1)"></use>
+                        </pattern>
+                        <pattern id="pattern-scroll-smooth-plane-1" width=".895" height="1.947"
+                            patternContentUnits="objectBoundingBox">
+                            <use xlink:href="#svg-noise" transform="scale(.00179 .0039)"></use>
+                        </pattern>
+                        <pattern id="pattern-scroll-smooth-plane-2" width="1" height="1"
+                            patternContentUnits="objectBoundingBox">
+                            <use xlink:href="#svg-noise" transform="matrix(.00075 0 0 .00676 0 -4)"></use>
+                        </pattern>
+                        <pattern id="pattern-scroll-smooth-plane-3" width=".671" height="4.025"
+                            patternContentUnits="objectBoundingBox">
+                            <use xlink:href="#svg-noise" transform="scale(.00134 .00805)"></use>
+                        </pattern>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
                 </main>
 
-                <div data-component="footer"></div>
+                
+<footer class="ahy-footer">
+    <div class="ahy-color-absorption"></div>
+    <div class="ahy-dot-accent"></div>
+
+    <div class="ahy-footer-content">
+        <div class="ahy-content-wrapper">
+            <div class="ahy-social-links">
+                <a href="https://www.instagram.com/ahyconsulting/" class="ahy-social-link" target="_blank">Instagram</a>
+                <a href="https://www.facebook.com/ahyconsulting" class="ahy-social-link" target="_blank">Facebook</a>
+                <a href="https://x.com/ahyconsulting" class="ahy-social-link" target="_blank">Twitter</a>
+                <a href="https://www.linkedin.com/in/ahyharpreet" class="ahy-social-link" target="_blank">LinkedIn</a>
+            </div>
+
+            <div class="ahy-main-row">
+                <div class="ahy-big-text-container">
+                    <div class="ahy-big-text-base" id="ahy-bigTextBase">AHY</div>
+                    <div class="ahy-big-text-overlay" id="ahy-bigTextOverlay">AHY</div>
+                </div>
+
+                <div class="ahy-contact-info" aria-label="Contact information">
+                    <div class="ahy-contact-location">
+                        <span>Mumbai | New Jersey</span>
+                    </div>
+                    <div class="ahy-contact-email"><a href="mailto:info@ahyconsulting.com">info@ahyconsulting.com</a></div>
+                    <div class="ahy-contact-phone">
+                        <a href="tel:+919167676599">(+91) 91 6767 65 99</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ahy-footer-bottom">
+                <span class="ahy-copyright" id="ahy-copyright"></span>
+                <div class="ahy-legal-links">
+                    <a href="/privacy-policy" class="ahy-legal-link">Privacy Policy</a>
+                    <a href="/terms-of-use" class="ahy-legal-link">Terms of Use</a>
+                </div>
+                <!-- <a href="#" class="ahy-back-to-top" id="ahy-backToTop">Back to Top</a> -->
+                <!-- <p>Back to Top</p> -->
+            </div>
+        </div>
+    </div>
+</footer>
+
             </div>
         </div>
 
-        <div data-component="rotatingBadge"></div>
+        
+<div class="rotating-badge" aria-hidden="false">
+    <div class="rotating-badge__wrap">
+        <!-- smaller circular progress SVG placed inside the curved text so it appears within the ring -->
+        <svg class="rotating-badge__progress" width="120" height="120" viewBox="0 0 80 80" aria-hidden="true">
+            <!-- background track -->
+            <circle class="progress-bg" cx="40" cy="40" r="30" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="3" />
+            <!-- foreground stroke that will be animated (dasharray/dashoffset set by JS) -->
+            <circle class="progress-fg" cx="40" cy="40" r="30" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="188.496" stroke-dashoffset="188.496" />
+        </svg>
+        <p class="rotating-badge__text">Book ★ a ★ meeting ★ with ★ us ★</p>
+        <a class="rotating-badge__center" href="https://experts.ahycommerce.com/book?utm_source=ahyconsulting&amp;utm_medium=website&amp;utm_campaign=book-call&amp;utm_content=rotating-badge" target="_blank" rel="noopener noreferrer" aria-label="Book a meeting with Ahy Consulting">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" viewBox="0 0 512 512" xml:space="preserve">
+                <circle style="fill: #ed1865" cx="256" cy="256" r="256" />
+                <path
+                    style="fill: #f5cb01"
+                    d="M511.976,257.867l-148.69-148.69l-65.277,133.43L165.922,110.521l-2.51,42.546l-8.514,38.116  l-26.427,54.02l-4.349,42.689l-6.311,105.513l116.902,117.707c7.021,0.577,14.117,0.888,21.287,0.888  C396.76,512,510.971,398.391,511.976,257.867z"
+                />
+                <g>
+                    <path style="fill: #10a0b6" d="M383.138,398.222H128.862c-8.33,0-15.084-6.753-15.084-15.084V157.306   c0-8.33,6.753-15.084,15.084-15.084h254.276c8.33,0,15.084,6.753,15.084,15.084v225.832   C398.222,391.47,391.47,398.222,383.138,398.222z" />
+                    <path style="fill: #10a0b6" d="M128.862,142.222c-8.33,0-15.084,6.753-15.084,15.084v225.832c0,8.33,6.753,15.084,15.084,15.084   h125.702v-256H128.862z" />
+                </g>
+                <path style="fill: #10a0b6" d="M383.138,142.222H254.564v256h128.574c8.33,0,15.084-6.753,15.084-15.084V157.306  C398.222,148.975,391.47,142.222,383.138,142.222z" />
+                <g>
+                    <rect x="142.222" y="170.667" style="fill: #eaa22f" width="227.556" height="199.111" />
+                    <rect x="142.222" y="170.667" style="fill: #eaa22f" width="112.347" height="199.111" />
+                </g>
+                <rect x="254.569" y="170.667" style="fill: #e09112" width="115.214" height="199.111" />
+                <g>
+                    <path style="fill: #930000" d="M156.444,163.771L156.444,163.771c-7.854,0-14.222-6.368-14.222-14.222v-28.444   c0-7.854,6.368-14.222,14.222-14.222l0,0c7.854,0,14.222,6.368,14.222,14.222v28.444   C170.667,157.403,164.299,163.771,156.444,163.771z" />
+                    <path style="fill: #930000" d="M355.556,163.771L355.556,163.771c-7.854,0-14.222-6.368-14.222-14.222v-28.444   c0-7.854,6.368-14.222,14.222-14.222l0,0c7.854,0,14.222,6.368,14.222,14.222v28.444   C369.778,157.403,363.41,163.771,355.556,163.771z" />
+                </g>
+                <g>
+                    <rect x="156.444" y="186.613" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="186.613" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="186.613" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="186.613" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="156.444" y="232.589" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="232.589" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="232.589" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="232.589" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="156.444" y="278.549" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="278.549" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="278.549" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="278.549" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="156.444" y="324.525" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="324.525" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="324.525" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="324.525" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+            </svg>
+        </a>
+    </div>
+</div>
+
+
 
         <!-- GSAP (Local Single Source) -->
         <script defer src="/js/gsap.min.js?v=dev"></script>
