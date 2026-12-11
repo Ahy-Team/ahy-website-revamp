@@ -397,6 +397,10 @@ def component_css_links(names):
         else:
             href = "/css/components/%s.css?v=dev" % name
             tags.append('<link rel="stylesheet" href="%s" media="print" onload="this.media=\'all\'">' % href)
+            # Without JS, the onload handler that flips media to "all" never
+            # runs, so the link stays inert -- this noscript fallback is how
+            # the rest of <head> already handles main.css/cookieConsent.css.
+            tags.append('<noscript><link rel="stylesheet" href="%s" /></noscript>' % href)
     return "\n        ".join(tags)
 
 
@@ -424,6 +428,34 @@ def build_html_pages():
             fh.write(resolved)
         built.append((slug, missing))
     return built
+
+
+CANONICAL_RE = re.compile(r'<link\s+rel=["\']canonical["\'][^>]*/?>', re.I)
+TITLE_RE = re.compile(r'(?P<indent>[ \t]*)<title>.*?</title>', re.S | re.I)
+
+
+def inject_canonical(page_html, canonical_url, source_name):
+    """Insert <link rel="canonical"> right after <title>, matching its
+    indentation. Idempotent (safe to run repeatedly): a tag that already
+    matches is left alone. A tag that exists but doesn't match is a hard
+    error rather than a silent overwrite, since that should never happen
+    and likely means the URL logic or the page disagree about the page's
+    own canonical URL.
+    """
+    tag = '<link rel="canonical" href="%s" />' % canonical_url
+    existing = CANONICAL_RE.search(page_html)
+    if existing:
+        if existing.group(0) == tag:
+            return page_html
+        sys.exit("ERROR: %s already has a different canonical tag: %s"
+                  % (source_name, existing.group(0)))
+
+    m = TITLE_RE.search(page_html)
+    if not m:
+        sys.exit("ERROR: %s has no <title> to anchor the canonical tag after" % source_name)
+
+    indent = m.group("indent")
+    return page_html[:m.end()] + "\n" + indent + tag + page_html[m.end():]
 
 
 def meta(page_html):
@@ -585,6 +617,17 @@ def main():
             body = "# %s\n\n%s" % (lead, body)
 
         canonical = BASE_URL + ("/" if slug == "index" else "/" + slug)
+
+        # index.html's canonical tag is hand-maintained in its source
+        # (index.template.html) and carried through by build_html_pages()
+        # above; every other page is its own source, so inject it here.
+        if slug != "index":
+            updated = inject_canonical(raw, canonical, source_name)
+            if updated != raw:
+                with open(os.path.join(SITE, source_name), "w", encoding="utf-8", newline="\n") as fh:
+                    fh.write(updated)
+                raw = updated
+
         front = ["---", "title: %s" % title]
         if desc:
             front.append("description: %s" % desc)
