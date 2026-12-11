@@ -2,8 +2,13 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+        <!-- Marks this page as JS-capable before anything paints. The preloader/
+             opacity-hiding CSS below only applies under html.ahy-js, so a page
+             that can't run this script (JS disabled/blocked) stays visible. -->
+        <script>document.documentElement.classList.add('ahy-js');</script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
         <title>Commerce & AI Systems Partner for Impact | Ahy Consulting</title>
+        <link rel="canonical" href="https://www.ahyconsulting.com/" />
         <meta name="description" content="Ahy Consulting partners with businesses to design resilient commerce and AI systems—focused on architecture, scale, and long-term outcomes." />
         <link 
             rel="preload" 
@@ -254,8 +259,13 @@
                 color: #ffffff;
             }
             body {
-                opacity: 0;
                 background-color: #ffffff !important;
+            }
+
+            /* Hidden only once JS confirms it's running (html.ahy-js, set in <head>);
+               the preloader JS below is responsible for restoring opacity: 1. */
+            html.ahy-js body {
+                opacity: 0;
             }
 
             #preloader {
@@ -267,6 +277,24 @@
                 justify-content: center;
                 align-items: center;
                 flex-direction: column;
+            }
+
+            /* Without JS, nothing ever hides #preloader, so it must never show. */
+            html:not(.ahy-js) #preloader {
+                display: none;
+            }
+
+            /* css/main.css sets #smooth-wrapper to overflow: hidden with
+               overscroll-behavior-y: contain for GSAP ScrollSmoother, which
+               takes over scrolling itself once it runs. Without JS, that
+               combination traps all wheel/trackpad input with nothing to
+               replace it, so the page can't be scrolled at all. GSAP applies
+               its own inline styles to these elements at init time, so
+               neutralizing the CSS default here only matters pre-JS. */
+            html:not(.ahy-js) #smooth-wrapper,
+            html:not(.ahy-js) #smooth-content {
+                overflow: visible !important;
+                overscroll-behavior-y: auto !important;
             }
 
             #preloader svg {
@@ -418,6 +446,9 @@
         <!-- Main CSS -->
         <link rel="preload" href="/css/main.css?v=dev" as="style" />
         <link rel="stylesheet" href="/css/main.css?v=dev" media="print" onload="this.media = 'all'" />
+        <noscript>
+            <link rel="stylesheet" href="/css/main.css?v=dev" />
+        </noscript>
 
         <link rel="icon" href="/assets/ahy-favicon.png" type="image/png" />
     </head>
