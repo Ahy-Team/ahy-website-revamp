@@ -297,6 +297,120 @@
                 overscroll-behavior-y: auto !important;
             }
 
+            /* Several sections animate in on scroll (GSAP): their own CSS
+               (css/components/*.css) starts them hidden/offset and GSAP is
+               the only thing that ever reveals them. Without JS, nothing
+               ever does, so the content stays invisible forever even though
+               it's present in the HTML. These re-state only the exact
+               hidden/offset properties each section's own CSS sets, so nothing
+               else about their layout changes, and only when JS hasn't run --
+               with JS running, html.ahy-js is already set and none of this
+               matches, so the animations are completely unaffected. */
+            html:not(.ahy-js) .philosophy-stage {
+                visibility: visible !important;
+            }
+
+            html:not(.ahy-js) .testimonial-text {
+                opacity: 1 !important;
+            }
+
+            /* .prefooter-center-text is deliberately NOT shown here: it's an
+               alternate tagline that sits absolutely positioned on top of
+               .prefooter-appearance-1's heading (a crossfade slot -- only one
+               is meant to be visible at a time). .prefooter-appearance-1 is
+               already authored as opacity: 1 "Start visible" by design, so
+               showing both at once overlaps them. Leaving this one hidden
+               keeps the no-JS page showing exactly one coherent heading. */
+
+            /* .prefooter-appearance-1 is centered via position:absolute +
+               translate(-50%,-50%) inside a 100vh, overflow:hidden parent,
+               stacked on top of .prefooter-center-container (the button),
+               which is also vertically centered in that same 100vh box.
+               On narrow viewports the heading wraps onto many more lines
+               and grows taller than the space both were designed to share,
+               so it overlaps the button underneath it. Letting it flow
+               normally (static) puts it in its own space above the button
+               instead of centered on top of it, and letting the section
+               grow instead of clipping at 100vh stops anything being cut
+               off if the two still don't fit one full screen. */
+            html:not(.ahy-js) .prefooter-section-sub-hero {
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            html:not(.ahy-js) .prefooter-appearance-1 {
+                position: static !important;
+                top: auto !important;
+                left: auto !important;
+                transform: none !important;
+                margin: 0 auto !important;
+            }
+
+            html:not(.ahy-js) .prefooter-center-btn {
+                opacity: 1 !important;
+            }
+
+            html:not(.ahy-js) .prefooter-heading-style-h2 {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            html:not(.ahy-js) .marquee-card-description {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            html:not(.ahy-js) .blreveal-center-btn {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            html:not(.ahy-js) .object {
+                opacity: 1 !important;
+            }
+
+            /* Featured Work cards (card1/card2) are a scroll-pinned
+               animation: GSAP (js/components/featured-work.js) sets their
+               real width/height/position live via inline styles as you
+               scroll -- nothing else defines a resting size, so their own
+               CSS defaults them to width/height: 0 "for safety". Without
+               JS, replace the whole pinned/absolute layout with a simple
+               static row instead of trying to show a mid-animation state. */
+            html:not(.ahy-js) .featuredWork-section {
+                height: auto !important;
+            }
+
+            html:not(.ahy-js) .featuredWork-container {
+                position: static !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            html:not(.ahy-js) .featuredWork-mainWrapper {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 1rem !important;
+                aspect-ratio: auto !important;
+                height: auto !important;
+                max-height: none !important;
+            }
+
+            html:not(.ahy-js) .fw-item {
+                position: relative !important;
+                left: auto !important;
+                top: auto !important;
+                width: calc(33.33% - 0.67rem) !important;
+                height: 320px !important;
+                opacity: 1 !important;
+            }
+
+            @media (max-width: 768px) {
+                html:not(.ahy-js) .fw-item {
+                    width: 100% !important;
+                    height: 220px !important;
+                }
+            }
+
             #preloader svg {
                 width: 200px;
                 height: auto;
@@ -2896,6 +3010,7 @@
                             <!-- Wrapper for Grid Stacking -->
                             <div class="blreveal-btn-text-wrapper">
                                 <!-- Text inserted via JS -->
+                                <noscript>Explore Our Approach</noscript>
                             </div>
                         </a>
                     </div>
@@ -3073,7 +3188,7 @@
   <h2 class="ditork-title">Dive Into Our Work</h2>
   <a class="diveInWork-center-btn" href="https://casestudies.ahyconsulting.com" target="_blank"
     rel="noopener noreferrer" data-default="Our Portfolio" data-hover="Success Stories" aria-label="Explore Now">
-    <div class="diveInWork-btn-text-wrapper"><!-- JS will populate text layers --></div>
+    <div class="diveInWork-btn-text-wrapper"><!-- JS will populate text layers --><noscript>Our Portfolio</noscript></div>
   </a>
 </section>
 
@@ -3261,7 +3376,7 @@
         <!-- Replaced button: uses data-default + data-hover and JS-inserted text -->
         <a class="prefooter-center-btn" href="https://experts.ahycommerce.com/book?utm_source=ahyconsulting&amp;utm_medium=website&amp;utm_campaign=book-call&amp;utm_content=home-prefooter" target="_blank" data-default="Start a Conversation"
             data-hover="Schedule Now" aria-label="Book Your Slot - opens in new tab">
-            <div class="btn-text-wrapper"><!-- JS will populate text layers --></div>
+            <div class="btn-text-wrapper"><!-- JS will populate text layers --><noscript>Start a Conversation</noscript></div>
         </a>
     </div>
 
