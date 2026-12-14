@@ -291,6 +291,55 @@ JSON_TEXT = {
     ]),
 }
 
+# faq.js builds the whole accordion (questions + answers) from this file,
+# keyed by <body data-page>, via fetch() -- so without JS there's no
+# fallback at all, not even placeholder text. Mirrors JSON_TEXT above, but
+# needs its own function since it renders a variable-length list into two
+# containers instead of filling one fixed placeholder.
+FAQ_JSON = "js/components/faq/faq.json"
+
+
+def fill_faq(name, markup, key):
+    if name != "faq":
+        return markup
+    try:
+        with open(os.path.join(SITE, FAQ_JSON), encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return markup
+    items = data.get(key) or data.get("hyva") or []
+    if not items:
+        return markup
+
+    nav_items, content_items = [], []
+    for i, item in enumerate(items):
+        active = " active" if i == 0 else ""
+        title = html.escape(item.get("title", ""))
+        nav_items.append(
+            '<div class="faq-accordion-item%s">'
+            '<div class="faq-accordion-title"><span>%s</span>'
+            '<div class="faq-accordion-icon"></div></div></div>' % (active, title)
+        )
+        content_title = html.escape(item.get("contentTitle", ""))
+        content_items.append(
+            '<div class="faq-accordion-content%s">'
+            '<h2 class="faq-content-title">%s</h2>'
+            '<div class="faq-content-text">%s</div></div>'
+            % (active, content_title, item.get("content", ""))
+        )
+
+    markup = re.sub(
+        r'(<div class="faq-hover-background">[\s\S]*?</div>\s*)(</div>)',
+        lambda m: m.group(1) + "".join(nav_items) + m.group(2),
+        markup, count=1,
+    )
+    markup = re.sub(
+        r'<div class="faq-accordion-content-container"></div>',
+        '<div class="faq-accordion-content-container">' + "".join(content_items) + "</div>",
+        markup, count=1,
+    )
+    return markup
+
 
 def page_key(page_html):
     m = re.search(r'<body[^>]*\sdata-page="([^"]*)"', page_html, re.I)
@@ -318,20 +367,37 @@ def fill_json_text(name, markup, key):
     return markup
 
 
-def resolve(page_html, key="hyva", keep_chrome=False):
+def resolve(page_html, key="hyva", keep_chrome=False, wrap=False):
     """Replace each data-component placeholder with the partial's markup.
 
     Placeholders inside HTML comments are left alone: they're switched off.
     CHROME (header/footer/preloader/...) is dropped by default -- it's
     noise in a Markdown body -- but kept when building the real page
     (keep_chrome=True), since that's where the nav links live.
+
+    wrap=True keeps the placeholder <div> itself (the other 27 pages' own
+    loaders do `placeholder.innerHTML = html`, so the element must still be
+    there for them to find and populate -- or, once built, to skip). The
+    div is marked data-built so the loader can tell "already rendered" from
+    "still needs fetching" by that attribute alone, without needing to know
+    which page it's on. The homepage (wrap=False) instead replaces the
+    whole placeholder with the component's markup directly, matching its
+    own loader, which never expected a wrapper to begin with.
     """
     missing = []
     found = []
 
     def sub(m):
-        name = m.group(1)
+        name = m.group(2)
         found.append(name)
+        if wrap:
+            path = os.path.join(COMPONENTS, name + ".html")
+            if not os.path.exists(path):
+                missing.append(name)
+                return m.group(0)
+            with open(path, encoding="utf-8") as fh:
+                inner = fill_stats(name, fill_json_text(name, fill_faq(name, fh.read(), key), key))
+            return m.group(1) + " data-built>\n" + inner + "\n</div>"
         if name in CHROME and not keep_chrome:
             return ""
         path = os.path.join(COMPONENTS, name + ".html")
@@ -339,20 +405,25 @@ def resolve(page_html, key="hyva", keep_chrome=False):
             missing.append(name)
             return ""
         with open(path, encoding="utf-8") as fh:
-            return "\n" + fill_stats(name, fill_json_text(name, fh.read(), key)) + "\n"
+            return "\n" + fill_stats(name, fill_json_text(name, fill_faq(name, fh.read(), key), key)) + "\n"
 
     segments = re.split(r"(<!--[\s\S]*?-->)", page_html)
     resolved = "".join(
         seg if i % 2 else re.sub(
-            r'<div[^>]*\bdata-component="([^"]+)"[^>]*>\s*</div>', sub, seg)
+            r'(<div[^>]*\bdata-component="([^"]+)"[^>]*?)\s*>\s*</div>', sub, seg)
         for i, seg in enumerate(segments))
     return resolved, missing, found
 
 
 # Pages built from a hand-authored template, resolved into a static HTML
-# file at build time (POC: homepage only). Keep in sync with the "index"
-# special-case in main()'s Markdown loop below.
+# file at build time. The homepage is special-cased by name; every other
+# page is discovered automatically from its own *.template.html file.
 BUILT_PAGES = {"index": "index.template.html"}
+BUILT_PAGES.update({
+    f[: -len(".template.html")]: f
+    for f in sorted(os.listdir(SITE))
+    if f.endswith(".template.html") and f != "index.template.html"
+})
 
 # Above-the-fold on the homepage (mirrors criticalComponents in
 # componentLoaderTest.js). Their CSS must be render-blocking: they're
@@ -361,8 +432,12 @@ BUILT_PAGES = {"index": "index.template.html"}
 # measurable layout shift, not a cosmetic one.
 CRITICAL_COMPONENTS = {"header", "hero", "rotatingBadge", "aboutUs"}
 
+# Above-the-fold on every other page (mirrors the critical list in
+# componentLoader.js / componentLoaderForOtherPages.js / cachingSolution.js).
+CRITICAL_COMPONENTS_OTHER = {"header", "heroSection", "rotatingBadge"}
 
-def component_css_links(names):
+
+def component_css_links(names, critical=CRITICAL_COMPONENTS):
     """<style>/<link> tags for each resolved component's CSS, for <head>.
 
     Declared at build time (not injected by JS after the fact) so styling
@@ -391,7 +466,7 @@ def component_css_links(names):
         css_path = os.path.join(SITE, "css", "components", name + ".css")
         if not os.path.exists(css_path):
             continue
-        if name in CRITICAL_COMPONENTS:
+        if name in critical:
             with open(css_path, encoding="utf-8") as fh:
                 tags.append("<style>\n%s\n</style>" % fh.read())
         else:
@@ -402,6 +477,32 @@ def component_css_links(names):
             # the rest of <head> already handles main.css/cookieConsent.css.
             tags.append('<noscript><link rel="stylesheet" href="%s" /></noscript>' % href)
     return "\n        ".join(tags)
+
+
+_HEAD_SKIP = re.compile(r"(?is)<!--.*?-->|<noscript\b.*?</noscript>|<script\b.*?</script>|<style\b.*?</style>")
+_BODY_TAG = re.compile(r"(?i)<(div|img|section|span|p|a|nav|header|main|footer|svg|button|iframe|h[1-6])\b")
+
+
+def insert_at_head_end(page_html, tags):
+    """Insert tags where the browser actually ends <head>.
+
+    Most page templates put <div data-component="header"> inside <head>; the
+    HTML parser closes <head> at that first body element, so everything after
+    it (including the page's own <style> blocks) is really in <body>. Adding
+    component CSS at the literal </head> would put it *before* those page
+    styles instead of after, flipping which one wins where they overlap (this
+    is how a real, measured layout difference was found and fixed: on one
+    page, a form's padding changed because of exactly this).
+    """
+    head_end = page_html.find("</head>")
+    if head_end < 0:
+        return page_html
+    masked = _HEAD_SKIP.sub(lambda m: " " * len(m.group(0)), page_html[:head_end])
+    m = _BODY_TAG.search(masked)
+    at = m.start() if m else head_end
+    if not m:
+        return page_html[:at] + tags + "    " + page_html[at:]
+    return page_html[:at] + tags.lstrip(" ") + "        " + page_html[at:]
 
 
 def build_html_pages():
@@ -417,11 +518,25 @@ def build_html_pages():
         template_path = os.path.join(SITE, template_name)
         with open(template_path, encoding="utf-8") as fh:
             raw = fh.read()
-        resolved, missing, found = resolve(raw, page_key(raw), keep_chrome=True)
 
-        css_tags = component_css_links(found)
-        if css_tags and "</head>" in resolved:
-            resolved = resolved.replace("</head>", "        " + css_tags + "\n    </head>", 1)
+        # Canonical tag: index's is hand-maintained directly in its template.
+        # Every other built page gets it injected into ITS template here,
+        # before resolve() below reads it -- so the tag is already present
+        # in the very first build of a change, not only after a second run.
+        other = slug != "index"
+        if other:
+            canonical = BASE_URL + "/" + slug
+            updated = inject_canonical(raw, canonical, template_name)
+            if updated != raw:
+                with open(template_path, "w", encoding="utf-8", newline="\n") as fh:
+                    fh.write(updated)
+                raw = updated
+
+        resolved, missing, found = resolve(raw, page_key(raw), keep_chrome=True, wrap=other)
+
+        css_tags = component_css_links(found, CRITICAL_COMPONENTS_OTHER if other else CRITICAL_COMPONENTS)
+        if css_tags:
+            resolved = insert_at_head_end(resolved, "        " + css_tags + "\n")
 
         out_path = os.path.join(SITE, slug + ".html")
         with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
@@ -618,15 +733,9 @@ def main():
 
         canonical = BASE_URL + ("/" if slug == "index" else "/" + slug)
 
-        # index.html's canonical tag is hand-maintained in its source
-        # (index.template.html) and carried through by build_html_pages()
-        # above; every other page is its own source, so inject it here.
-        if slug != "index":
-            updated = inject_canonical(raw, canonical, source_name)
-            if updated != raw:
-                with open(os.path.join(SITE, source_name), "w", encoding="utf-8", newline="\n") as fh:
-                    fh.write(updated)
-                raw = updated
+        # Every built page's canonical tag is injected into its own template
+        # by build_html_pages() above, before this loop runs -- so by the
+        # time raw is read here, it's already present. Nothing to inject.
 
         front = ["---", "title: %s" % title]
         if desc:

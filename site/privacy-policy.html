@@ -2,6 +2,47 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+        <script>document.documentElement.classList.add('ahy-js');</script>
+        <!-- The GSAP smooth-scroll wrapper below (css/main.css #smooth-wrapper) traps all
+             scroll input with nothing to replace it when JS can't run. The style block
+             right after this restores native scrolling in that case, same fix as the
+             homepage. This marker is what lets it apply only then. -->
+        <style>
+            /* css/main.css sets #smooth-wrapper to overflow: hidden with
+               overscroll-behavior-y: contain for GSAP ScrollSmoother, which
+               takes over scrolling itself once it runs. Without JS, that
+               combination traps all wheel/trackpad input with nothing to
+               replace it, so the page can't be scrolled at all. GSAP applies
+               its own inline styles to these elements at init time, so
+               neutralizing the CSS default here only matters pre-JS. */
+            html:not(.ahy-js) #smooth-wrapper,
+            html:not(.ahy-js) #smooth-content {
+                overflow: visible !important;
+                overscroll-behavior-y: auto !important;
+            }
+
+            /* #hero-loader (components/heroSection.html) is a full-viewport,
+               always-on overlay (position: fixed; 100vw/100vh) with no CSS
+               default to hide it -- only JS ever removes it once the hero is
+               ready. Without JS, this invisible-but-present overlay sits on
+               top of the whole page and silently absorbs wheel/trackpad
+               input, blocking scroll even though the CSS fix above already
+               freed #smooth-wrapper. It's purely decorative (loading dots),
+               so hiding it outright is safe. */
+            html:not(.ahy-js) #hero-loader {
+                display: none !important;
+            }
+
+            /* #legalLoader (this page's own dot-loader) is the same kind of
+               full-viewport, opaque, always-on overlay as #hero-loader --
+               only JS ever removes it once the legal text is ready. Without
+               JS it sits on top of the real text forever (the text itself is
+               already in the HTML via data-built, just hidden underneath). */
+            html:not(.ahy-js) #legalLoader {
+                display: none !important;
+            }
+        </style>
+
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
         <title>Privacy Policy | Ahy Consulting</title>
         <link rel="canonical" href="https://www.ahyconsulting.com/privacy-policy" />
@@ -59,7 +100,804 @@
         <link rel="stylesheet" href="css/main.css?v=dev" />
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
         <link rel="icon" href="/assets/ahy-favicon.png" type="image/png" />
-        <div data-component="header"></div>
+        <style>
+/*PERFECTLY ALIGNED Menu Component CSS */
+
+/* Logo */
+.ahy-logo {
+    width: 50px;
+    height: 50px;
+    z-index: 9999;
+    position: fixed;
+    top: 2.2rem;
+    left: 2rem;
+}
+
+.ahy-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+    position: relative;
+    z-index: 9999;
+}
+
+.ahy-logo:hover img {
+    transform: rotate(360deg);
+}
+
+/* Toggle Button */
+.menu-toggle {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    width: 120px;
+    height: 60px;
+    background-color: #0f0f0f;
+    border-radius: 8em;
+    transition: width 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    transform-origin: right;
+    cursor: pointer;
+    z-index: 1002;
+    font-family: var(--ahy-heading-font-tomorrow);
+    display: flex;
+    align-items: center;
+}
+
+.menu-toggle.opened {
+    width: 60px;
+}
+
+.menu-copy {
+    position: absolute;
+    top: 50%;
+    left: 30px;
+    transform: translateY(-50%);
+    color: white;
+    transition: left 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+}
+
+.menu-copy p {
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1;
+}
+
+.menu-toggle.is-hover .menu-copy {
+    left: 20px;
+}
+
+.menu-toggle.opened .menu-copy {
+    opacity: 0;
+}
+
+/* Toggle Icon */
+.menu-toggle-icon {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 100%;
+    clip-path: circle(10% at 50% 50%);
+    background-color: var(--primary-theme-color);
+    border: 1px solid black;
+    transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.menu-toggle.is-hover .menu-toggle-icon {
+    clip-path: circle(35% at 50% 50%);
+}
+
+.menu-toggle.opened .menu-toggle-icon {
+    clip-path: circle(50% at 50% 50%);
+    transform: translateY(-50%) scale(1.125);
+}
+
+/* Hamburger */
+.hamburger {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+    opacity: 0;
+}
+
+.menu-toggle.is-hover .hamburger,
+.menu-toggle.opened .hamburger {
+    top: 50%;
+    opacity: 1;
+}
+
+.menu-bar {
+    position: absolute;
+    width: 15px;
+    height: 1.5px;
+    background-color: #fff;
+    transition: all 250ms ease-out;
+}
+
+.menu-bar[data-position="top"] {
+    transform: translateY(3px);
+}
+
+.menu-bar[data-position="bottom"] {
+    transform: translateY(-3px);
+}
+
+.menu-toggle.opened .menu-bar[data-position="top"] {
+    transform: translateY(0) rotate(45deg) scaleX(1.05);
+}
+
+.menu-toggle.opened .menu-bar[data-position="bottom"] {
+    transform: translateY(0) rotate(-45deg) scaleX(1.05);
+}
+
+/* Overlay Blocks (BG animation) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.overlay.active {
+    pointer-events: auto;
+}
+
+.block {
+    flex: 1;
+    height: 100%;
+    background: #1a1a1a;
+    transform: translateY(-100%);
+    margin-right: -2px;
+}
+
+/* Modern Menu */
+.overlay-menu {
+    pointer-events: none;
+    z-index: 1001;
+}
+
+.overlay-menu.active {
+    pointer-events: auto;
+}
+
+.modern-menu {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+}
+
+.modern-menu-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+}
+
+.modern-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.modern-menu-item {
+    font-size: clamp(0.5rem, 2vw, 2rem);
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: var(--ahy-weight-semibold);
+    text-transform: uppercase;
+    margin: 1rem 0;
+    opacity: 0;
+    transform: translateY(40px);
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: white;
+    position: relative;
+}
+
+.modern-menu-item:hover {
+    transform: translateY(40px) translateX(10px);
+    color: var(--primary-theme-color);
+}
+
+.menu-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.menu-link,
+.menu-link:visited,
+.menu-link:active,
+.menu-link:focus {
+    color: white !important;
+    text-decoration: none !important;
+}
+
+.modern-menu-item:hover .menu-link {
+    color: var(--primary-theme-color) !important;
+}
+
+/* Submenu Styles */
+.has-submenu {
+    display: block;
+    position: relative;
+}
+
+.submenu {
+    overflow: hidden;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--primary-theme-color);
+    border-radius: 6px;
+    margin: 0 auto;
+    margin-top: 0.3rem;
+    margin-bottom: 0.3rem;
+    width: 85%;
+    max-width: 500px;
+
+    /* GSAP-controlled animation states */
+    height: 0;
+    opacity: 0;
+    padding: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+
+    list-style: none;
+    z-index: 10;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ====================================
+   PERFECTLY ALIGNED GRID LAYOUTS
+   ==================================== */
+
+/* 1-4 items: Single column, centered */
+.submenu[data-count="1"],
+.submenu[data-count="2"],
+.submenu[data-count="3"],
+.submenu[data-count="4"] {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+}
+
+/* 5-6 items: 2 equal columns with fixed widths */
+.submenu[data-count="5"],
+.submenu[data-count="6"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 800px;
+    align-items: start;
+}
+
+/* For 5 items, span the last item */
+.submenu[data-count="5"] .submenu-item:nth-child(5) {
+    grid-column: 1 / -1;
+}
+
+/* 7-12 items: 2 columns with equal distribution */
+.submenu[data-count="7"],
+.submenu[data-count="8"],
+.submenu[data-count="9"],
+.submenu[data-count="10"],
+.submenu[data-count="11"],
+.submenu[data-count="12"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 900px;
+    align-items: start;
+}
+
+/* For odd counts, span the last item */
+.submenu[data-count="7"] .submenu-item:nth-child(7),
+.submenu[data-count="9"] .submenu-item:nth-child(9),
+.submenu[data-count="11"] .submenu-item:nth-child(11) {
+    grid-column: 1 / -1;
+}
+
+/* Remove default borders */
+.submenu-item {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Add subtle separators between items */
+.submenu[data-count] .submenu-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Remove border from last items in each column */
+.submenu[data-count="2"] .submenu-item:last-child,
+.submenu[data-count="3"] .submenu-item:last-child,
+.submenu[data-count="4"] .submenu-item:last-child {
+    border-bottom: none;
+}
+
+/* For 2-column grids, add vertical separator */
+.submenu[data-count="5"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="6"] .submenu-item:nth-child(odd),
+.submenu[data-count="7"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="8"] .submenu-item:nth-child(odd),
+.submenu[data-count="9"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="10"] .submenu-item:nth-child(odd),
+.submenu[data-count="11"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="12"] .submenu-item:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Remove bottom border from last row items */
+.submenu[data-count="6"] .submenu-item:nth-child(5),
+.submenu[data-count="6"] .submenu-item:nth-child(6),
+.submenu[data-count="8"] .submenu-item:nth-child(7),
+.submenu[data-count="8"] .submenu-item:nth-child(8),
+.submenu[data-count="10"] .submenu-item:nth-child(9),
+.submenu[data-count="10"] .submenu-item:nth-child(10),
+.submenu[data-count="12"] .submenu-item:nth-child(11),
+.submenu[data-count="12"] .submenu-item:nth-child(12) {
+    border-bottom: none;
+}
+
+/* Remove border from spanning items */
+.submenu[data-count="5"] .submenu-item:nth-child(5),
+.submenu[data-count="7"] .submenu-item:nth-child(7),
+.submenu[data-count="9"] .submenu-item:nth-child(9),
+.submenu[data-count="11"] .submenu-item:nth-child(11) {
+    border-bottom: none;
+    border-right: none;
+}
+
+.submenu-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.75rem;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 0.8rem;
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.8px;
+    opacity: 0.88;
+    line-height: 1.3;
+    white-space: nowrap;
+    min-height: 3.2rem;
+}
+
+.submenu-item .submenu-link::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    margin-left: 12px;
+    display: inline-block;
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z'/></svg>");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    background-color: rgba(255, 255, 255, 0.5);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.submenu-link:hover {
+    background: linear-gradient(90deg,
+            rgba(236, 25, 101, 0.08) 0%,
+            rgba(236, 25, 101, 0.12) 100%);
+    color: #ffffff !important;
+    opacity: 1;
+    padding-left: 2.25rem;
+}
+
+.submenu-item:hover .submenu-link::after {
+    background-color: var(--primary-theme-color);
+    transform: translate(4px, -4px);
+}
+
+/* Indicator for items with submenu */
+.has-submenu .menu-link::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid currentColor;
+    margin-left: 10px;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.has-submenu.open .menu-link::after {
+    transform: rotate(180deg);
+}
+@media (max-width: 1440px) {
+    .modern-menu-item {
+        font-size: 2.1rem;
+        margin: 0.7rem 0;
+    }
+}
+/* Responsive Styles for Mobile */
+@media (max-width: 768px) {
+    .modern-menu-container {
+        text-align: left;
+        padding-left: 2rem;
+    }
+
+    .modern-menu-item {
+        font-size: 2rem;
+    }
+
+    .modern-menu-item:hover {
+        transform: translateY(40px) translateX(0);
+    }
+
+    /* Reset all grid layouts to single column on mobile */
+    .submenu[data-count] {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: none !important;
+        max-width: 100% !important;
+        width: 90% !important;
+        margin-left: 1rem;
+    }
+
+    /* Reset all special grid positioning */
+    .submenu-item {
+        grid-column: auto !important;
+        max-width: 100% !important;
+        border-right: none !important;
+    }
+
+    .submenu-link {
+        padding: 0.9rem 1.25rem;
+        font-size: 0.85rem;
+        white-space: normal;
+        min-height: auto;
+    }
+
+    .submenu-link:hover {
+        padding-left: 1.75rem;
+    }
+
+    .ahy-logo {
+        width: 50px;
+        height: 50px;
+        z-index: 10;
+        position: fixed;
+        top: 1.7rem;
+        left: 0.7rem;
+    }
+
+    .menu-toggle {
+        position: fixed;
+        top: 1.5rem;
+        right: 0.7rem;
+        width: 120px;
+        height: 60px;
+        background-color: #0f0f0f;
+        border-radius: 8em;
+        transition: width 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+        transform-origin: right;
+        cursor: pointer;
+        z-index: 1002;
+        font-family: var(--ahy-heading-font-tomorrow);
+        display: flex;
+        align-items: center;
+    }
+}
+
+@media (max-width: 1330px) {
+    .menu-toggle-icon {
+        height: 62px;
+    }
+}
+
+.menu-link a {
+    text-decoration: none !important;
+    color: white !important;
+}
+
+.modern-menu-item:hover .menu-link a {
+    color: var(--primary-theme-color) !important;
+}
+
+.menu-copy {
+    left: 30px;
+    transform: translateX(0);
+    transition: transform 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    will-change: transform;
+    top: 40%;
+}
+
+.menu-toggle.is-hover .menu-copy {
+    transform: translateX(-3px);
+}
+
+.menu-copy {
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+
+</style>
+        <link rel="stylesheet" href="/css/components/privacy-policy.css?v=dev" media="print" onload="this.media='all'">
+        <noscript><link rel="stylesheet" href="/css/components/privacy-policy.css?v=dev" /></noscript>
+        <link rel="stylesheet" href="/css/components/footer.css?v=dev" media="print" onload="this.media='all'">
+        <noscript><link rel="stylesheet" href="/css/components/footer.css?v=dev" /></noscript>
+        <style>
+.rotating-badge {
+    position: fixed;
+    right: 35px;
+    bottom: 45px;
+    width: 120px;
+    height: 120px;
+    z-index: 999;
+    pointer-events: none; /* allow clicks only on center */
+}
+
+.rotating-badge__wrap {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: visible; /* allow circular text to extend outside */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+.rotating-badge__progress {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    pointer-events: none;
+    display: block;
+}
+
+.rotating-badge__progress .progress-bg {
+    opacity: 1;
+}
+.rotating-badge__progress .progress-fg {
+    transform-origin: center center;
+    stroke: var(--primary-theme-color);
+}
+
+/* layering: progress behind text but above other background */
+.rotating-badge__progress {
+    z-index: 0;
+}
+.rotating-badge__text {
+    z-index: 1;
+}
+.rotating-badge__center {
+    z-index: 2;
+}
+
+.rotating-badge__text {
+    position: absolute;
+    width: 240px; /* a bit larger than container so circle fits */
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    text-align: center;
+    font-family: var(--ahy-body-font-grandstander);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    color: floralwhite;
+    pointer-events: none;
+    transform-origin: center center;
+    text-transform: uppercase;
+}
+
+.rotating-badge__center {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(11, 11, 11, 0.12);
+    pointer-events: auto; /* allow clicking */
+    text-decoration: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.rotating-badge__center svg {
+    display: block;
+}
+.rotating-badge__center img,
+.rotating-badge__center svg {
+    display: block;
+    width: 60%;
+    height: 60%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Slightly scale down on small screens */
+@media (max-width: 700px) {
+    .rotating-badge {
+        width: 92px;
+        height: 92px;
+        right: 10px;
+        bottom: 10px;
+    }
+    .rotating-badge__text {
+        width: 220px;
+        font-size: 16px;
+    }
+    .rotating-badge__center {
+        width: 48px;
+        height: 48px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .rotating-badge__text {
+        transition: none !important;
+    }
+}
+@media (max-width: 700px) {
+    .rotating-badge__text {
+        display: none !important;
+    }
+}
+
+</style>
+        <div data-component="header" data-built>
+<!-- Menu Component -->
+<div class="ahy-logo" style="z-index: 10">
+    <a href="/" title="homepage">
+        <img src="/assets/ahy-logo.webp" alt="Ahy Logo" loading="eager" fetchpriority="high" decoding="async" width="160" height="48" style="display: block" />
+    </a>
+</div>
+
+<div class="menu-toggle closed">
+    <div class="menu-toggle-icon">
+        <div class="hamburger">
+            <div class="menu-bar" data-position="top"></div>
+            <div class="menu-bar" data-position="bottom"></div>
+        </div>
+    </div>
+
+    <div class="menu-copy">
+        <p>Menu</p>
+    </div>
+</div>
+<div class="overlay">
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+</div>
+
+<div class="overlay-menu modern-menu">
+    <nav class="modern-menu-container">
+        <ul class="modern-menu-list">
+            <li class="modern-menu-item">
+                <a href="/" class="menu-link">Home</a>
+            </li>
+
+            <!-- Who We Are -->
+            <li class="modern-menu-item has-submenu">
+                <p class="menu-link"><a href="/about">Who We Are</a></p>
+                <ul class="submenu">
+                    <li class="submenu-item">
+                        <a href="/our-story" class="submenu-link">Our Story</a>
+                    </li>
+                    <li class="submenu-item">
+                        <a href="/team" class="submenu-link">Our Team</a>
+                    </li>
+                    <!-- <li class="submenu-item">
+                        <a href="/partners" class="submenu-link">Partners</a>
+                    </li> -->
+                </ul>
+            </li>
+
+            <!-- What We Do -->
+            <li class="modern-menu-item has-submenu">
+                <p class="menu-link"><a href="/services">What We Do</a></p>
+                <ul class="submenu">
+                    <li class="submenu-item"><a href="/omnicommerce-systems" class="submenu-link">OmniCommerce Systems</a></li>
+                    <li class="submenu-item"><a href="/composable-commerce" class="submenu-link">Composable Commerce</a></li>
+                    <li class="submenu-item"><a href="/commerce-ai" class="submenu-link">Commerce & AI</a></li>
+                    <li class="submenu-item"><a href="/product-experience-design" class="submenu-link">Product & Experience Design</a></li>
+                    <li class="submenu-item"><a href="/digital-experience-engineering" class="submenu-link">Digital Experience Engineering</a></li>
+                    <li class="submenu-item"><a href="/mobile-multiplatform-apps" class="submenu-link">Mobile & Multi-Platform Apps</a></li>
+                    <li class="submenu-item"><a href="/research-innovation" class="submenu-link">Research & Innovation</a></li>
+
+                    <!-- <li class="submenu-item"><a href="/hyva" class="submenu-link">Hyvä Themes</a></li>
+                    <li class="submenu-item"><a href="/shopify-development" class="submenu-link">Shopify</a></li>
+                    <li class="submenu-item"><a href="/reactjs-development" class="submenu-link">ReactJs</a></li>
+                    <li class="submenu-item"><a href="/reactnative-development" class="submenu-link">React Native</a></li> -->
+                </ul>
+            </li>
+
+            <!-- How We Think -->
+            <li class="modern-menu-item has-submenu">
+                <p class="menu-link"><a href="/how-we-think">How We Think</a></p>
+                <ul class="submenu">
+                    <li class="submenu-item"><a href="/our-approach" class="submenu-link">Our Approach</a></li>
+                    <li class="submenu-item"><a href="/architecture-platforms" class="submenu-link">Architecture & Platforms</a></li>
+                    <li class="submenu-item"><a href="/ai-genai-intelligent-systems" class="submenu-link">AI, GenAI & Intelligent Systems</a></li>
+                    <li class="submenu-item"><a href="/design-systems-usability" class="submenu-link">Design Systems & Usability</a></li>
+                    <li class="submenu-item"><a href="/insights" class="submenu-link">Insights</a></li>
+                </ul>
+            </li>
+
+            <li class="modern-menu-item">
+                <a href="https://casestudies.ahyconsulting.com/project-list?utm_source=ahyconsulting&utm_medium=referral&utm_campaign=crosssite" class="menu-link">Case Studies</a>
+                <ul class="submenu"></ul>
+            </li>
+            <li class="modern-menu-item">
+                <a href="/our-capabilities" class="menu-link">Our Capabilities</a>
+                 <ul class="submenu"></ul>
+            </li>
+             <li class="modern-menu-item">
+                <a href="/partners" class="menu-link">Our Partners</a>
+                 <ul class="submenu"></ul>
+            </li>
+            <li class="modern-menu-item">
+                <a href="/career" class="menu-link">Career</a>
+                 <ul class="submenu"></ul>
+            </li>
+
+            <li class="modern-menu-item">
+                <a href="/contact" class="menu-link">Contact</a>
+                 <ul class="submenu"></ul>
+            </li>
+        </ul>
+    </nav>
+</div>
+</div>
 
         <!-- Schema.Org -->
         <script type="application/ld+json">
@@ -323,7 +1161,242 @@
         <div id="smooth-wrapper">
             <div id="smooth-content">
                 <main>
-                    <div data-component="privacy-policy" style="min-height: 100vh; background-color: var(--primary-color);"></div>
+                    <div data-component="privacy-policy" style="min-height: 100vh; background-color: var(--primary-color);" data-built>
+<section class="legal-section" aria-label="Privacy Policy">
+    <div class="legal-container">
+        <h1 class="legal-title">Privacy Policy</h1>
+        <p class="legal-meta">Last Updated: December 10, 2026</p>
+
+        <h2>1. Introduction</h2>
+        <p>AHY CONSULTING LLP ("AHY Consulting", "we", "our", or "us") respects your privacy and is committed to protecting your personal information.</p>
+        <p>This Privacy Policy explains how we collect, use, disclose, store, and protect your personal information when you access or use any website, application, software, platform, API, client portal, or digital service owned or operated by AHY CONSULTING LLP.</p>
+        <p>This Privacy Policy applies to, including but not limited to:</p>
+        <ul>
+            <li><a href="https://www.ahyconsulting.com" target="_blank" rel="noopener">https://www.ahyconsulting.com</a></li>
+            <li><a href="https://www.falcosense.com" target="_blank" rel="noopener">https://www.falcosense.com</a></li>
+            <li><a href="https://www.ahycommerce.com" target="_blank" rel="noopener">https://www.ahycommerce.com</a></li>
+            <li>Any subdomains, including but not limited to app., api., docs., demo., status., careers., or future subdomains</li>
+            <li>Any future websites, software products, SaaS platforms, mobile applications, APIs, or online services owned or operated by AHY CONSULTING LLP</li>
+        </ul>
+        <p>Collectively, these are referred to in this Privacy Policy as the "Services."</p>
+        <p>By accessing or using our Services, you acknowledge that you have read and understood this Privacy Policy.</p>
+
+        <h2>2. Company Information</h2>
+        <address class="legal-address">
+            <strong>AHY CONSULTING LLP</strong><br />
+            4th Floor, Ahy Consulting SK Plaza, 410, Kalyan–Shilphata Road, Above Croma Store, Khidkali, Thane, Maharashtra 421204, India<br />
+            Email: <a href="mailto:harpreet@ahyconsulting.com">harpreet@ahyconsulting.com</a><br />
+            Phone: <a href="tel:+919167676599">+91 9167676599</a>
+        </address>
+
+        <h2>3. Information We Collect</h2>
+        <p>Depending on how you interact with our Services, we may collect different categories of information.</p>
+
+        <h3>Information You Provide</h3>
+        <p>This includes information you voluntarily submit to us, such as:</p>
+        <ul>
+            <li>Full name</li>
+            <li>Email address</li>
+            <li>Phone number</li>
+            <li>Company name</li>
+            <li>Job title</li>
+            <li>Business address</li>
+            <li>Project requirements</li>
+            <li>Service inquiries</li>
+            <li>Messages submitted through contact forms</li>
+            <li>Meeting requests</li>
+            <li>Any information you choose to provide during communications with us</li>
+        </ul>
+        <p>Providing this information is voluntary; however, certain Services may not be available without it.</p>
+
+        <h3>Information Collected Automatically</h3>
+        <p>When you visit our Services, we may automatically collect technical information including:</p>
+        <ul>
+            <li>IP address</li>
+            <li>Browser type and version</li>
+            <li>Device information</li>
+            <li>Operating system</li>
+            <li>Screen resolution</li>
+            <li>Language preferences</li>
+            <li>Date and time of visits</li>
+            <li>Pages visited</li>
+            <li>Navigation paths</li>
+            <li>Time spent on pages</li>
+            <li>Referring websites</li>
+            <li>Clickstream information</li>
+            <li>Approximate geographic location</li>
+            <li>Diagnostic information</li>
+        </ul>
+        <p>This information helps us improve performance, security, and user experience.</p>
+
+        <h3>Cookies and Similar Technologies</h3>
+        <p>We use cookies and similar technologies to:</p>
+        <ul>
+            <li>Remember preferences</li>
+            <li>Improve website functionality</li>
+            <li>Measure website performance</li>
+            <li>Understand visitor behavior</li>
+            <li>Analyze website traffic</li>
+            <li>Enhance security</li>
+        </ul>
+        <p>Some cookies are necessary for the operation of our Services. Others help us understand how visitors interact with our Services. You can configure your browser to refuse or remove cookies, although doing so may affect certain functionality.</p>
+        <p>On our campaign landing pages, analytics and advertising cookies are set only after you accept them in our cookie banner. You can change or withdraw your choice at any time using the "Cookie preferences" link in the page footer.</p>
+
+        <h3>Google Analytics and Google Ads</h3>
+        <p>We use Google Analytics to understand how visitors interact with our Services, and Google Ads to measure the performance of our advertising campaigns. If you accept cookies, these tools may use cookies and similar identifiers and may collect information including:</p>
+        <ul>
+            <li>Device identifiers</li>
+            <li>Browser information</li>
+            <li>Session duration</li>
+            <li>Traffic source and advertising click identifiers</li>
+            <li>Approximate location</li>
+            <li>User interactions</li>
+            <li>Pages viewed</li>
+            <li>Whether you completed an action, such as booking a consultation</li>
+        </ul>
+        <p>Google may process this information in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+
+        <h3>Consent Signals and Limited Measurement</h3>
+        <p>We use Google Consent Mode on our campaign landing pages. If you reject cookies, or have not yet made a choice, Google's tags on these pages may still send limited signals to Google without setting cookies or storing advertising identifiers on your device. These signals may include:</p>
+        <ul>
+            <li>Your cookie consent choices</li>
+            <li>Whether a conversion, such as a booking, took place</li>
+            <li>The page address, referrer, browser type and the time of the visit</li>
+            <li>Whether the visit followed a click on one of our advertisements</li>
+        </ul>
+        <p>We use these signals only to measure and model the results of our advertising. They are not used to build advertising profiles or to personalise advertising for you. Advertising personalisation and the use of your data for advertising stay switched off unless you accept advertising cookies.</p>
+
+        <h3>Meta Pixel</h3>
+        <p>If you accept advertising cookies, we may use the Meta Pixel to measure and improve our advertising on Meta platforms. The Meta Pixel is not loaded until you accept advertising cookies.</p>
+
+        <h2>4. How We Use Your Information</h2>
+        <p>We may use your information to:</p>
+        <ul>
+            <li>Respond to inquiries</li>
+            <li>Communicate with you</li>
+            <li>Provide consulting services</li>
+            <li>Deliver software solutions</li>
+            <li>Improve our Services</li>
+            <li>Analyze website performance</li>
+            <li>Understand visitor engagement</li>
+            <li>Protect our Services from misuse</li>
+            <li>Detect fraud and security incidents</li>
+            <li>Comply with legal obligations</li>
+            <li>Enforce our agreements</li>
+            <li>Maintain business records</li>
+            <li>Improve customer support</li>
+            <li>Develop new products and features</li>
+        </ul>
+
+        <h2>5. Legal Basis for Processing</h2>
+        <p>Where required under applicable law, we process personal information based on one or more of the following:</p>
+        <ul>
+            <li>Your consent</li>
+            <li>Performance of a contract</li>
+            <li>Compliance with legal obligations</li>
+            <li>Legitimate business interests</li>
+            <li>Protection of legal rights</li>
+        </ul>
+        <p>Where required by law, including for analytics and advertising cookies and similar technologies, we rely on your consent. You can withdraw your consent at any time using the "Cookie preferences" link in the page footer. Withdrawing consent does not affect the lawfulness of processing carried out before you withdrew it.</p>
+
+        <h2>6. How We Share Information</h2>
+        <p>We do not sell your personal information.</p>
+        <p>We may share information only when necessary with:</p>
+        <ul>
+            <li>Cloud hosting providers</li>
+            <li>Email service providers</li>
+            <li>Analytics providers</li>
+            <li>IT service providers</li>
+            <li>Professional advisers</li>
+            <li>Auditors</li>
+            <li>Legal authorities</li>
+            <li>Regulatory agencies</li>
+            <li>Courts</li>
+            <li>Law enforcement agencies when legally required</li>
+        </ul>
+        <p>All third-party providers are expected to protect personal information appropriately.</p>
+
+        <h2>7. International Data Transfers</h2>
+        <p>Our Services are available internationally.</p>
+        <p>Your personal information may be processed or stored in India or other countries where our service providers operate.</p>
+        <p>Where we transfer personal information from the European Economic Area, the United Kingdom or Switzerland to countries without an adequacy decision, we use appropriate safeguards recognised by applicable law, such as standard contractual clauses.</p>
+        <p>By using our Services, you acknowledge that information may be transferred internationally where permitted by applicable law.</p>
+
+        <h2>8. Data Retention</h2>
+        <p>We retain personal information only for as long as reasonably necessary to:</p>
+        <ul>
+            <li>Provide our Services</li>
+            <li>Respond to inquiries</li>
+            <li>Maintain business records</li>
+            <li>Meet legal obligations</li>
+            <li>Resolve disputes</li>
+            <li>Enforce agreements</li>
+            <li>Protect our legal interests</li>
+        </ul>
+        <p>When information is no longer required, we take reasonable steps to securely delete or anonymize it.</p>
+
+        <h2>9. Data Security</h2>
+        <p>We implement commercially reasonable technical, administrative, and organizational safeguards designed to protect personal information against unauthorized access, alteration, disclosure, misuse, or destruction.</p>
+        <p>Despite these measures, no method of electronic transmission or storage can be guaranteed to be completely secure.</p>
+        <p>Accordingly, we cannot guarantee absolute security.</p>
+
+        <h2>10. Your Rights</h2>
+        <p>Depending on applicable law, you may have the right to:</p>
+        <ul>
+            <li>Request access to your personal information</li>
+            <li>Request correction of inaccurate information</li>
+            <li>Request deletion of your information</li>
+            <li>Request restriction of processing</li>
+            <li>Withdraw consent where applicable</li>
+            <li>Object to certain processing activities</li>
+            <li>Request information regarding how your data is processed</li>
+        </ul>
+        <p>To exercise these rights, please contact us using the contact details provided in this Privacy Policy.</p>
+
+        <h2>11. Third-Party Services</h2>
+        <p>Our Services may contain links to third-party websites, software, APIs, or services.</p>
+        <p>We are not responsible for:</p>
+        <ul>
+            <li>Their privacy practices</li>
+            <li>Their content</li>
+            <li>Their security</li>
+            <li>Their availability</li>
+        </ul>
+        <p>We encourage you to review the privacy policies of any third-party services you use.</p>
+
+        <h2>12. Children's Privacy</h2>
+        <p>Our Services are intended for businesses and individuals aged 18 years or older.</p>
+        <p>We do not knowingly collect personal information from children.</p>
+        <p>If we become aware that information from a child has been collected, we will take reasonable steps to delete it.</p>
+
+        <h2>13. AI Services</h2>
+        <p>Certain Services provided by AHY Consulting or FalcoSense may incorporate artificial intelligence, machine learning, automation, or other advanced technologies.</p>
+        <p>Information processed through these Services may be used solely for the purpose of delivering requested functionality, improving performance, maintaining security, and enhancing user experience.</p>
+        <p>We do not use customer confidential information to train public AI models unless expressly agreed in writing.</p>
+
+        <h2>14. Changes to this Privacy Policy</h2>
+        <p>We may update this Privacy Policy periodically to reflect changes in our Services, legal requirements, or business practices.</p>
+        <p>The updated version will be published on our Services with the revised Last Updated date.</p>
+        <p>Your continued use of the Services following any changes constitutes your acceptance of the updated Privacy Policy.</p>
+
+        <h2>15. Contact Us</h2>
+        <p>If you have any questions regarding this Privacy Policy or wish to exercise your privacy rights, please contact us.</p>
+        <address class="legal-address">
+            <strong>AHY CONSULTING LLP</strong><br />
+            4th Floor, Ahy Consulting SK Plaza,<br />
+            410, Kalyan–Shilphata Road,<br />
+            Above Croma Store,<br />
+            Khidkali,<br />
+            Thane,<br />
+            Maharashtra 421204,<br />
+            India<br />
+            Email: <a href="mailto:harpreet@ahyconsulting.com">harpreet@ahyconsulting.com</a><br />
+            Phone: <a href="tel:+919167676599">+91 9167676599</a>
+        </address>
+    </div>
+</section>
+
+</div>
                 </main>
                 <script>
                     /* Load the legal content immediately and in parallel (not queued behind the
@@ -333,6 +1406,15 @@
                         var name = "privacy-policy";
                         var host = document.querySelector('[data-component="' + name + '"]');
                         if (!host) return;
+                        if (host.hasAttribute("data-built")) {
+                            // Build-time rendered (tools/generate-markdown.py): the legal text and its
+                            // CSS are already in the page, so no fetch and no dot loader.
+                            host.removeAttribute("data-component");
+                            host.removeAttribute("data-built");
+                            var done = document.getElementById("legalLoader");
+                            if (done) done.remove();
+                            return;
+                        }
                         host.removeAttribute("data-component"); // remove from the sequential queue
 
                         // Load the component CSS with a cache-busting version (avoids stale
@@ -368,10 +1450,122 @@
                         setTimeout(hideLoader, MAX_MS); // hard cap
                     })();
                 </script>
-                <div data-component="footer"></div>
+                <div data-component="footer" data-built>
+<footer class="ahy-footer">
+    <div class="ahy-color-absorption"></div>
+    <div class="ahy-dot-accent"></div>
+
+    <div class="ahy-footer-content">
+        <div class="ahy-content-wrapper">
+            <div class="ahy-social-links">
+                <a href="https://www.instagram.com/ahyconsulting/" class="ahy-social-link" target="_blank">Instagram</a>
+                <a href="https://www.facebook.com/ahyconsulting" class="ahy-social-link" target="_blank">Facebook</a>
+                <a href="https://x.com/ahyconsulting" class="ahy-social-link" target="_blank">Twitter</a>
+                <a href="https://www.linkedin.com/in/ahyharpreet" class="ahy-social-link" target="_blank">LinkedIn</a>
+            </div>
+
+            <div class="ahy-main-row">
+                <div class="ahy-big-text-container">
+                    <div class="ahy-big-text-base" id="ahy-bigTextBase">AHY</div>
+                    <div class="ahy-big-text-overlay" id="ahy-bigTextOverlay">AHY</div>
+                </div>
+
+                <div class="ahy-contact-info" aria-label="Contact information">
+                    <div class="ahy-contact-location">
+                        <span>Mumbai | New Jersey</span>
+                    </div>
+                    <div class="ahy-contact-email"><a href="mailto:info@ahyconsulting.com">info@ahyconsulting.com</a></div>
+                    <div class="ahy-contact-phone">
+                        <a href="tel:+919167676599">(+91) 91 6767 65 99</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ahy-footer-bottom">
+                <span class="ahy-copyright" id="ahy-copyright"></span>
+                <div class="ahy-legal-links">
+                    <a href="/privacy-policy" class="ahy-legal-link">Privacy Policy</a>
+                    <a href="/terms-of-use" class="ahy-legal-link">Terms of Use</a>
+                </div>
+                <!-- <a href="#" class="ahy-back-to-top" id="ahy-backToTop">Back to Top</a> -->
+                <!-- <p>Back to Top</p> -->
             </div>
         </div>
-        <div data-component="rotatingBadge"></div>
+    </div>
+</footer>
+</div>
+            </div>
+        </div>
+        <div data-component="rotatingBadge" data-built>
+<div class="rotating-badge" aria-hidden="false">
+    <div class="rotating-badge__wrap">
+        <!-- smaller circular progress SVG placed inside the curved text so it appears within the ring -->
+        <svg class="rotating-badge__progress" width="120" height="120" viewBox="0 0 80 80" aria-hidden="true">
+            <!-- background track -->
+            <circle class="progress-bg" cx="40" cy="40" r="30" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="3" />
+            <!-- foreground stroke that will be animated (dasharray/dashoffset set by JS) -->
+            <circle class="progress-fg" cx="40" cy="40" r="30" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="188.496" stroke-dashoffset="188.496" />
+        </svg>
+        <p class="rotating-badge__text">Book ★ a ★ meeting ★ with ★ us ★</p>
+        <a class="rotating-badge__center" href="https://experts.ahycommerce.com/book?utm_source=ahyconsulting&amp;utm_medium=website&amp;utm_campaign=book-call&amp;utm_content=rotating-badge" target="_blank" rel="noopener noreferrer" aria-label="Book a meeting with Ahy Consulting">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" viewBox="0 0 512 512" xml:space="preserve">
+                <circle style="fill: #ed1865" cx="256" cy="256" r="256" />
+                <path
+                    style="fill: #f5cb01"
+                    d="M511.976,257.867l-148.69-148.69l-65.277,133.43L165.922,110.521l-2.51,42.546l-8.514,38.116  l-26.427,54.02l-4.349,42.689l-6.311,105.513l116.902,117.707c7.021,0.577,14.117,0.888,21.287,0.888  C396.76,512,510.971,398.391,511.976,257.867z"
+                />
+                <g>
+                    <path style="fill: #10a0b6" d="M383.138,398.222H128.862c-8.33,0-15.084-6.753-15.084-15.084V157.306   c0-8.33,6.753-15.084,15.084-15.084h254.276c8.33,0,15.084,6.753,15.084,15.084v225.832   C398.222,391.47,391.47,398.222,383.138,398.222z" />
+                    <path style="fill: #10a0b6" d="M128.862,142.222c-8.33,0-15.084,6.753-15.084,15.084v225.832c0,8.33,6.753,15.084,15.084,15.084   h125.702v-256H128.862z" />
+                </g>
+                <path style="fill: #10a0b6" d="M383.138,142.222H254.564v256h128.574c8.33,0,15.084-6.753,15.084-15.084V157.306  C398.222,148.975,391.47,142.222,383.138,142.222z" />
+                <g>
+                    <rect x="142.222" y="170.667" style="fill: #eaa22f" width="227.556" height="199.111" />
+                    <rect x="142.222" y="170.667" style="fill: #eaa22f" width="112.347" height="199.111" />
+                </g>
+                <rect x="254.569" y="170.667" style="fill: #e09112" width="115.214" height="199.111" />
+                <g>
+                    <path style="fill: #930000" d="M156.444,163.771L156.444,163.771c-7.854,0-14.222-6.368-14.222-14.222v-28.444   c0-7.854,6.368-14.222,14.222-14.222l0,0c7.854,0,14.222,6.368,14.222,14.222v28.444   C170.667,157.403,164.299,163.771,156.444,163.771z" />
+                    <path style="fill: #930000" d="M355.556,163.771L355.556,163.771c-7.854,0-14.222-6.368-14.222-14.222v-28.444   c0-7.854,6.368-14.222,14.222-14.222l0,0c7.854,0,14.222,6.368,14.222,14.222v28.444   C369.778,157.403,363.41,163.771,355.556,163.771z" />
+                </g>
+                <g>
+                    <rect x="156.444" y="186.613" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="186.613" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="186.613" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="186.613" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="156.444" y="232.589" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="232.589" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="232.589" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="232.589" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="156.444" y="278.549" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="278.549" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="278.549" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="278.549" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="156.444" y="324.525" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="324.525" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="324.525" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="324.525" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+            </svg>
+        </a>
+    </div>
+</div>
+
+</div>
 
         <!-- GSAP Scripts -->
         <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>

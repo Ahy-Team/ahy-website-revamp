@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+        <script>document.documentElement.classList.add('ahy-js');</script>
+        <!-- The GSAP smooth-scroll wrapper below (css/main.css #smooth-wrapper) traps all
+             scroll input with nothing to replace it when JS can't run. The style block
+             right after this restores native scrolling in that case, same fix as the
+             homepage. This marker is what lets it apply only then. -->
+        <style>
+            /* css/main.css sets #smooth-wrapper to overflow: hidden with
+               overscroll-behavior-y: contain for GSAP ScrollSmoother, which
+               takes over scrolling itself once it runs. Without JS, that
+               combination traps all wheel/trackpad input with nothing to
+               replace it, so the page can't be scrolled at all. GSAP applies
+               its own inline styles to these elements at init time, so
+               neutralizing the CSS default here only matters pre-JS. */
+            html:not(.ahy-js) #smooth-wrapper,
+            html:not(.ahy-js) #smooth-content {
+                overflow: visible !important;
+                overscroll-behavior-y: auto !important;
+            }
+
+            /* #hero-loader (components/heroSection.html) is a full-viewport,
+               always-on overlay (position: fixed; 100vw/100vh) with no CSS
+               default to hide it -- only JS ever removes it once the hero is
+               ready. Without JS, this invisible-but-present overlay sits on
+               top of the whole page and silently absorbs wheel/trackpad
+               input, blocking scroll even though the CSS fix above already
+               freed #smooth-wrapper. It's purely decorative (loading dots),
+               so hiding it outright is safe. */
+            html:not(.ahy-js) #hero-loader {
+                display: none !important;
+            }
+
+            /* css/components/heroSection.css sets .line-split-section to
+               opacity: 0 by default (anti-iOS-layout-jitter), relying on JS
+               to fade it in. Without JS, the entire hero text stays invisible
+               forever. Same fix as about/partners/etc. */
+            html:not(.ahy-js) .line-split-section {
+                opacity: 1 !important;
+            }
+
+
+            /* Full-screen "panel reveal" component (sectionReveal.css and its
+               per-page variants): GSAP slides each panel in from off-screen
+               (xPercent/yPercent, JS-only -- no CSS default) over a pinned,
+               position: absolute stack. Without JS none of that ever runs, so
+               all panels sit at the same spot with no offset -- only the
+               last one in DOM order is visible, the earlier ones (with real
+               heading/paragraph content) are hidden underneath. Same root
+               cause as the tiles-stack-item fix, different component. */
+            html:not(.ahy-js) #panel-container {
+                position: static !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+            html:not(.ahy-js) #section-reveal-wrapper {
+                height: auto !important;
+            }
+            html:not(.ahy-js) .panel {
+                position: static !important;
+                height: auto !important;
+                min-height: 100vh;
+            }
+            /* components/faq.html: only the first Q&A is marked "active" in
+               the no-JS fallback (tools/generate-markdown.py); the rest stay
+               css/components/faq.css's display: none, normally toggled open
+               by a click handler in faq.js. Without JS there's no way to
+               open them, so they'd stay permanently inaccessible. Showing
+               all of them stacked, instead of one at a time, is the no-JS
+               fallback for this accordion. */
+            html:not(.ahy-js) .faq-accordion-content {
+                display: block !important;
+                opacity: 1 !important;
+                transform: none !important;
+                margin-bottom: 2rem;
+            }
+
+        </style>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
+    <title>Hyva Themes & Checkout Development for Magento | Ahy Consulting</title>
+    <link rel="canonical" href="https://www.ahyconsulting.com/hyva" />
+    <meta name="description"
+        content="Expert Hyva Themes and Hyva Checkout development for high-performance Magento websites by Ahy Consulting." />
+    <!-- Cookie Consent (OrestBida v2) -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.css"
+        as="style" onload="
+                this.onload = null;
+                this.rel = 'stylesheet';
+            " />
+
+    <noscript>
+        <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.css" />
+    </noscript>
+
+    <link rel="preload" href="/css/cookieConsent.css" as="style" />
+    <link rel="stylesheet" href="/css/cookieConsent.css" media="print" onload="this.media = 'all'" />
+
+    <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.js"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        let gaLoaded = false;
+
+        function loadGA() {
+            if (gaLoaded) return;
+            gaLoaded = true;
+
+            const s = document.createElement("script");
+            s.src = "https://www.googletagmanager.com/gtag/js?id=UA-72482257-1";
+            s.async = true;
+            document.head.appendChild(s);
+
+            gtag("js", new Date());
+            gtag("config", "UA-72482257-1", {
+                send_page_view: true,
+            });
+        }
+
+        ["scroll", "click", "mousemove", "touchstart"].forEach((e) => window.addEventListener(e, loadGA, { once: true, passive: true }));
+    </script>
+    <script>
+        window.ASSET_VERSION = Date.now();
+    </script>
+    <!-- Schema.Org Text -->
+    <script type="application/ld+json">
+                    {
+                      "@context": "http://www.schema.org",
+                      "@type": "WebSite",
+                      "name": "Ahy Consulting ",
+                      "alternateName": "eCommerce Website Design Agency",
+                      "url": "https://www.ahyconsulting.com/hyva"
+                    }
+                     </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.ahyconsulting.com/"
+      },{
+        "@type": "ListItem",
+        "position": 2,
+        "name": "hyva"
+      }]
+    }
+    </script>
+
+
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org/",
+      "@type":"Dataset",
+      "name":"Ahy Consulting",
+      "description":"Magento Development experts, Wordpress Development Experts, Highly Skilled and reliable progressive stack developmeent agency.",
+      "url":"https://www.ahyconsulting.com",
+      "keywords":[
+         "WEB DESIGN > ECOMMERCE > MAGENTO DEVELOPMENT",
+         "WEB DESIGN > ECOMMERCE > WORDPRESS DEVELOPMENT",
+         "WEB DESIGN > CMS > WORDPRESS DEVELOPMENT",
+         "WEB DESIGN > ECOMMERCE > SHOPIFY DEVELOPMENT",
+         "APP DESIGN > MOBILE > PROGRESSIVE WEB APP"
+      ],
+      "creator":{
+         "@type":"Organization",
+         "url": "https://www.ahyconsulting.com/",
+         "name":"Ahy Consulting > Website Design and Development Agency",
+         "contactPoint":{
+            "@type":"ContactPoint",
+            "contactType": "customer service",
+            "telephone":"+91-91-6767-6599",
+            "email":"harpreet@ahyconsulting.com"
+         }
+      },
+      "license" : "https://creativecommons.org/publicdomain/zero/1.0/",
+      "includedInDataCatalog":{
+         "@type":"DataCatalog",
+         "name":"Ahyconsulting.com"
+      },
+      "temporalCoverage":"2015-01-01/2019-12-18",
+      "spatialCoverage":{
+         "@type":"Place",
+         "geo":{
+            "@type":"GeoShape",
+            "box":"18.0 -65.0 72.0 172.0"
+         }
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["ProfessionalService", "CreativeWork", "Service"],
+       "image": [
+          "https://www.ahyconsulting.com/assets/ahy-logo.webp",
+          "https://www.ahyconsulting.com/assets/teams/harpreet%20copy.webp",
+          "https://www.ahyconsulting.com/assets/teams/harisingh%20copy-3.webp",
+          "https://www.ahyconsulting.com/assets/teams/mona%20copy.webp"
+        ],
+      "@id": "https://www.ahyconsulting.com/",
+      "name": "Website Design and Development Agency",
+      "description":"Magento Development experts, Wordpress Development Experts, Highly Skilled and reliable progressive stack developmeent agency.",
+      "disambiguatingDescription": "Ranked 2nd by Visual Objects for Best eCommerce Development Company in Mumbai",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Thane",
+        "addressLocality": "Mumbai",
+        "addressRegion": "MH",
+        "postalCode": "400601",
+        "addressCountry": "IN"
+      },
+      "review": {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "4.9",
+          "bestRating": "5"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Harpreet Singh"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "183"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 19.1906291,
+        "longitude": 72.977028
+      },
+      "url": "https://www.ahyconsulting.com",
+      "telephone": "+91 9167676599",
+      "award": "Top eCommerce Development Company in New Jersey, Top eCommerce Development Company in Mumbai",
+      "priceRange": "$$$",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "9:00",
+          "closes": "22:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "11:30",
+          "closes": "23:00"
+        }
+      ],
+      "serviceOutput": "Website Development",
+      "brand": "Ahy Consulting",
+      "sameAs": [
+            "https://www.facebook.com/ahyconsulting",
+            "https://www.twitter.com/ahyconsulting",
+            "https://www.instagram.com/ahyconsulting/",
+            "https://www.linkedin.com/in/ahyharpreet"
+        ],
+    "isSimilarTo": [
+          "https://inchoo.net",
+          "https://www.absolutewebservices.com/",
+          "https://www.brainvire.com/",
+          "https://devtechnosys.com",
+          "https://www.mobikasa.com",
+          "https://www.ravedigital.agency",
+          "https://www.thedroidsonroids.com/",
+          "https://www.smartsites.com",
+          "https://nextbigtechnology.com"
+    ],
+      "slogan": "Technology Simplified"
+    }
+    </script>
+
+    <script type="application/ld+json">
+   {
+     "@context": "https://schema.org",
+     "@type": "Organization",
+     "url": "https://www.ahyconsulting.com",
+     "logo": "https://www.ahyconsulting.com/assets/ahy-logo.webp"
+   }
+   </script>
+
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","name":"FAQ","mainEntity":[{"@type":"Question","name":"Is Magento better than WooCommerce?","acceptedAnswer":{"@type":"Answer","text":"Magento and WooCommerce are two entirely different systems for one purpose. In some cases, Magento is the right fit, and in other cases, WooCommerce is. Usually, Magento is recommended for enterprise solutions and WooCommerce for small to midscale stores.  "}},{"@type":"Question","name":"How much time does it take to build an eCommerce Website?","acceptedAnswer":{"@type":"Answer","text":"You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks. "}},{"@type":"Question","name":"How to get a website developed for free?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. You just need to learn HTML, CSS, Javascript, jQuery, PHP, a content management system like Wordpress to develop a basic website. But we would recommend you focus on your business, and let us take care of your technology."}},{"@type":"Question","name":"How can I bring my business online? How much time will it take?","acceptedAnswer":{"@type":"Answer","text":"You need a reliable advisor, who can guide you in bringing your business online. Someone who has helped many other businesses to get online. A very simple setup can take 1 week and for something more complex and custom, it may take few months. "}}]}</script>
+
+
+    <!-- Preload main CSS asynchronously -->
+    <link rel="preload" href="css/main.css?v=dev" as="style" onload="this.rel = 'stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="css/main.css?v=dev" />
+    </noscript>
+
+    <!-- Preload fonts CSS asynchronously -->
+    <link rel="preload" href="fonts.css" as="style" onload="this.rel = 'stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="fonts.css" />
+    </noscript>
+
+    <link rel="preload" href="fonts.css" as="style" onload="this.rel = 'stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="fonts.css" />
+    </noscript>
+
+    <!-- Preload technology CSS asynchronously -->
+    <link rel="preload" href="/css/technologyCss/technology.css?v=dev" as="style" onload="this.rel = 'stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="/css/technologyCss/technology.css?v=dev" />
+    </noscript>
+
+    <!-- Preconnect for Google Fonts (keep in head, not render-blocking) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="/assets/ahy-favicon.png" type="image/png" />
+    <link rel="preload" as="image" href="/assets/ahy-logo.webp" fetchpriority="high" />
+
+    <!-- <link rel="stylesheet" href="/css/technologyCss/technology.css?v=dev" /> -->
+    <div data-component="header"></div>
+
+    <style>
+        h1 {
+            font-family: var(--ahy-heading-font-tomorrow);
+            font-weight: var(--ahy-weight-bold);
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            line-height: 1.1;
+        }
+
+        section h1 {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+        }
+
+        .blob-img {
+            width: 100%;
+            height: 100%;
+        }
+        @media (min-width: 768px) {
+            .blob-img {
+                height: auto;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="hyva">
+    <div class="gradient-blobs">
+        <video class="blobs-video" src="/assets/video/background-video.mp4" autoplay muted loop playsinline></video>
+        <!-- <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <div class="blob blob-5"></div> -->
+        <picture>
+            <source srcset="/assets/blobs-desktop.webp" media="(min-width: 768px)" />
+            <source
+                srcset="/assets/blobs-mobile.webp 1x, /assets/blobs-mobile@1.5x.webp 1.5x, /assets/blobs-mobile@2x.webp 2x"
+                media="(max-width: 767px)" />
+            <img class="blob-img" src="/assets/blobs-desktop.webp" alt="blobs image" width="100%" height="100%" />
+        </picture>
+    </div>
+    <!-- ScrollSmoother wrapper structure -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            <main>
+                <div data-component="heroSection"></div>
+                <div data-component="sectionReveal"></div>
+                <!-- <div data-component="testingSectionReveal"></div> -->
+                <div data-component="numberSpeaksSection"></div>
+                <div data-component="faq"></div>
+                <div data-component="contactUsSection"></div>
+            </main>
+            <div data-component="footer"></div>
+        </div>
+    </div>
+
+    <!-- GSAP Scripts -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+    <!-- <script defer src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script> -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+    <script defer src="https://unpkg.com/gsap@3/dist/MorphSVGPlugin.min.js"></script>
+    <script defer src="https://unpkg.com/gsap/dist/Observer.min.js"></script>
+    <script defer src="https://unpkg.com/gsap@3/dist/SplitText.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/circletype@2.3.0/dist/circletype.min.js"></script>
+    <script defer src="/js/cookieConsent-otherPages.js?v=dev"></script>
+    <div data-component="rotatingBadge"></div>
+
+    <!-- <script defer src="js/componentLoaderForOtherPages.js?v=dev"></script> -->
+    <!-- <script defer src="/js/cachingSolution.js"></script> -->
+    <script defer src="/js/componentLoader.js?v=dev"></script>
+    <script>
+        (function () {
+            const isMobile = window.matchMedia("(max-width: 900px)").matches;
+
+            const script = document.createElement("script");
+            script.defer = true;
+
+            if (isMobile) {
+                script.src = "js/gsap-smooth-scroll.js";
+                console.log("Loaded mobile smooth scroll");
+            } else {
+                script.src = "js/main.js";
+                console.log("Loaded desktop main.js");
+            }
+
+            document.body.appendChild(script);
+        })();
+    </script>
+</body>
+
+</html>

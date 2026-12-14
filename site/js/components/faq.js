@@ -26,6 +26,15 @@
         let activeSection = 0; // Set first section as active dynamically
         let currentHoverIndex = -1;
 
+        // Build-time rendering (tools/generate-markdown.py) already bakes
+        // this same data into these two containers as a no-JS fallback.
+        // Clear it before rebuilding so JS users don't end up with it twice.
+        // (accordionNav also holds .faq-hover-background, already captured
+        // above as hoverBg/morphPath -- remove only the static items, not
+        // the whole container, or those references go stale.)
+        accordionNav.querySelectorAll(".faq-accordion-item").forEach((el) => el.remove());
+        contentContainer.innerHTML = "";
+
         // Create accordion items and content dynamically
         sections.forEach((item, index) => {
             const accordionItem = document.createElement("div");

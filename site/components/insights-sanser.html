@@ -18,12 +18,16 @@
                     </div>
                 </div>
 
-                <!-- FRONT -->
+                <!-- FRONT: static fallback for first data entry; JS overwrites via textContent regardless -->
                 <div class="sanser-front sanser-card-face">
                     <div class="sanser-content-wrapper">
-                        <div class="sanser-svg-container sanser-front-svg"></div>
-                        <h2 class="sanser-front-title"></h2>
-                        <p class="sanser-front-info"></p>
+                        <div class="sanser-svg-container sanser-front-svg"><svg class="sanser-svg-fill" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+                                <circle class="sanser-svg-fill" cx="32" cy="32" r="30" stroke-width="2"/>
+                                <path class="sanser-svg-fill" d="M16 24 L48 24 L48 40 L16 40 Z"/>
+                                <line class="sanser-svg-fill" x1="16" y1="32" x2="48" y2="32" stroke-width="2"/>
+                            </svg></div>
+                        <h2 class="sanser-front-title">Capture</h2>
+                        <p class="sanser-front-info">Document real project learnings and decisions, ensuring insights reflect practical experience.</p>
                     </div>
                 </div>
             </div>
