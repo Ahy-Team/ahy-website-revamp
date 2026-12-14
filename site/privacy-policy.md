@@ -6,7 +6,7 @@ canonical: https://www.ahyconsulting.com/privacy-policy
 
 # Privacy Policy
 
-Last Updated: November 26, 2026
+Last Updated: December 10, 2026
 
 ## 1. Introduction
 
@@ -86,19 +86,37 @@ We use cookies and similar technologies to:
 
 Some cookies are necessary for the operation of our Services. Others help us understand how visitors interact with our Services. You can configure your browser to refuse or remove cookies, although doing so may affect certain functionality.
 
-### Google Analytics
+On our campaign landing pages, analytics and advertising cookies are set only after you accept them in our cookie banner. You can change or withdraw your choice at any time using the "Cookie preferences" link in the page footer.
 
-We use Google Analytics to understand how visitors interact with our Services. Google Analytics may collect information including:
+### Google Analytics and Google Ads
+
+We use Google Analytics to understand how visitors interact with our Services, and Google Ads to measure the performance of our advertising campaigns. If you accept cookies, these tools may use cookies and similar identifiers and may collect information including:
 
 - Device identifiers
 - Browser information
 - Session duration
-- Traffic source
+- Traffic source and advertising click identifiers
 - Approximate location
 - User interactions
 - Pages viewed
+- Whether you completed an action, such as booking a consultation
 
-Google may process this information in accordance with Google's own Privacy Policy.
+Google may process this information in accordance with [Google's Privacy Policy](https://policies.google.com/privacy).
+
+### Consent Signals and Limited Measurement
+
+We use Google Consent Mode on our campaign landing pages. If you reject cookies, or have not yet made a choice, Google's tags on these pages may still send limited signals to Google without setting cookies or storing advertising identifiers on your device. These signals may include:
+
+- Your cookie consent choices
+- Whether a conversion, such as a booking, took place
+- The page address, referrer, browser type and the time of the visit
+- Whether the visit followed a click on one of our advertisements
+
+We use these signals only to measure and model the results of our advertising. They are not used to build advertising profiles or to personalise advertising for you. Advertising personalisation and the use of your data for advertising stay switched off unless you accept advertising cookies.
+
+### Meta Pixel
+
+If you accept advertising cookies, we may use the Meta Pixel to measure and improve our advertising on Meta platforms. The Meta Pixel is not loaded until you accept advertising cookies.
 
 ## 4. How We Use Your Information
 
@@ -129,6 +147,8 @@ Where required under applicable law, we process personal information based on on
 - Legitimate business interests
 - Protection of legal rights
 
+Where required by law, including for analytics and advertising cookies and similar technologies, we rely on your consent. You can withdraw your consent at any time using the "Cookie preferences" link in the page footer. Withdrawing consent does not affect the lawfulness of processing carried out before you withdrew it.
+
 ## 6. How We Share Information
 
 We do not sell your personal information.
@@ -153,6 +173,8 @@ All third-party providers are expected to protect personal information appropria
 Our Services are available internationally.
 
 Your personal information may be processed or stored in India or other countries where our service providers operate.
+
+Where we transfer personal information from the European Economic Area, the United Kingdom or Switzerland to countries without an adequacy decision, we use appropriate safeguards recognised by applicable law, such as standard contractual clauses.
 
 By using our Services, you acknowledge that information may be transferred internationally where permitted by applicable law.
 

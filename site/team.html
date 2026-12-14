@@ -12,6 +12,63 @@
     gtag('config', 'UA-72482257-1');
     </script> -->
     <meta charset="UTF-8" />
+        <script>document.documentElement.classList.add('ahy-js');</script>
+        <!-- The GSAP smooth-scroll wrapper below (css/main.css #smooth-wrapper) traps all
+             scroll input with nothing to replace it when JS can't run. The style block
+             right after this restores native scrolling in that case, same fix as the
+             homepage. This marker is what lets it apply only then. -->
+        <style>
+            /* css/main.css sets #smooth-wrapper to overflow: hidden with
+               overscroll-behavior-y: contain for GSAP ScrollSmoother, which
+               takes over scrolling itself once it runs. Without JS, that
+               combination traps all wheel/trackpad input with nothing to
+               replace it, so the page can't be scrolled at all. GSAP applies
+               its own inline styles to these elements at init time, so
+               neutralizing the CSS default here only matters pre-JS. */
+            html:not(.ahy-js) #smooth-wrapper,
+            html:not(.ahy-js) #smooth-content {
+                overflow: visible !important;
+                overscroll-behavior-y: auto !important;
+            }
+
+            /* #hero-loader (components/heroSection.html) is a full-viewport,
+               always-on overlay (position: fixed; 100vw/100vh) with no CSS
+               default to hide it -- only JS ever removes it once the hero is
+               ready. Without JS, this invisible-but-present overlay sits on
+               top of the whole page and silently absorbs wheel/trackpad
+               input, blocking scroll even though the CSS fix above already
+               freed #smooth-wrapper. It's purely decorative (loading dots),
+               so hiding it outright is safe. */
+            html:not(.ahy-js) #hero-loader {
+                display: none !important;
+            }
+
+            /* css/components/heroSection.css sets .line-split-section to
+               opacity: 0 by default (anti-iOS-layout-jitter), relying on JS
+               to fade it in. Without JS, the entire hero text stays invisible
+               forever. Same fix as about/partners/etc. */
+            html:not(.ahy-js) .line-split-section {
+                opacity: 1 !important;
+            }
+
+
+            /* Stack-card component (3D-pinned cards cross-fading on scroll):
+               GSAP absolutely-positions all cards at the same spot. Without
+               JS they stack directly on top of each other -- only the last
+               one in DOM order is visible. Same fix as
+               mobile-multiplatform-apps.html. */
+            html:not(.ahy-js) .tiles-stack-wrapper,
+            html:not(.ahy-js) .tiles-stack-list {
+                height: auto !important;
+                display: block !important;
+            }
+            html:not(.ahy-js) .tiles-stack-item {
+                position: static !important;
+                margin: 2rem auto;
+                transform: none !important;
+            }
+        </style>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
     <title>Our Team | Meet the Minds Behind the Innovation</title>
     <link rel="canonical" href="https://www.ahyconsulting.com/team" />
@@ -253,7 +310,1588 @@
     <link rel="stylesheet" href="css/main.css?v=dev" />
     <link rel="icon" href="/assets/ahy-favicon.png" type="image/png" />
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
-    <div data-component="header"></div>
+    <style>
+/*PERFECTLY ALIGNED Menu Component CSS */
+
+/* Logo */
+.ahy-logo {
+    width: 50px;
+    height: 50px;
+    z-index: 9999;
+    position: fixed;
+    top: 2.2rem;
+    left: 2rem;
+}
+
+.ahy-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+    position: relative;
+    z-index: 9999;
+}
+
+.ahy-logo:hover img {
+    transform: rotate(360deg);
+}
+
+/* Toggle Button */
+.menu-toggle {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    width: 120px;
+    height: 60px;
+    background-color: #0f0f0f;
+    border-radius: 8em;
+    transition: width 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    transform-origin: right;
+    cursor: pointer;
+    z-index: 1002;
+    font-family: var(--ahy-heading-font-tomorrow);
+    display: flex;
+    align-items: center;
+}
+
+.menu-toggle.opened {
+    width: 60px;
+}
+
+.menu-copy {
+    position: absolute;
+    top: 50%;
+    left: 30px;
+    transform: translateY(-50%);
+    color: white;
+    transition: left 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+}
+
+.menu-copy p {
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1;
+}
+
+.menu-toggle.is-hover .menu-copy {
+    left: 20px;
+}
+
+.menu-toggle.opened .menu-copy {
+    opacity: 0;
+}
+
+/* Toggle Icon */
+.menu-toggle-icon {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 100%;
+    clip-path: circle(10% at 50% 50%);
+    background-color: var(--primary-theme-color);
+    border: 1px solid black;
+    transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.menu-toggle.is-hover .menu-toggle-icon {
+    clip-path: circle(35% at 50% 50%);
+}
+
+.menu-toggle.opened .menu-toggle-icon {
+    clip-path: circle(50% at 50% 50%);
+    transform: translateY(-50%) scale(1.125);
+}
+
+/* Hamburger */
+.hamburger {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+    opacity: 0;
+}
+
+.menu-toggle.is-hover .hamburger,
+.menu-toggle.opened .hamburger {
+    top: 50%;
+    opacity: 1;
+}
+
+.menu-bar {
+    position: absolute;
+    width: 15px;
+    height: 1.5px;
+    background-color: #fff;
+    transition: all 250ms ease-out;
+}
+
+.menu-bar[data-position="top"] {
+    transform: translateY(3px);
+}
+
+.menu-bar[data-position="bottom"] {
+    transform: translateY(-3px);
+}
+
+.menu-toggle.opened .menu-bar[data-position="top"] {
+    transform: translateY(0) rotate(45deg) scaleX(1.05);
+}
+
+.menu-toggle.opened .menu-bar[data-position="bottom"] {
+    transform: translateY(0) rotate(-45deg) scaleX(1.05);
+}
+
+/* Overlay Blocks (BG animation) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.overlay.active {
+    pointer-events: auto;
+}
+
+.block {
+    flex: 1;
+    height: 100%;
+    background: #1a1a1a;
+    transform: translateY(-100%);
+    margin-right: -2px;
+}
+
+/* Modern Menu */
+.overlay-menu {
+    pointer-events: none;
+    z-index: 1001;
+}
+
+.overlay-menu.active {
+    pointer-events: auto;
+}
+
+.modern-menu {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+}
+
+.modern-menu-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+}
+
+.modern-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.modern-menu-item {
+    font-size: clamp(0.5rem, 2vw, 2rem);
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: var(--ahy-weight-semibold);
+    text-transform: uppercase;
+    margin: 1rem 0;
+    opacity: 0;
+    transform: translateY(40px);
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: white;
+    position: relative;
+}
+
+.modern-menu-item:hover {
+    transform: translateY(40px) translateX(10px);
+    color: var(--primary-theme-color);
+}
+
+.menu-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.menu-link,
+.menu-link:visited,
+.menu-link:active,
+.menu-link:focus {
+    color: white !important;
+    text-decoration: none !important;
+}
+
+.modern-menu-item:hover .menu-link {
+    color: var(--primary-theme-color) !important;
+}
+
+/* Submenu Styles */
+.has-submenu {
+    display: block;
+    position: relative;
+}
+
+.submenu {
+    overflow: hidden;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--primary-theme-color);
+    border-radius: 6px;
+    margin: 0 auto;
+    margin-top: 0.3rem;
+    margin-bottom: 0.3rem;
+    width: 85%;
+    max-width: 500px;
+
+    /* GSAP-controlled animation states */
+    height: 0;
+    opacity: 0;
+    padding: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+
+    list-style: none;
+    z-index: 10;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ====================================
+   PERFECTLY ALIGNED GRID LAYOUTS
+   ==================================== */
+
+/* 1-4 items: Single column, centered */
+.submenu[data-count="1"],
+.submenu[data-count="2"],
+.submenu[data-count="3"],
+.submenu[data-count="4"] {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+}
+
+/* 5-6 items: 2 equal columns with fixed widths */
+.submenu[data-count="5"],
+.submenu[data-count="6"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 800px;
+    align-items: start;
+}
+
+/* For 5 items, span the last item */
+.submenu[data-count="5"] .submenu-item:nth-child(5) {
+    grid-column: 1 / -1;
+}
+
+/* 7-12 items: 2 columns with equal distribution */
+.submenu[data-count="7"],
+.submenu[data-count="8"],
+.submenu[data-count="9"],
+.submenu[data-count="10"],
+.submenu[data-count="11"],
+.submenu[data-count="12"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 900px;
+    align-items: start;
+}
+
+/* For odd counts, span the last item */
+.submenu[data-count="7"] .submenu-item:nth-child(7),
+.submenu[data-count="9"] .submenu-item:nth-child(9),
+.submenu[data-count="11"] .submenu-item:nth-child(11) {
+    grid-column: 1 / -1;
+}
+
+/* Remove default borders */
+.submenu-item {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Add subtle separators between items */
+.submenu[data-count] .submenu-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Remove border from last items in each column */
+.submenu[data-count="2"] .submenu-item:last-child,
+.submenu[data-count="3"] .submenu-item:last-child,
+.submenu[data-count="4"] .submenu-item:last-child {
+    border-bottom: none;
+}
+
+/* For 2-column grids, add vertical separator */
+.submenu[data-count="5"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="6"] .submenu-item:nth-child(odd),
+.submenu[data-count="7"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="8"] .submenu-item:nth-child(odd),
+.submenu[data-count="9"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="10"] .submenu-item:nth-child(odd),
+.submenu[data-count="11"] .submenu-item:nth-child(odd):not(:last-child),
+.submenu[data-count="12"] .submenu-item:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Remove bottom border from last row items */
+.submenu[data-count="6"] .submenu-item:nth-child(5),
+.submenu[data-count="6"] .submenu-item:nth-child(6),
+.submenu[data-count="8"] .submenu-item:nth-child(7),
+.submenu[data-count="8"] .submenu-item:nth-child(8),
+.submenu[data-count="10"] .submenu-item:nth-child(9),
+.submenu[data-count="10"] .submenu-item:nth-child(10),
+.submenu[data-count="12"] .submenu-item:nth-child(11),
+.submenu[data-count="12"] .submenu-item:nth-child(12) {
+    border-bottom: none;
+}
+
+/* Remove border from spanning items */
+.submenu[data-count="5"] .submenu-item:nth-child(5),
+.submenu[data-count="7"] .submenu-item:nth-child(7),
+.submenu[data-count="9"] .submenu-item:nth-child(9),
+.submenu[data-count="11"] .submenu-item:nth-child(11) {
+    border-bottom: none;
+    border-right: none;
+}
+
+.submenu-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.75rem;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 0.8rem;
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.8px;
+    opacity: 0.88;
+    line-height: 1.3;
+    white-space: nowrap;
+    min-height: 3.2rem;
+}
+
+.submenu-item .submenu-link::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    margin-left: 12px;
+    display: inline-block;
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 7h8.586L5.293 17.293l1.414 1.414L17 8.414V17h2V5H7v2z'/></svg>");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    background-color: rgba(255, 255, 255, 0.5);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.submenu-link:hover {
+    background: linear-gradient(90deg,
+            rgba(236, 25, 101, 0.08) 0%,
+            rgba(236, 25, 101, 0.12) 100%);
+    color: #ffffff !important;
+    opacity: 1;
+    padding-left: 2.25rem;
+}
+
+.submenu-item:hover .submenu-link::after {
+    background-color: var(--primary-theme-color);
+    transform: translate(4px, -4px);
+}
+
+/* Indicator for items with submenu */
+.has-submenu .menu-link::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid currentColor;
+    margin-left: 10px;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.has-submenu.open .menu-link::after {
+    transform: rotate(180deg);
+}
+@media (max-width: 1440px) {
+    .modern-menu-item {
+        font-size: 2.1rem;
+        margin: 0.7rem 0;
+    }
+}
+/* Responsive Styles for Mobile */
+@media (max-width: 768px) {
+    .modern-menu-container {
+        text-align: left;
+        padding-left: 2rem;
+    }
+
+    .modern-menu-item {
+        font-size: 2rem;
+    }
+
+    .modern-menu-item:hover {
+        transform: translateY(40px) translateX(0);
+    }
+
+    /* Reset all grid layouts to single column on mobile */
+    .submenu[data-count] {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: none !important;
+        max-width: 100% !important;
+        width: 90% !important;
+        margin-left: 1rem;
+    }
+
+    /* Reset all special grid positioning */
+    .submenu-item {
+        grid-column: auto !important;
+        max-width: 100% !important;
+        border-right: none !important;
+    }
+
+    .submenu-link {
+        padding: 0.9rem 1.25rem;
+        font-size: 0.85rem;
+        white-space: normal;
+        min-height: auto;
+    }
+
+    .submenu-link:hover {
+        padding-left: 1.75rem;
+    }
+
+    .ahy-logo {
+        width: 50px;
+        height: 50px;
+        z-index: 10;
+        position: fixed;
+        top: 1.7rem;
+        left: 0.7rem;
+    }
+
+    .menu-toggle {
+        position: fixed;
+        top: 1.5rem;
+        right: 0.7rem;
+        width: 120px;
+        height: 60px;
+        background-color: #0f0f0f;
+        border-radius: 8em;
+        transition: width 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+        transform-origin: right;
+        cursor: pointer;
+        z-index: 1002;
+        font-family: var(--ahy-heading-font-tomorrow);
+        display: flex;
+        align-items: center;
+    }
+}
+
+@media (max-width: 1330px) {
+    .menu-toggle-icon {
+        height: 62px;
+    }
+}
+
+.menu-link a {
+    text-decoration: none !important;
+    color: white !important;
+}
+
+.modern-menu-item:hover .menu-link a {
+    color: var(--primary-theme-color) !important;
+}
+
+.menu-copy {
+    left: 30px;
+    transform: translateX(0);
+    transition: transform 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    will-change: transform;
+    top: 40%;
+}
+
+.menu-toggle.is-hover .menu-copy {
+    transform: translateX(-3px);
+}
+
+.menu-copy {
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+
+</style>
+        <style>
+.line-split-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Center-only grid overlay: subtle grid visible only at center via radial mask */
+.line-split-section {
+    position: relative;
+    padding: 5rem 0;
+}
+
+.line-split-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.361) 1.5px,
+            transparent 1.5px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(55, 53, 53, 0.087) 1.5px,
+            transparent 1.5px
+        );
+    background-size: 64px 64px;
+    opacity: 0.95;
+    pointer-events: none;
+    z-index: 0;
+    -webkit-mask-image: radial-gradient(
+        circle at center,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 1) 22%,
+        rgba(0, 0, 0, 0) 70%
+    );
+    mask-image: radial-gradient(
+        circle at center,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 1) 22%,
+        rgba(0, 0, 0, 0) 70%
+    );
+    -webkit-mask-size: cover;
+    mask-size: cover;
+}
+
+.line-split-container {
+    position: relative;
+    width: 90vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+}
+
+.line-split-container {
+    z-index: 2;
+}
+
+/* Hero Big Text Styles */
+.hero-big-text-wrapper {
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+    padding-bottom: 2rem;
+}
+
+.service-hero-title {
+    font-size: 7rem;
+    font-weight: var(--ahy-weight-extrabold);
+    color: #ffff;
+    font-family: var(--ahy-heading-font-tomorrow);
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    margin: 0;
+    padding: 1rem 0;
+    overflow: visible;
+    text-shadow: 6.2px 5.2px 0 #ec1966dc;
+}
+
+.service-hero-title .letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(-100px);
+}
+
+.line-split-text-hero {
+    color: #ec1966dc;
+    font-size: 2.3rem;
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: var(--ahy-weight-semibold);
+    line-height: 1.5;
+    box-sizing: border-box;
+    width: 70%;
+    text-align: center;
+    perspective: 500px;
+}
+
+.line-split-text-hero {
+    position: relative;
+    z-index: 3;
+}
+
+/* Decorative parallax pills with varied speeds */
+.parallax-pill {
+    position: absolute;
+    border-radius: 50px;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 1;
+    filter: blur(1px);
+    will-change: transform;
+    opacity: 0.3;
+}
+
+/* Individual pill positioning and styling */
+.pill-1 {
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    top: 8%;
+    left: 5%;
+}
+
+.pill-2 {
+    width: 45px;
+    height: 90px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    top: 15%;
+    right: 8%;
+}
+
+.pill-3 {
+    width: 55px;
+    height: 110px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    top: 45%;
+    left: 10%;
+}
+
+.pill-4 {
+    width: 40px;
+    height: 85px;
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    bottom: 20%;
+    right: 12%;
+}
+
+.pill-5 {
+    width: 50px;
+    height: 100px;
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    top: 60%;
+    left: 15%;
+}
+
+.pill-6 {
+    width: 48px;
+    height: 95px;
+    background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+    top: 25%;
+    left: 25%;
+}
+
+.pill-7 {
+    width: 42px;
+    height: 88px;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    bottom: 15%;
+    left: 20%;
+}
+
+.pill-8 {
+    width: 58px;
+    height: 115px;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    top: 35%;
+    right: 15%;
+}
+
+.pill-9 {
+    width: 46px;
+    height: 92px;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    bottom: 25%;
+    right: 20%;
+}
+
+.pill-10 {
+    width: 52px;
+    height: 105px;
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    top: 50%;
+    right: 25%;
+}
+
+.service-hero-title .word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.service-hero-title .letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100px);
+}
+
+.card-content, 
+.card-content h1,
+.card-content p {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* Hide pills on smaller screens to avoid clutter */
+@media (max-width: 768px) {
+    .parallax-pill {
+        width: 30px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .line-split-text-hero {
+        font-size: 2rem;
+        padding: 0;
+    }
+
+    .service-hero-title {
+        font-size: 4.5rem;
+    }
+    .line-split-container{
+        width: 99vw;
+
+    }
+}
+
+/* Tablets (≤768px) */
+@media (max-width: 768px) {
+    .line-split-text-hero {
+        font-size: 1.5rem;
+        padding: 8%;
+        line-height: 1.7 !important;
+    }
+
+    .service-hero-title {
+        font-size: 2.6rem;
+        line-height: 1.5;
+    }
+}
+
+@media (min-width:425px) and (max-width: 768px) {
+    .line-split-text-hero {
+        font-size: 1.4rem;
+        padding: 8%;
+        line-height: 2.3 !important;
+    }
+}
+
+/* Mobile Landscape (≤425px) */
+@media (max-width: 425px) {
+    .line-split-text-hero {
+        font-size: 1.3rem;
+        padding: 10%;
+        line-height: 1.9;
+    }
+
+    .service-hero-title {
+        font-size: 3rem;
+        line-height: 1.5;
+    }
+}
+
+/* Small Mobile (≤375px) */
+@media (max-width: 375px) {
+    .line-split-text-hero {
+        font-size: 1.5rem;
+        padding: 12%;
+        line-height: 2;
+    }
+
+    .service-hero-title {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .line-split-text-hero {
+        width: 100%;
+        padding: 0 1.5rem;
+        text-align: center;
+    }
+}
+
+/* ===== LOADER FIX - PREVENTS SHIFTING ===== */
+body.loading {
+    /* overflow: hidden !important; */
+    position: fixed;
+    width: 100%;
+}
+
+#hero-loader {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    /* z-index: 10000 !important; */
+    transition: opacity 0.5s ease-out;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.loader {
+    position: relative;
+    width: 350px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dot {
+    animation-name: movement;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    height: 10px;
+    position: absolute;
+    top: 20px;
+    transform: translate3d(0, -25px, 0) scale(1);
+    width: 10px;
+}
+
+.dot::before {
+    animation-name: size-opacity;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease;
+    background: white;
+    border-radius: 50%;
+    content: "";
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.dot:nth-of-type(even)::before {
+    background-color: #ec1966dc;
+    box-shadow: inset 0 0 4px #d11456;
+}
+
+.dot:nth-of-type(1) {
+    animation-delay: -0.1s;
+    left: 325px;
+}
+
+.dot:nth-of-type(1)::before {
+    animation-delay: -0.1s;
+}
+
+.dot:nth-of-type(2) {
+    animation-delay: -1.2s;
+    left: 325px;
+}
+
+.dot:nth-of-type(2)::before {
+    animation-delay: -1.2s;
+}
+
+.dot:nth-of-type(3) {
+    animation-delay: -0.3s;
+    left: 300px;
+}
+
+.dot:nth-of-type(3)::before {
+    animation-delay: -0.3s;
+}
+
+.dot:nth-of-type(4) {
+    animation-delay: -1.4s;
+    left: 300px;
+}
+
+.dot:nth-of-type(4)::before {
+    animation-delay: -1.4s;
+}
+
+.dot:nth-of-type(5) {
+    animation-delay: -0.5s;
+    left: 275px;
+}
+
+.dot:nth-of-type(5)::before {
+    animation-delay: -0.5s;
+}
+
+.dot:nth-of-type(6) {
+    animation-delay: -1.6s;
+    left: 275px;
+}
+
+.dot:nth-of-type(6)::before {
+    animation-delay: -1.6s;
+}
+
+.dot:nth-of-type(7) {
+    animation-delay: -0.7s;
+    left: 250px;
+}
+
+.dot:nth-of-type(7)::before {
+    animation-delay: -0.7s;
+}
+
+.dot:nth-of-type(8) {
+    animation-delay: -1.8s;
+    left: 250px;
+}
+
+.dot:nth-of-type(8)::before {
+    animation-delay: -1.8s;
+}
+
+.dot:nth-of-type(9) {
+    animation-delay: -0.9s;
+    left: 225px;
+}
+
+.dot:nth-of-type(9)::before {
+    animation-delay: -0.9s;
+}
+
+.dot:nth-of-type(10) {
+    animation-delay: -2s;
+    left: 225px;
+}
+
+.dot:nth-of-type(10)::before {
+    animation-delay: -2s;
+}
+
+.dot:nth-of-type(11) {
+    animation-delay: -1.1s;
+    left: 200px;
+}
+
+.dot:nth-of-type(11)::before {
+    animation-delay: -1.1s;
+}
+
+.dot:nth-of-type(12) {
+    animation-delay: -2.2s;
+    left: 200px;
+}
+
+.dot:nth-of-type(12)::before {
+    animation-delay: -2.2s;
+}
+
+.dot:nth-of-type(13) {
+    animation-delay: -1.3s;
+    left: 175px;
+}
+
+.dot:nth-of-type(13)::before {
+    animation-delay: -1.3s;
+}
+
+.dot:nth-of-type(14) {
+    animation-delay: -2.4s;
+    left: 175px;
+}
+
+.dot:nth-of-type(14)::before {
+    animation-delay: -2.4s;
+}
+
+.dot:nth-of-type(15) {
+    animation-delay: -1.5s;
+    left: 150px;
+}
+
+.dot:nth-of-type(15)::before {
+    animation-delay: -1.5s;
+}
+
+.dot:nth-of-type(16) {
+    animation-delay: -2.6s;
+    left: 150px;
+}
+
+.dot:nth-of-type(16)::before {
+    animation-delay: -2.6s;
+}
+
+.dot:nth-of-type(17) {
+    animation-delay: -1.7s;
+    left: 125px;
+}
+
+.dot:nth-of-type(17)::before {
+    animation-delay: -1.7s;
+}
+
+.dot:nth-of-type(18) {
+    animation-delay: -2.8s;
+    left: 125px;
+}
+
+.dot:nth-of-type(18)::before {
+    animation-delay: -2.8s;
+}
+
+.dot:nth-of-type(19) {
+    animation-delay: -1.9s;
+    left: 100px;
+}
+
+.dot:nth-of-type(19)::before {
+    animation-delay: -1.9s;
+}
+
+.dot:nth-of-type(20) {
+    animation-delay: -3s;
+    left: 100px;
+}
+
+.dot:nth-of-type(20)::before {
+    animation-delay: -3s;
+}
+
+.dot:nth-of-type(21) {
+    animation-delay: -2.1s;
+    left: 75px;
+}
+
+.dot:nth-of-type(21)::before {
+    animation-delay: -2.1s;
+}
+
+.dot:nth-of-type(22) {
+    animation-delay: -3.2s;
+    left: 75px;
+}
+
+.dot:nth-of-type(22)::before {
+    animation-delay: -3.2s;
+}
+
+.dot:nth-of-type(23) {
+    animation-delay: -2.3s;
+    left: 50px;
+}
+
+.dot:nth-of-type(23)::before {
+    animation-delay: -2.3s;
+}
+
+.dot:nth-of-type(24) {
+    animation-delay: -3.4s;
+    left: 50px;
+}
+
+.dot:nth-of-type(24)::before {
+    animation-delay: -3.4s;
+}
+
+.dot:nth-of-type(25) {
+    animation-delay: -2.5s;
+    left: 25px;
+}
+
+.dot:nth-of-type(25)::before {
+    animation-delay: -2.5s;
+}
+
+.dot:nth-of-type(26) {
+    animation-delay: -3.6s;
+    left: 25px;
+}
+
+.dot:nth-of-type(26)::before {
+    animation-delay: -3.6s;
+}
+
+@keyframes movement {
+    0% {
+        transform: translate3d(0, -25px, 0);
+        z-index: 0;
+    }
+
+    50% {
+        transform: translate3d(0, 25px, 0);
+        z-index: 10;
+    }
+
+    100% {
+        transform: translate3d(0, -25px, 0);
+        z-index: -5;
+    }
+}
+
+@keyframes size-opacity {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.5);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0.35;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Hide hero content initially */
+.line-split-section {
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+}
+
+/* Responsive loader */
+@media (max-width: 768px) {
+    .loader {
+        width: 200px;
+    }
+
+    .dot:nth-of-type(1) { left: 175px; }
+    .dot:nth-of-type(2) { left: 175px; }
+    .dot:nth-of-type(3) { left: 160px; }
+    .dot:nth-of-type(4) { left: 160px; }
+    .dot:nth-of-type(5) { left: 145px; }
+    .dot:nth-of-type(6) { left: 145px; }
+    .dot:nth-of-type(7) { left: 130px; }
+    .dot:nth-of-type(8) { left: 130px; }
+    .dot:nth-of-type(9) { left: 115px; }
+    .dot:nth-of-type(10) { left: 115px; }
+    .dot:nth-of-type(11) { left: 100px; }
+    .dot:nth-of-type(12) { left: 100px; }
+    .dot:nth-of-type(13) { left: 85px; }
+    .dot:nth-of-type(14) { left: 85px; }
+    .dot:nth-of-type(15) { left: 70px; }
+    .dot:nth-of-type(16) { left: 70px; }
+    .dot:nth-of-type(17) { left: 55px; }
+    .dot:nth-of-type(18) { left: 55px; }
+    .dot:nth-of-type(19) { left: 40px; }
+    .dot:nth-of-type(20) { left: 40px; }
+    .dot:nth-of-type(21) { left: 25px; }
+    .dot:nth-of-type(22) { left: 25px; }
+    .dot:nth-of-type(23) { left: 10px; }
+    .dot:nth-of-type(24) { left: 10px; }
+    .dot:nth-of-type(25) { left: -5px; }
+    .dot:nth-of-type(26) { left: -5px; }
+}
+
+@media (max-width: 425px) {
+    .loader {
+        width: 150px;
+    }
+
+    .dot {
+        height: 8px;
+        width: 8px;
+    }
+
+    .dot:nth-of-type(1) { left: 130px; }
+    .dot:nth-of-type(2) { left: 130px; }
+    .dot:nth-of-type(3) { left: 120px; }
+    .dot:nth-of-type(4) { left: 120px; }
+    .dot:nth-of-type(5) { left: 110px; }
+    .dot:nth-of-type(6) { left: 110px; }
+    .dot:nth-of-type(7) { left: 100px; }
+    .dot:nth-of-type(8) { left: 100px; }
+    .dot:nth-of-type(9) { left: 90px; }
+    .dot:nth-of-type(10) { left: 90px; }
+    .dot:nth-of-type(11) { left: 80px; }
+    .dot:nth-of-type(12) { left: 80px; }
+    .dot:nth-of-type(13) { left: 70px; }
+    .dot:nth-of-type(14) { left: 70px; }
+    .dot:nth-of-type(15) { left: 60px; }
+    .dot:nth-of-type(16) { left: 60px; }
+    .dot:nth-of-type(17) { left: 50px; }
+    .dot:nth-of-type(18) { left: 50px; }
+    .dot:nth-of-type(19) { left: 40px; }
+    .dot:nth-of-type(20) { left: 40px; }
+    .dot:nth-of-type(21) { left: 30px; }
+    .dot:nth-of-type(22) { left: 30px; }
+    .dot:nth-of-type(23) { left: 20px; }
+    .dot:nth-of-type(24) { left: 20px; }
+    .dot:nth-of-type(25) { left: 10px; }
+    .dot:nth-of-type(26) { left: 10px; }
+}
+
+/* Add these to prevent layout shift */
+.service-hero-title .word {
+    display: inline-block;
+    white-space: nowrap;
+    will-change: transform;
+}
+
+.service-hero-title .letter {
+    display: inline-block;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Ensure smooth rendering */
+.line-split-text-hero {
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.line-split-section {
+    contain: layout style paint;
+}
+
+
+
+
+/* 1. Prevent iOS Layout Jitter */
+.line-split-section {
+    opacity: 0; /* JS will fade this in */
+    will-change: opacity;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Force Hardware Acceleration on Animating Elements */
+.service-hero-title, 
+.line-split-text-hero, 
+.letter, 
+.parallax-pill {
+    transform: translateZ(0); 
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform, opacity;
+}
+
+/* 3. Ensure text is visible if JS fails or on Mobile */
+@media (max-width: 1024px) {
+    .service-hero-title .letter {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    
+    .hero-big-text-wrapper {
+        padding-bottom: 1rem;
+    }
+}
+
+/* 4. Improve Loader Stability */
+#hero-loader {
+    background: #00000000; /* Match your site background */
+    /* z-index: 9999; */
+}
+</style>
+        <link rel="stylesheet" href="/css/components/sheen-scroll.css?v=dev" media="print" onload="this.media='all'">
+        <noscript><link rel="stylesheet" href="/css/components/sheen-scroll.css?v=dev" /></noscript>
+        <link rel="stylesheet" href="/css/components/behindtheWords.css?v=dev" media="print" onload="this.media='all'">
+        <noscript><link rel="stylesheet" href="/css/components/behindtheWords.css?v=dev" /></noscript>
+        <link rel="stylesheet" href="/css/components/stackCardWithImage.css?v=dev" media="print" onload="this.media='all'">
+        <noscript><link rel="stylesheet" href="/css/components/stackCardWithImage.css?v=dev" /></noscript>
+        <link rel="stylesheet" href="/css/components/contactUsSection.css?v=dev" media="print" onload="this.media='all'">
+        <noscript><link rel="stylesheet" href="/css/components/contactUsSection.css?v=dev" /></noscript>
+        <link rel="stylesheet" href="/css/components/footer.css?v=dev" media="print" onload="this.media='all'">
+        <noscript><link rel="stylesheet" href="/css/components/footer.css?v=dev" /></noscript>
+        <style>
+.rotating-badge {
+    position: fixed;
+    right: 35px;
+    bottom: 45px;
+    width: 120px;
+    height: 120px;
+    z-index: 999;
+    pointer-events: none; /* allow clicks only on center */
+}
+
+.rotating-badge__wrap {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: visible; /* allow circular text to extend outside */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+.rotating-badge__progress {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    pointer-events: none;
+    display: block;
+}
+
+.rotating-badge__progress .progress-bg {
+    opacity: 1;
+}
+.rotating-badge__progress .progress-fg {
+    transform-origin: center center;
+    stroke: var(--primary-theme-color);
+}
+
+/* layering: progress behind text but above other background */
+.rotating-badge__progress {
+    z-index: 0;
+}
+.rotating-badge__text {
+    z-index: 1;
+}
+.rotating-badge__center {
+    z-index: 2;
+}
+
+.rotating-badge__text {
+    position: absolute;
+    width: 240px; /* a bit larger than container so circle fits */
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    text-align: center;
+    font-family: var(--ahy-body-font-grandstander);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    color: floralwhite;
+    pointer-events: none;
+    transform-origin: center center;
+    text-transform: uppercase;
+}
+
+.rotating-badge__center {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(11, 11, 11, 0.12);
+    pointer-events: auto; /* allow clicking */
+    text-decoration: none;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.rotating-badge__center svg {
+    display: block;
+}
+.rotating-badge__center img,
+.rotating-badge__center svg {
+    display: block;
+    width: 60%;
+    height: 60%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Slightly scale down on small screens */
+@media (max-width: 700px) {
+    .rotating-badge {
+        width: 92px;
+        height: 92px;
+        right: 10px;
+        bottom: 10px;
+    }
+    .rotating-badge__text {
+        width: 220px;
+        font-size: 16px;
+    }
+    .rotating-badge__center {
+        width: 48px;
+        height: 48px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .rotating-badge__text {
+        transition: none !important;
+    }
+}
+@media (max-width: 700px) {
+    .rotating-badge__text {
+        display: none !important;
+    }
+}
+
+</style>
+        <div data-component="header" data-built>
+<!-- Menu Component -->
+<div class="ahy-logo" style="z-index: 10">
+    <a href="/" title="homepage">
+        <img src="/assets/ahy-logo.webp" alt="Ahy Logo" loading="eager" fetchpriority="high" decoding="async" width="160" height="48" style="display: block" />
+    </a>
+</div>
+
+<div class="menu-toggle closed">
+    <div class="menu-toggle-icon">
+        <div class="hamburger">
+            <div class="menu-bar" data-position="top"></div>
+            <div class="menu-bar" data-position="bottom"></div>
+        </div>
+    </div>
+
+    <div class="menu-copy">
+        <p>Menu</p>
+    </div>
+</div>
+<div class="overlay">
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+</div>
+
+<div class="overlay-menu modern-menu">
+    <nav class="modern-menu-container">
+        <ul class="modern-menu-list">
+            <li class="modern-menu-item">
+                <a href="/" class="menu-link">Home</a>
+            </li>
+
+            <!-- Who We Are -->
+            <li class="modern-menu-item has-submenu">
+                <p class="menu-link"><a href="/about">Who We Are</a></p>
+                <ul class="submenu">
+                    <li class="submenu-item">
+                        <a href="/our-story" class="submenu-link">Our Story</a>
+                    </li>
+                    <li class="submenu-item">
+                        <a href="/team" class="submenu-link">Our Team</a>
+                    </li>
+                    <!-- <li class="submenu-item">
+                        <a href="/partners" class="submenu-link">Partners</a>
+                    </li> -->
+                </ul>
+            </li>
+
+            <!-- What We Do -->
+            <li class="modern-menu-item has-submenu">
+                <p class="menu-link"><a href="/services">What We Do</a></p>
+                <ul class="submenu">
+                    <li class="submenu-item"><a href="/omnicommerce-systems" class="submenu-link">OmniCommerce Systems</a></li>
+                    <li class="submenu-item"><a href="/composable-commerce" class="submenu-link">Composable Commerce</a></li>
+                    <li class="submenu-item"><a href="/commerce-ai" class="submenu-link">Commerce & AI</a></li>
+                    <li class="submenu-item"><a href="/product-experience-design" class="submenu-link">Product & Experience Design</a></li>
+                    <li class="submenu-item"><a href="/digital-experience-engineering" class="submenu-link">Digital Experience Engineering</a></li>
+                    <li class="submenu-item"><a href="/mobile-multiplatform-apps" class="submenu-link">Mobile & Multi-Platform Apps</a></li>
+                    <li class="submenu-item"><a href="/research-innovation" class="submenu-link">Research & Innovation</a></li>
+
+                    <!-- <li class="submenu-item"><a href="/hyva" class="submenu-link">Hyvä Themes</a></li>
+                    <li class="submenu-item"><a href="/shopify-development" class="submenu-link">Shopify</a></li>
+                    <li class="submenu-item"><a href="/reactjs-development" class="submenu-link">ReactJs</a></li>
+                    <li class="submenu-item"><a href="/reactnative-development" class="submenu-link">React Native</a></li> -->
+                </ul>
+            </li>
+
+            <!-- How We Think -->
+            <li class="modern-menu-item has-submenu">
+                <p class="menu-link"><a href="/how-we-think">How We Think</a></p>
+                <ul class="submenu">
+                    <li class="submenu-item"><a href="/our-approach" class="submenu-link">Our Approach</a></li>
+                    <li class="submenu-item"><a href="/architecture-platforms" class="submenu-link">Architecture & Platforms</a></li>
+                    <li class="submenu-item"><a href="/ai-genai-intelligent-systems" class="submenu-link">AI, GenAI & Intelligent Systems</a></li>
+                    <li class="submenu-item"><a href="/design-systems-usability" class="submenu-link">Design Systems & Usability</a></li>
+                    <li class="submenu-item"><a href="/insights" class="submenu-link">Insights</a></li>
+                </ul>
+            </li>
+
+            <li class="modern-menu-item">
+                <a href="https://casestudies.ahyconsulting.com/project-list?utm_source=ahyconsulting&utm_medium=referral&utm_campaign=crosssite" class="menu-link">Case Studies</a>
+                <ul class="submenu"></ul>
+            </li>
+            <li class="modern-menu-item">
+                <a href="/our-capabilities" class="menu-link">Our Capabilities</a>
+                 <ul class="submenu"></ul>
+            </li>
+             <li class="modern-menu-item">
+                <a href="/partners" class="menu-link">Our Partners</a>
+                 <ul class="submenu"></ul>
+            </li>
+            <li class="modern-menu-item">
+                <a href="/career" class="menu-link">Career</a>
+                 <ul class="submenu"></ul>
+            </li>
+
+            <li class="modern-menu-item">
+                <a href="/contact" class="menu-link">Contact</a>
+                 <ul class="submenu"></ul>
+            </li>
+        </ul>
+    </nav>
+</div>
+</div>
 
     <style>
         .highlight-text {
@@ -293,14 +1931,262 @@
     <div id="smooth-wrapper">
         <div id="smooth-content">
             <main>
-                <div data-component="heroSection"></div>
-                <div data-component="sheen-scroll"></div>
-                <div data-component="behindtheWords"></div>
-                <div data-component="stackCardWithImage"></div>
-                <div data-component="contactUsSection"></div>
+                <div data-component="heroSection" data-built>
+<!-- Updated: Removed inline styles from hero-loader -->
+<div id="hero-loader">
+    <div class="loader">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+</div>
+
+<section class="line-split-section" aria-labelledby="hero-title">
+    <!-- Decorative Parallax Pills -->
+    <div class="parallax-pill pill-1" data-speed="0.5"></div>
+    <div class="parallax-pill pill-2" data-speed="1.8"></div>
+    <div class="parallax-pill pill-3" data-speed="0.7"></div>
+    <div class="parallax-pill pill-4" data-speed="2.2"></div>
+    <div class="parallax-pill pill-5" data-speed="1.3"></div>
+    <div class="parallax-pill pill-6" data-speed="0.9"></div>
+    <div class="parallax-pill pill-7" data-speed="1.6"></div>
+    <div class="parallax-pill pill-8" data-speed="0.6"></div>
+    <div class="parallax-pill pill-9" data-speed="2.0"></div>
+    <div class="parallax-pill pill-10" data-speed="1.1"></div>
+
+    <div class="line-split-container">
+        <div class="hero-big-text-wrapper">
+            <h1 id="service-hero-text" class="service-hero-title shiny-text">Our Team</h1>
+        </div>
+
+        <p id="hero-subtext" class="line-split-text-hero" role="text">A team built around clarity, accountability and high standards. We turn complex ideas into systems that work in the real world, delivering experiences that are purposeful, reliable, and designed to last. Innovation, for us, is not about novelty, but about raising the quality of outcomes we create.</p>
+    </div>
+</section>
+</div>
+                <div data-component="sheen-scroll" data-built>
+<section class="team-intro-section">
+  <p class="team-intro-text" role="text">
+  Our <span class="highlight">Creative Minds</span><br />
+  Deliver Bold <span class="highlight">Ideas</span> And<br />
+  <span class="highlight">Results </span>That Matter<br />
+  Every Day!
+</p>
+
+</section>
+
+</div>
+                <div data-component="behindtheWords" data-built>
+<div class="BTwords-page">
+    <section class="BTwords-outer">
+        <section class="BTwords-scroll-section">
+            <div style="max-width: 85%;display: flex;justify-content: center; align-items: center;">
+               <p class="BTwords-pin-text">
+  People-driven thinking.
+  Digital <span class="highlight-text">solutions</span> that
+  <span class="highlight-text">scale.</span>
+</p>
+
+            </div>
+            
+
+            <div class="BTwords-content">
+                <img class="BTwords-image" src="/assets/teams/team7-1.webp" alt="Image 1">
+                <img class="BTwords-image" src="/assets/teams/team8.webp" alt="Image 2">
+                <img class="BTwords-image" src="/assets/teams/team2.webp" alt="Image 3">
+                <img class="BTwords-image" src="/assets/teams/team9-1.webp" alt="Image 4">
+                <img class="BTwords-image" src="/assets/teams/team10.webp" alt="Image 5">
+                <img class="BTwords-image" src="/assets/teams/team11.webp" alt="Image 6">
+            </div>
+        </section>
+    </section>
+</div>
+</div>
+                <div data-component="stackCardWithImage" data-built>
+<!-- Main Stack Cards Section -->
+<section class="tiles-stack-wrapper">
+    <div class="tiles-stack-title-container">
+        <!-- <h1 class="tiles-stack-title">Our Team</h1> -->
+    </div>
+
+    <div class="tiles-stack-list">
+        <!-- Card 1 -->
+        <div class="tiles-stack-item" style="background: #ffeded">
+            <div class="card-content">
+                <h1>Hari Singh</h1>
+                <p class="role">Business Advisor & Key Investor</p>
+
+                <p class="card-content-desc">
+                    <img src="/assets/quote.png" alt="double quotes" class="team-quote-one" />I believe in building
+                    businesses that grow sustainably with clarity, courage, and the right people behind every
+                    decision.<img src="/assets/double-quotes.png" alt="double quotes" class="team-quote-two" />
+                </p>
+            </div>
+            <div class="img-wrapper">
+                <img src="/assets/teams/harisingh copy-3.webp" alt="Hari Singh" />
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="tiles-stack-item" style="background: #edfff0">
+            <div class="card-content">
+                <h1>Harpreet Singh</h1>
+                <p class="role">CEO</p>
+                <p class="card-content-desc">
+                    <img src="/assets/quote.png" alt="double quotes" class="team-quote-one" />At AHY, we focus on
+                    solving real problems with thoughtful technology and
+                    design that genuinely impacts businesses.<img src="/assets/double-quotes.png" alt="double quotes"
+                        class="team-quote-two" />
+                </p>
+
+            </div>
+            <div class="img-wrapper">
+                <img src="/assets/teams/harpreet copy.webp" alt="Harpreet Singh" />
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="tiles-stack-item" style="background: #edf0ff">
+            <div class="card-content">
+                <h1>Ameer Potrik</h1>
+                <p class="role">Technology Head</p>
+
+
+                <p class="card-content-desc">
+                    <img src="/assets/quote.png" alt="double quotes" class="team-quote-one" />Innovation is not just
+                    about new tech, it's about choosing the right tech,
+                    keeping things scalable, and engineering with purpose.<img src="/assets/double-quotes.png"
+                        alt="double quotes" class="team-quote-two" />
+                </p>
+
+
+
+            </div>
+            <div class="img-wrapper">
+                <img src="/assets/teams/ameer copy.webp" alt="Ameer Potrik" />
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="tiles-stack-item" style="background: #fff0ed">
+            <div class="card-content">
+                <h1>Mona</h1>
+                <p class="role">Creative Head</p>
+
+
+                <p class="card-content-desc">
+                    <img src="/assets/quote.png" alt="double quotes" class="team-quote-one" />Design is more than visuals. It’s about emotion, clarity, and giving users an experience they remember one that feels intuitive, purposeful, and human.<img src="/assets/double-quotes.png" alt="double quotes"
+                        class="team-quote-two" />
+                </p>
+
+            </div>
+            <div class="img-wrapper">
+                <img src="/assets/teams/mona copy.webp" alt="Mona" />
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+                <div data-component="contactUsSection" data-built>
+<section class="contact-section" aria-labelledby="contact-title" role="region">
+    <div class="contact-sticky">
+        <div class="contact-frame">
+            <div class="contact-wrapper">
+                <h2 id="contact-title" class="contact-title">Get In Touch</h2>
+                <p class="contact-sub" role="text">We&#x27;d love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.</p>
+
+                <div class="contact-btn-wrapper">
+                  <!-- <a href="/contact"><button class="btn-anim">Contact Us</button></a>  -->
+                   <a class="contactUs-center-btn"
+           href="/contact"
+           data-default="Contact Us"
+           data-hover="Contact Us">
+            <!-- Wrapper for Grid Stacking -->
+            <div class="contactUs-btn-text-wrapper">
+                <!-- Text inserted via JS -->
+                <noscript>Contact Us</noscript>
+            </div>
+        </a>   
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-bg-text" aria-hidden="true"></div>
+
+    <aside>
+        <div class="fixed-bottom-gradient"></div>
+    </aside>
+</section>
+</div>
                 <!-- <div data-component="test"></div> -->
             </main>
-            <div data-component="footer"></div>
+            <div data-component="footer" data-built>
+<footer class="ahy-footer">
+    <div class="ahy-color-absorption"></div>
+    <div class="ahy-dot-accent"></div>
+
+    <div class="ahy-footer-content">
+        <div class="ahy-content-wrapper">
+            <div class="ahy-social-links">
+                <a href="https://www.instagram.com/ahyconsulting/" class="ahy-social-link" target="_blank">Instagram</a>
+                <a href="https://www.facebook.com/ahyconsulting" class="ahy-social-link" target="_blank">Facebook</a>
+                <a href="https://x.com/ahyconsulting" class="ahy-social-link" target="_blank">Twitter</a>
+                <a href="https://www.linkedin.com/in/ahyharpreet" class="ahy-social-link" target="_blank">LinkedIn</a>
+            </div>
+
+            <div class="ahy-main-row">
+                <div class="ahy-big-text-container">
+                    <div class="ahy-big-text-base" id="ahy-bigTextBase">AHY</div>
+                    <div class="ahy-big-text-overlay" id="ahy-bigTextOverlay">AHY</div>
+                </div>
+
+                <div class="ahy-contact-info" aria-label="Contact information">
+                    <div class="ahy-contact-location">
+                        <span>Mumbai | New Jersey</span>
+                    </div>
+                    <div class="ahy-contact-email"><a href="mailto:info@ahyconsulting.com">info@ahyconsulting.com</a></div>
+                    <div class="ahy-contact-phone">
+                        <a href="tel:+919167676599">(+91) 91 6767 65 99</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ahy-footer-bottom">
+                <span class="ahy-copyright" id="ahy-copyright"></span>
+                <div class="ahy-legal-links">
+                    <a href="/privacy-policy" class="ahy-legal-link">Privacy Policy</a>
+                    <a href="/terms-of-use" class="ahy-legal-link">Terms of Use</a>
+                </div>
+                <!-- <a href="#" class="ahy-back-to-top" id="ahy-backToTop">Back to Top</a> -->
+                <!-- <p>Back to Top</p> -->
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
         </div>
     </div>
 
@@ -316,7 +2202,76 @@
 
     <script defer src="js/componentLoader.js?v=dev"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/circletype@2.3.0/dist/circletype.min.js"></script>
-    <div data-component="rotatingBadge"></div>
+    <div data-component="rotatingBadge" data-built>
+<div class="rotating-badge" aria-hidden="false">
+    <div class="rotating-badge__wrap">
+        <!-- smaller circular progress SVG placed inside the curved text so it appears within the ring -->
+        <svg class="rotating-badge__progress" width="120" height="120" viewBox="0 0 80 80" aria-hidden="true">
+            <!-- background track -->
+            <circle class="progress-bg" cx="40" cy="40" r="30" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="3" />
+            <!-- foreground stroke that will be animated (dasharray/dashoffset set by JS) -->
+            <circle class="progress-fg" cx="40" cy="40" r="30" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="188.496" stroke-dashoffset="188.496" />
+        </svg>
+        <p class="rotating-badge__text">Book ★ a ★ meeting ★ with ★ us ★</p>
+        <a class="rotating-badge__center" href="https://experts.ahycommerce.com/book?utm_source=ahyconsulting&amp;utm_medium=website&amp;utm_campaign=book-call&amp;utm_content=rotating-badge" target="_blank" rel="noopener noreferrer" aria-label="Book a meeting with Ahy Consulting">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" viewBox="0 0 512 512" xml:space="preserve">
+                <circle style="fill: #ed1865" cx="256" cy="256" r="256" />
+                <path
+                    style="fill: #f5cb01"
+                    d="M511.976,257.867l-148.69-148.69l-65.277,133.43L165.922,110.521l-2.51,42.546l-8.514,38.116  l-26.427,54.02l-4.349,42.689l-6.311,105.513l116.902,117.707c7.021,0.577,14.117,0.888,21.287,0.888  C396.76,512,510.971,398.391,511.976,257.867z"
+                />
+                <g>
+                    <path style="fill: #10a0b6" d="M383.138,398.222H128.862c-8.33,0-15.084-6.753-15.084-15.084V157.306   c0-8.33,6.753-15.084,15.084-15.084h254.276c8.33,0,15.084,6.753,15.084,15.084v225.832   C398.222,391.47,391.47,398.222,383.138,398.222z" />
+                    <path style="fill: #10a0b6" d="M128.862,142.222c-8.33,0-15.084,6.753-15.084,15.084v225.832c0,8.33,6.753,15.084,15.084,15.084   h125.702v-256H128.862z" />
+                </g>
+                <path style="fill: #10a0b6" d="M383.138,142.222H254.564v256h128.574c8.33,0,15.084-6.753,15.084-15.084V157.306  C398.222,148.975,391.47,142.222,383.138,142.222z" />
+                <g>
+                    <rect x="142.222" y="170.667" style="fill: #eaa22f" width="227.556" height="199.111" />
+                    <rect x="142.222" y="170.667" style="fill: #eaa22f" width="112.347" height="199.111" />
+                </g>
+                <rect x="254.569" y="170.667" style="fill: #e09112" width="115.214" height="199.111" />
+                <g>
+                    <path style="fill: #930000" d="M156.444,163.771L156.444,163.771c-7.854,0-14.222-6.368-14.222-14.222v-28.444   c0-7.854,6.368-14.222,14.222-14.222l0,0c7.854,0,14.222,6.368,14.222,14.222v28.444   C170.667,157.403,164.299,163.771,156.444,163.771z" />
+                    <path style="fill: #930000" d="M355.556,163.771L355.556,163.771c-7.854,0-14.222-6.368-14.222-14.222v-28.444   c0-7.854,6.368-14.222,14.222-14.222l0,0c7.854,0,14.222,6.368,14.222,14.222v28.444   C369.778,157.403,363.41,163.771,355.556,163.771z" />
+                </g>
+                <g>
+                    <rect x="156.444" y="186.613" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="186.613" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="186.613" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="186.613" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="156.444" y="232.589" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="232.589" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="232.589" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="232.589" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="156.444" y="278.549" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="278.549" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="278.549" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="278.549" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="156.444" y="324.525" style="fill: #ffffff" width="28.444" height="28.444" />
+                    <rect x="213.333" y="324.525" style="fill: #ffffff" width="28.444" height="28.444" />
+                </g>
+                <g>
+                    <rect x="270.222" y="324.525" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                    <rect x="327.111" y="324.525" style="fill: #d0d1d3" width="28.444" height="28.444" />
+                </g>
+            </svg>
+        </a>
+    </div>
+</div>
+
+</div>
     <script defer src="js/main.js?v=dev"></script>
     <!-- <script defer src="/js/gsap-smooth-scroll.js"></script> -->
 </body>

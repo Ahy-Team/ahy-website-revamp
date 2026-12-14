@@ -30,6 +30,15 @@ class ComponentLoader {
         if (this.loadedComponents.has(name)) return;
 
         try {
+            // Build-time rendered (tools/generate-markdown.py): the markup and its
+            // CSS are already in the page, so only the component's JS is loaded.
+            const prebuilt = [...document.querySelectorAll(`[data-component="${name}"]`)];
+            if (prebuilt.length && prebuilt.every(el => el.hasAttribute('data-built'))) {
+                prebuilt.forEach(el => { el.removeAttribute('data-component'); el.removeAttribute('data-built'); });
+                await this.loadJS(name);
+                this.loadedComponents.add(name);
+                return;
+            }
             // Load HTML
             const htmlResponse = await fetch(`${this.componentsPath}${name}.html`);
             const html = await htmlResponse.text();

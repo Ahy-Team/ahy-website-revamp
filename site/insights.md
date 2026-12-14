@@ -32,6 +32,10 @@ Actionable insights and reflections that teams can use immediately to improve sy
 
 # Insights, Shared as a System
 
+## Capture
+
+Document real project learnings and decisions, ensuring insights reflect practical experience.
+
 ## Get in Touch
 
 We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.

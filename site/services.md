@@ -99,6 +99,10 @@ Automation embedded into workflows to reduce manual load and manage growing comp
 
 # Services, Delivered as a System
 
+## Design
+
+Intuitive, UX focussed and clean design delivery.
+
 ## Get In Touch
 
 We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.
