@@ -154,6 +154,59 @@ export default {
     }
 
     // -----------------------------
+    // RANGE REQUESTS FOR /audio/* (iOS/mobile playback)
+    // -----------------------------
+    // env.ASSETS.fetch() never answers Range requests with 206 -- it always
+    // returns the full file with 200, no matter the Range header. Desktop
+    // browsers tolerate that and play anyway; mobile browsers (notably iOS
+    // Safari) refuse to play audio/video unless the server answers Range
+    // requests with real 206 Partial Content. This builds that response by
+    // hand: fetch the full asset, slice out the requested bytes, return 206.
+    // Single range only (what every real audio/video player sends); a
+    // multi-range request falls through to the normal 200 path below.
+    if (url.pathname.startsWith("/audio/")) {
+      const rangeHeader = request.headers.get("Range");
+      if (rangeHeader) {
+        const fullReq = new Request(request, { headers: new Headers(request.headers) });
+        fullReq.headers.delete("Range");
+        const fullRes = await env.ASSETS.fetch(fullReq);
+
+        if (fullRes.ok) {
+          const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
+          const buf = await fullRes.arrayBuffer();
+          const size = buf.byteLength;
+
+          if (match && (match[1] !== "" || match[2] !== "")) {
+            let start = match[1] === "" ? NaN : parseInt(match[1], 10);
+            let end = match[2] === "" ? NaN : parseInt(match[2], 10);
+            if (Number.isNaN(start)) {
+              // "bytes=-N" means the last N bytes.
+              start = Math.max(0, size - end);
+              end = size - 1;
+            } else if (Number.isNaN(end)) {
+              end = size - 1;
+            }
+
+            if (start <= end && start < size) {
+              end = Math.min(end, size - 1);
+              const slice = buf.slice(start, end + 1);
+              const headers = new Headers(fullRes.headers);
+              headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+              headers.set("Content-Length", String(slice.byteLength));
+              headers.set("Accept-Ranges", "bytes");
+              return new Response(slice, { status: 206, headers });
+            }
+
+            // Range not satisfiable.
+            const headers = new Headers(fullRes.headers);
+            headers.set("Content-Range", `bytes */${size}`);
+            return new Response(null, { status: 416, headers });
+          }
+        }
+      }
+    }
+
+    // -----------------------------
     // STATIC ASSET HANDLING
     // -----------------------------
 
