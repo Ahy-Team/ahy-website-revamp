@@ -2,6 +2,16 @@
     display: flex;
     justify-content: center;
     padding: 2rem 1.5rem 3rem;
+    /* Fixes a real mobile bug (found via remote debugging): without its
+       own stacking context, taps on the audio player's controls didn't
+       register on mobile -- no sound, no error, nothing in the console.
+       The page is wrapped in a GSAP ScrollSmoother container that applies
+       a CSS transform for smooth scrolling; mobile browsers can be
+       unreliable about hit-testing interactive elements deep inside a
+       transformed ancestor unless that element establishes its own
+       stacking context. Giving this section position+z-index does that. */
+    position: relative;
+    z-index: 999;
 }
 
 .ahy-pronunciation-container {

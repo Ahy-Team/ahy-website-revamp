@@ -168,6 +168,32 @@
         min-height: 70vh;
     }
 
+    /* Bullet/numbered lists read as centered, wrapped-under-the-bullet
+       text otherwise -- normal lists need left-aligned text even when
+       everything else on the card is centered. */
+    ul.card-content-desc,
+    ol.card-content-desc {
+        text-align: left;
+    }
+
+    /* "What Ahy does" card only: its 5-item list is longer than any other
+       card on this page, and overflowed the fixed-height box, bleeding
+       faint neighboring-card text through behind it. Scoped to this one
+       card -- every other card is untouched. */
+    .what-ahy-does-card {
+        min-height: 85vh;
+        overflow: hidden;
+    }
+
+    .what-ahy-does-list {
+        font-size: 0.85rem;
+        line-height: 1.35;
+    }
+
+    .what-ahy-does-list li {
+        margin-bottom: 0.4rem;
+    }
+
     .card-content {
         padding: 0;
         width: 95%;
