@@ -9,7 +9,7 @@ canonical: https://www.ahyconsulting.com/terms-of-use
 1. [Home](https://www.ahyconsulting.com/)
 1. Terms of use
 
-# Terms of Use
+# Terms of use
 
 Last Updated: November 26, 2026
 
@@ -223,4 +223,4 @@ Subject to applicable law, the courts located in Thane, Maharashtra, India, shal
 
 For questions regarding these Terms, please contact:
 
-**AHY CONSULTING LLP** 4th Floor, Ahy Consulting SK Plaza, 410, Kalyan–Shilphata Road, Above Croma Store, Khidkali, Thane, Maharashtra 421204, India Email: [harpreet@ahyconsulting.com](mailto:harpreet@ahyconsulting.com) Phone: [+91 9167676599](tel:+919167676599)
+**AHY CONSULTING LLP** 4th Floor, Ahy Consulting SK Plaza, 410, Kalyan–Shilphata Road, Above Croma Store, Khidkali, Thane, Maharashtra 421204, India Email: [info@ahyconsulting.com](mailto:info@ahyconsulting.com) Phone: [+91 91676 76599](tel:+919167676599)

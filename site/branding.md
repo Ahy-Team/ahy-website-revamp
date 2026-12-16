@@ -14,7 +14,7 @@ canonical: https://www.ahyconsulting.com/branding
 
 We design brand identities for established companies at two moments: launching a new product or product line, and changing how the whole company looks and is positioned. The same team then builds the brand into your website, store and apps.
 
-Who we work with
+## Who we work with
 
 ### Companies launching a new product or line
 
@@ -57,12 +57,6 @@ Start with an AI logo generator, come back when you've outgrown it
 If your business is new and you need a first logo, start with an AI logo generator. You'll have something usable the same day, for little or no cost, and you can change it as you learn what your customers respond to. Put the money you save into your product and your first customers.
 
 Come back to us when the brand has to carry more: a second product line, a new market, or a company that has outgrown its first look.
-
-## Choosing who designs your brand
-
-Choose Ahy when the brand has to work inside a site, store or app we also build
-
-**Short answer:** choose Ahy when the brand has to work inside a website, store or app that one team should also build. If you only need brand strategy and guidelines for other suppliers to apply, a specialist brand consultancy may suit you better.
 
 ## Choosing who designs your brand
 
@@ -121,4 +115,4 @@ or a rebrand?
 
 Tell us what is changing in your business, and we'll tell you what the brand work involves.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

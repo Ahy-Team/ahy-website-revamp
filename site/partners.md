@@ -20,4 +20,4 @@ An ecosystem built on trust and long-term thinking.
 
 We work with forward-thinking partners who share our commitment to building meaningful, scalable experiences. If you’re looking to collaborate, integrate, or grow together, we’d love to start the conversation..
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

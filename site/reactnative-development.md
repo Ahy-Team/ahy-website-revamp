@@ -61,4 +61,4 @@ React Native App
 
 Your idea. Our engineering.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

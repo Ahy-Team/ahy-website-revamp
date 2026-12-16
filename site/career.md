@@ -92,4 +92,4 @@ Manage client relationships and internal operations to ensure smooth, on-time pr
 
 We’d love to hear from you. Whether you’re exploring new opportunities or believe your ideas can help shape meaningful experiences, let’s start a conversation.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

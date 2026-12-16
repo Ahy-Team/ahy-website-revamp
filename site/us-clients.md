@@ -92,4 +92,4 @@ New Jersey office
 
 Tell us what you're planning, and we'll set up a call in your morning.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

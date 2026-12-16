@@ -84,10 +84,4 @@ Our headquarters are in Thane, Maharashtra, India, and we have an office in Long
 
 No. "AHY" is the common short name of Agus Harimurti Yudhoyono. Ahy Consulting is a separate company with no connection to him.
 
-## Get in Touch
-
-We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
-
-[Contact Us](https://www.ahyconsulting.com/contact)
-
 [Contact Ahy Consulting](https://www.ahyconsulting.com/contact) · [About us](https://www.ahyconsulting.com/about) · [Careers](https://www.ahyconsulting.com/career)

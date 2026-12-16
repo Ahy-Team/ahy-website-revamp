@@ -70,4 +70,4 @@ with Confidence
 
 Let’s create a commerce experience that performs.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

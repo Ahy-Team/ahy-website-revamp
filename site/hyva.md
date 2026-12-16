@@ -131,4 +131,4 @@ about Hyvä
 
 Tell us about your store and we'll tell you what a Hyvä move involves for it.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)
