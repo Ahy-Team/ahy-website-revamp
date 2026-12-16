@@ -9,6 +9,20 @@
     padding: 0 20px;
 }
 
+.timelineAbout-intro-note {
+    font-family: var(--ahy-body-font-grandstander);
+    font-size: 1rem;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 24px;
+    color: var(--text-dark);
+}
+
+.timelineAbout-intro-note a {
+    color: inherit;
+    text-decoration: underline;
+}
+
 /* Title for the timeline section */
 .timelineAbout-title {
     font-family: var(--ahy-heading-font-tomorrow);

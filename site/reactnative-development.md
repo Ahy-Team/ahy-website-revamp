@@ -1,11 +1,16 @@
 ---
-title: React Native & Progressive Stack Development | Ahy Consulting
-description: Hire expert React Native developers and leverage progressive stack development for scalable, high-performance enterprise applications with Ahy Consulting.
+title: React Native App Development | Ahy Consulting
+description: iOS and Android apps from one React Native codebase, designed and built by Ahy Consulting.
 canonical: https://www.ahyconsulting.com/reactnative-development
 ---
 
-# React
-Native
+# React Native App Development
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. React Native development
+
+# React Native app development
 
 We develop cross-platform mobile applications with a focus on performance, consistency, and long-term usability. By prioritizing shared logic and disciplined architecture, we create mobile systems that scale smoothly without sacrificing user experience or reliability.
 
@@ -35,21 +40,21 @@ Get reliable support packages to resolve issues, maintain your apps, and keep th
 
 ### With React Native experience since 2016, we deliver faster timelines, optimised code, clear communication, and reliable progress.
 
-# Turning Ideas Into Impact.
+## Turning Ideas Into Impact.
 
 Crafting digital experiences that drive results and elevate brands.
 
-# 230
+300+
 
-Projects Delivered
+Digital products delivered
 
-# 20
+2015
 
-Years of Expertise
+Building since
 
-# 183
+183
 
-5-Star Client Reviews
+Five-star client reviews
 
 ## Build a Powerful
 React Native App

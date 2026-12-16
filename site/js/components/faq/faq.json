@@ -1,161 +1,257 @@
 {
-    "career": [
-        {
-            "title": "Is my website going to be SEO friendly?",
-            "contentTitle": "Is my website going to be SEO friendly?",
-            "content": "<p>100%. We strongly believe that a website should be SEO friendly, there is no point of a beautiful website that can't be marketed. We follow and implement best development practices to ensure the website is visible online.</p>"
-        },
-        {
-            "title": "How much time does it take to build an eCommerce Website? ",
-            "contentTitle": "How much time does it take to build an eCommerce Website?  ",
-            "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
-        },
-        {
-            "title": "Can I get a website developed for free?",
-            "contentTitle": "Can I get a website developed for free?",
-            "content": "<p>While free website builders exist, we recommend professional development to ensure scalability, security, and reliability for your business. Investing in a proper solution saves time and cost in the long run.</p>"
-        },
-        {
-            "title": "What skills are required to start a career in web development?",
-            "contentTitle": "What skills are required to start a career in web development?",
-            "content": "<p>Essential skills include HTML, CSS, JavaScript, and familiarity with CMS or frameworks like WordPress or Magento. Problem-solving, adaptability, and continuous learning are key to a successful career in development.</p>"
-        }
-    ],
-    "contact": [
-        {
-            "title": "Is Magento better than WooCommerce?",
-            "contentTitle": "Is Magento better than WooCommerce?",
-            "content": "<p>Magento and WooCommerce are two entirely different systems for one purpose. In some cases, Magento is the right fit, and in other cases, WooCommerce is. Usually, Magento is recommended for enterprise solutions and WooCommerce for small to midscale stores.</p>"
-        },
-        {
-            "title": "How much time does it take to build an eCommerce Website?",
-            "contentTitle": "How much time does it take to build an eCommerce Website?",
-            "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
-        },
-        {
-            "title": "How to get a website developed for free?",
-            "contentTitle": "How to get a website developed for free?",
-            "content": "<p>Absolutely. You just need to learn HTML, CSS, Javascript, jQuery, PHP, a content management system like WordPress to develop a basic website. But we would recommend you focus on your business, and let us take care of your technology.</p>"
-        },
-        {
-            "title": "How can I bring my business online? How much time will it take?",
-            "contentTitle": "How can I bring my business online? How much time will it take?",
-            "content": "<p>You need a reliable advisor, who can guide you in bringing your business online. Someone who has helped many other businesses to get online. A very simple setup can take 1 week and for something more complex and custom, it may take a few months.</p>"
-        }
-    ],
-    "hyva": [
-        {
-            "title": "Are Hyvä Themes suitable for all types of eCommerce businesses?",
-            "contentTitle": "Are Hyvä Themes suitable for all types of eCommerce businesses?",
-            "content": "<p>Hyvä Themes are versatile and can be adapted for various types of eCommerce businesses, from small startups to large enterprises. The themes are especially beneficial for businesses looking for a bespoke, high-performance, scalable, and user-friendly online presence.</p>"
-        },
-        {
-            "title": "What makes Hyvä Themes different from other Magento themes?",
-            "contentTitle": "What makes Hyvä Themes different from other Magento themes?",
-            "content": "<p>Hyvä Themes stand out due to their minimalistic approach, focusing on performance and simplicity. They use less JavaScript and fewer dependencies compared to other themes, resulting in faster load times and a more streamlined development process.</p>"
-        },
-        {
-            "title": "How does Hyvä impact website loading speed?",
-            "contentTitle": "How does Hyvä impact website loading speed?",
-            "content": "<p>Hyvä significantly enhances website loading speed by employing a leaner approach to front-end design, reducing the amount of code and external libraries needed. This leads to quicker page rendering and a more responsive user experience.</p>"
-        },
-        {
-            "title": "Is Hyvä compatible with existing Magento extensions?",
-            "contentTitle": "Is Hyvä compatible with existing Magento extensions?",
-            "content": "<p>Hyvä is designed to be compatible with many Magento extensions. However, since it uses a different approach for front-end design, some extensions may require additional integration work. It's recommended to check compatibility with specific extensions beforehand.</p>"
-        },
-        {
-            "title": "Can I customize my site's design with Hyvä?",
-            "contentTitle": "Can I customize my site's design with Hyvä?",
-            "content": "<p>Yes, Hyvä offers extensive customization capabilities. It uses Tailwind CSS, which allows for a high degree of flexibility in designing unique and responsive eCommerce websites.</p>"
-        }
-    ],
-    "services": [
-        {
-            "title": "Who works at Ahy?",
-            "contentTitle": "Who works at Ahy?",
-            "content": "<p>Our team consists of developers, designers, and strategists...</p>"
-        },
-        {
-            "title": "Our Mission",
-            "contentTitle": "Our Mission",
-            "content": "<p>We aim to deliver scalable solutions...</p>"
-        }
-    ],
-    "shopify": [
-        {
-            "title": "Is Magento better than WooCommerce?",
-            "contentTitle": "Is Magento better than WooCommerce?",
-            "content": "<p>Magento and WooCommerce are two entirely different systems for one purpose. In some cases, Magento is the right fit, and in other cases, WooCommerce is. Usually, Magento is recommended for enterprise solutions and WooCommerce for small to midscale stores.</p>"
-        },
-        {
-            "title": "How much time does it take to build an eCommerce Website?",
-            "contentTitle": "How much time does it take to build an eCommerce Website?",
-            "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
-        },
-        {
-            "title": "How to get a website developed for free?",
-            "contentTitle": "How to get a website developed for free?",
-            "content": "<p>Absolutely. You just need to learn HTML, CSS, Javascript, jQuery, PHP, a content management system like WordPress to develop a basic website. But we would recommend you focus on your business, and let us take care of your technology.</p>"
-        },
-        {
-            "title": "How can I bring my business online? How much time will it take?",
-            "contentTitle": "How can I bring my business online? How much time will it take?",
-            "content": "<p>You need a reliable advisor, who can guide you in bringing your business online. Someone who has helped many other businesses to get online. A very simple setup can take 1 week and for something more complex and custom, it may take a few months.</p>"
-        }
-    ],
-    "react": [
-        {
-            "title": "How much time does it take to build an eCommerce Website?",
-            "contentTitle": "How much time does it take to build an eCommerce Website?",
-            "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
-        },
-        {
-            "title": "How to get a website developed for free?",
-            "contentTitle": "How to get a website developed for free?",
-            "content": "<p>Absolutely. You just need to learn HTML, CSS, Javascript, jQuery, PHP, a content management system like WordPress to develop a basic website. But we would recommend you focus on your business, and let us take care of your technology.</p>"
-        },
-        {
-            "title": "How can I bring my business online? How much time will it take?",
-            "contentTitle": "How can I bring my business online? How much time will it take?",
-            "content": "<p>You need a reliable advisor, who can guide you in bringing your business online. Someone who has helped many other businesses to get online. A very simple setup can take 1 week and for something more complex and custom, it may take a few months.</p>"
-        },
-        {
-            "title": "What if I do not like the design?",
-            "contentTitle": "What if I do not like the design?",
-            "content": "<p>Our design process aims to avoid the situation like this. But, still we come to a point where you are not pleased with the designs, it is completely fine. We will patiently listen to what exactly is not aligning with your expectations and we find the way.</p>"
-        },
-        {
-            "title": "Is my website going to be SEO friendly?",
-            "contentTitle": "Is my website going to be SEO friendly?",
-            "content": "<p>100%. We strongly believe that a website should be SEO friendly, there is no point of a beautiful website that can't be marketed. We follow and implement best development practices to ensure the website is visible online.</p>"
-        }
-    ],
-    "reactnative": [
-        {
-            "title": "How much time does it take to build an eCommerce Website?",
-            "contentTitle": "How much time does it take to build an eCommerce Website?",
-            "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
-        },
-        {
-            "title": "How to get a website developed for free?",
-            "contentTitle": "How to get a website developed for free?",
-            "content": "<p>Absolutely. You just need to learn HTML, CSS, Javascript, jQuery, PHP, a content management system like WordPress to develop a basic website. But we would recommend you focus on your business, and let us take care of your technology.</p>"
-        },
-        {
-            "title": "How can I bring my business online? How much time will it take?",
-            "contentTitle": "How can I bring my business online? How much time will it take?",
-            "content": "<p>You need a reliable advisor, who can guide you in bringing your business online. Someone who has helped many other businesses to get online. A very simple setup can take 1 week and for something more complex and custom, it may take a few months.</p>"
-        },
-        {
-            "title": "What if I do not like the design?",
-            "contentTitle": "What if I do not like the design?",
-            "content": "<p>Our design process aims to avoid the situation like this. But, still we come to a point where you are not pleased with the designs, it is completely fine. We will patiently listen to what exactly is not aligning with your expectations and we find the way.</p>"
-        },
-        {
-            "title": "Is my website going to be SEO friendly?",
-            "contentTitle": "Is my website going to be SEO friendly?",
-            "content": "<p>100%. We strongly believe that a website should be SEO friendly, there is no point of a beautiful website that can't be marketed. We follow and implement best development practices to ensure the website is visible online.</p>"
-        }
-    ]
+  "career": [
+    {
+      "title": "Is my website going to be SEO friendly?",
+      "contentTitle": "Is my website going to be SEO friendly?",
+      "content": "<p>100%. We strongly believe that a website should be SEO friendly, there is no point of a beautiful website that can't be marketed. We follow and implement best development practices to ensure the website is visible online.</p>"
+    },
+    {
+      "title": "How much time does it take to build an eCommerce Website? ",
+      "contentTitle": "How much time does it take to build an eCommerce Website?  ",
+      "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
+    },
+    {
+      "title": "Can I get a website developed for free?",
+      "contentTitle": "Can I get a website developed for free?",
+      "content": "<p>While free website builders exist, we recommend professional development to ensure scalability, security, and reliability for your business. Investing in a proper solution saves time and cost in the long run.</p>"
+    },
+    {
+      "title": "What skills are required to start a career in web development?",
+      "contentTitle": "What skills are required to start a career in web development?",
+      "content": "<p>Essential skills include HTML, CSS, JavaScript, and familiarity with CMS or frameworks like WordPress or Magento. Problem-solving, adaptability, and continuous learning are key to a successful career in development.</p>"
+    }
+  ],
+  "contact": [
+    {
+      "title": "Is Magento better than WooCommerce?",
+      "contentTitle": "Is Magento better than WooCommerce?",
+      "content": "<p>Magento and WooCommerce are two entirely different systems for one purpose. In some cases, Magento is the right fit, and in other cases, WooCommerce is. Usually, Magento is recommended for enterprise solutions and WooCommerce for small to midscale stores.</p>"
+    },
+    {
+      "title": "How much time does it take to build an eCommerce Website?",
+      "contentTitle": "How much time does it take to build an eCommerce Website?",
+      "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
+    },
+    {
+      "title": "How to get a website developed for free?",
+      "contentTitle": "How to get a website developed for free?",
+      "content": "<p>Absolutely. You just need to learn HTML, CSS, Javascript, jQuery, PHP, a content management system like WordPress to develop a basic website. But we would recommend you focus on your business, and let us take care of your technology.</p>"
+    },
+    {
+      "title": "How can I bring my business online? How much time will it take?",
+      "contentTitle": "How can I bring my business online? How much time will it take?",
+      "content": "<p>You need a reliable advisor, who can guide you in bringing your business online. Someone who has helped many other businesses to get online. A very simple setup can take 1 week and for something more complex and custom, it may take a few months.</p>"
+    }
+  ],
+  "hyva": [
+    {
+      "title": "Is Ahy Consulting an official Hyvä partner?",
+      "contentTitle": "Is Ahy Consulting an official Hyvä partner?",
+      "content": "<p>Yes. Ahy Consulting is an official Hyvä partner and supplier. We build Magento stores on Hyvä Themes and Hyvä Checkout, and move existing Luma stores to Hyvä.</p>"
+    },
+    {
+      "title": "What makes Hyvä different from Magento's default Luma theme?",
+      "contentTitle": "What makes Hyvä different from Magento's default Luma theme?",
+      "content": "<p>Hyvä replaces Luma's frontend stack (RequireJS, Knockout.js and jQuery) with Tailwind CSS and Alpine.js. Pages load far less JavaScript, so they render faster and are simpler to change.</p>"
+    },
+    {
+      "title": "Is Hyvä right for every Magento store?",
+      "contentTitle": "Is Hyvä right for every Magento store?",
+      "content": "<p>It suits most stores, from mid-size retailers to large enterprises, and fits best when page speed affects your sales and you plan to keep improving the store. If you rely on many extensions that have no Hyvä support yet, plan that work before you commit.</p>"
+    },
+    {
+      "title": "Does Hyvä work with our existing Magento extensions?",
+      "contentTitle": "Does Hyvä work with our existing Magento extensions?",
+      "content": "<p>Many extensions already support Hyvä, either from the vendor or through Hyvä compatibility modules. The rest need integration work. Our audit lists every extension you use and says which ones need work, before the build starts.</p>"
+    },
+    {
+      "title": "Will Hyvä make our store faster?",
+      "contentTitle": "Will Hyvä make our store faster?",
+      "content": "<p>Usually, yes. Hyvä ships much less code than Luma, so pages render sooner, especially on phones. How much faster depends on your extensions, images and hosting, so we measure before and after the move.</p>"
+    },
+    {
+      "title": "Can we keep our own design?",
+      "contentTitle": "Can we keep our own design?",
+      "content": "<p>Yes. Hyvä uses Tailwind CSS, so we can rebuild your current design or refresh it during the move. You see the design as a clickable HTML prototype before we build it.</p>"
+    },
+    {
+      "title": "Do you build Hyvä Checkout?",
+      "contentTitle": "Do you build Hyvä Checkout?",
+      "content": "<p>Yes. We build and customise checkouts on Hyvä Checkout, as part of a Hyvä project or on their own.</p>"
+    }
+  ],
+  "services": [
+    {
+      "title": "Who works at Ahy?",
+      "contentTitle": "Who works at Ahy?",
+      "content": "<p>Our team consists of developers, designers, and strategists...</p>"
+    },
+    {
+      "title": "Our Mission",
+      "contentTitle": "Our Mission",
+      "content": "<p>We aim to deliver scalable solutions...</p>"
+    }
+  ],
+  "shopify": [
+    {
+      "title": "Is Magento better than WooCommerce?",
+      "contentTitle": "Is Magento better than WooCommerce?",
+      "content": "<p>Magento and WooCommerce are two entirely different systems for one purpose. In some cases, Magento is the right fit, and in other cases, WooCommerce is. Usually, Magento is recommended for enterprise solutions and WooCommerce for small to midscale stores.</p>"
+    },
+    {
+      "title": "How much time does it take to build an eCommerce Website?",
+      "contentTitle": "How much time does it take to build an eCommerce Website?",
+      "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
+    },
+    {
+      "title": "How to get a website developed for free?",
+      "contentTitle": "How to get a website developed for free?",
+      "content": "<p>Absolutely. You just need to learn HTML, CSS, Javascript, jQuery, PHP, a content management system like WordPress to develop a basic website. But we would recommend you focus on your business, and let us take care of your technology.</p>"
+    },
+    {
+      "title": "How can I bring my business online? How much time will it take?",
+      "contentTitle": "How can I bring my business online? How much time will it take?",
+      "content": "<p>You need a reliable advisor, who can guide you in bringing your business online. Someone who has helped many other businesses to get online. A very simple setup can take 1 week and for something more complex and custom, it may take a few months.</p>"
+    }
+  ],
+  "react": [
+    {
+      "title": "How much time does it take to build an eCommerce Website?",
+      "contentTitle": "How much time does it take to build an eCommerce Website?",
+      "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
+    },
+    {
+      "title": "How to get a website developed for free?",
+      "contentTitle": "How to get a website developed for free?",
+      "content": "<p>Absolutely. You just need to learn HTML, CSS, Javascript, jQuery, PHP, a content management system like WordPress to develop a basic website. But we would recommend you focus on your business, and let us take care of your technology.</p>"
+    },
+    {
+      "title": "How can I bring my business online? How much time will it take?",
+      "contentTitle": "How can I bring my business online? How much time will it take?",
+      "content": "<p>You need a reliable advisor, who can guide you in bringing your business online. Someone who has helped many other businesses to get online. A very simple setup can take 1 week and for something more complex and custom, it may take a few months.</p>"
+    },
+    {
+      "title": "What if I do not like the design?",
+      "contentTitle": "What if I do not like the design?",
+      "content": "<p>Our design process aims to avoid the situation like this. But, still we come to a point where you are not pleased with the designs, it is completely fine. We will patiently listen to what exactly is not aligning with your expectations and we find the way.</p>"
+    },
+    {
+      "title": "Is my website going to be SEO friendly?",
+      "contentTitle": "Is my website going to be SEO friendly?",
+      "content": "<p>100%. We strongly believe that a website should be SEO friendly, there is no point of a beautiful website that can't be marketed. We follow and implement best development practices to ensure the website is visible online.</p>"
+    }
+  ],
+  "reactnative": [
+    {
+      "title": "How much time does it take to build an eCommerce Website?",
+      "contentTitle": "How much time does it take to build an eCommerce Website?",
+      "content": "<p>You can start selling online in 2 days, on your own website. Obviously, it will come along with very basic features. For something bespoke and custom, it may take somewhere between 6-10 weeks.</p>"
+    },
+    {
+      "title": "How to get a website developed for free?",
+      "contentTitle": "How to get a website developed for free?",
+      "content": "<p>Absolutely. You just need to learn HTML, CSS, Javascript, jQuery, PHP, a content management system like WordPress to develop a basic website. But we would recommend you focus on your business, and let us take care of your technology.</p>"
+    },
+    {
+      "title": "How can I bring my business online? How much time will it take?",
+      "contentTitle": "How can I bring my business online? How much time will it take?",
+      "content": "<p>You need a reliable advisor, who can guide you in bringing your business online. Someone who has helped many other businesses to get online. A very simple setup can take 1 week and for something more complex and custom, it may take a few months.</p>"
+    },
+    {
+      "title": "What if I do not like the design?",
+      "contentTitle": "What if I do not like the design?",
+      "content": "<p>Our design process aims to avoid the situation like this. But, still we come to a point where you are not pleased with the designs, it is completely fine. We will patiently listen to what exactly is not aligning with your expectations and we find the way.</p>"
+    },
+    {
+      "title": "Is my website going to be SEO friendly?",
+      "contentTitle": "Is my website going to be SEO friendly?",
+      "content": "<p>100%. We strongly believe that a website should be SEO friendly, there is no point of a beautiful website that can't be marketed. We follow and implement best development practices to ensure the website is visible online.</p>"
+    }
+  ],
+  "branding": [
+    {
+      "title": "Who is this service for?",
+      "contentTitle": "Who is this service for?",
+      "content": "<p>Established companies launching a new product or product line, and companies rebranding or changing how they are positioned.</p>"
+    },
+    {
+      "title": "Do you design logos for startups and small businesses?",
+      "contentTitle": "Do you design logos for startups and small businesses?",
+      "content": "<p>Usually not, and we'll say so up front. A new business gets more from an AI logo generator: a usable logo the same day, for little or no cost. Put the money into your product and your first customers, and come back when the brand has to carry a product line or a new market.</p>"
+    },
+    {
+      "title": "Do you use AI in brand design?",
+      "contentTitle": "Do you use AI in brand design?",
+      "content": "<p>Yes. Designing with AI lets us explore far more directions early. Our designers choose and refine the strongest ones, and you review them as clickable HTML prototypes.</p>"
+    },
+    {
+      "title": "What will we see during the project?",
+      "contentTitle": "What will we see during the project?",
+      "content": "<p>Clickable HTML prototypes of the brand on real pages, such as your homepage, a product page and checkout, so you judge it where customers will meet it. Wireframes stay internal.</p>"
+    },
+    {
+      "title": "Can you build the new brand into our website, store or app?",
+      "contentTitle": "Can you build the new brand into our website, store or app?",
+      "content": "<p>Yes. The same team that designs the brand builds it into Magento (Adobe Commerce), Shopify, WooCommerce, WordPress, React and React Native.</p>"
+    },
+    {
+      "title": "Can our own team design part of it?",
+      "contentTitle": "Can our own team design part of it?",
+      "content": "<p>Yes. If your team has the time, we show them how we design with AI so they can explore ideas themselves. We then refine the work and engineer it for production.</p>"
+    }
+  ],
+  "us-clients": [
+    {
+      "title": "Does Ahy Consulting have a US office?",
+      "contentTitle": "Does Ahy Consulting have a US office?",
+      "content": "<p>Yes. Our sales office is in Long Valley, New Jersey. Delivery and project operations run from our headquarters in Thane, India.</p>"
+    },
+    {
+      "title": "Will your team be available during our working hours?",
+      "contentTitle": "Will your team be available during our working hours?",
+      "content": "<p>Our team covers the US morning every working day. When you need more, we cover the full US shift on request.</p>"
+    },
+    {
+      "title": "What happens during a critical deployment or launch?",
+      "contentTitle": "What happens during a critical deployment or launch?",
+      "content": "<p>We cover the entire US shift, so the release happens in your business hours with our engineers online.</p>"
+    },
+    {
+      "title": "How long have you worked with US clients?",
+      "contentTitle": "How long have you worked with US clients?",
+      "content": "<p>Since 2017. We work with clients in the US and Europe.</p>"
+    },
+    {
+      "title": "Who will we talk to once the project starts?",
+      "contentTitle": "Who will we talk to once the project starts?",
+      "content": "<p>First conversations go through our New Jersey office. Once the project starts, you work with the delivery team in India that designs and builds your system.</p>"
+    },
+    {
+      "title": "What can Ahy Consulting help a US business with?",
+      "contentTitle": "What can Ahy Consulting help a US business with?",
+      "content": "<p>Commerce platforms on Magento (Adobe Commerce), Shopify, WooCommerce and WordPress, Hyvä storefronts, AI in commerce, design and rebranding, and web and mobile apps in React and React Native.</p>"
+    }
+  ],
+  "what-is-ahy": [
+    {
+      "title": "How do you pronounce Ahy?",
+      "contentTitle": "How do you pronounce Ahy?",
+      "content": "<p>\"Aah-hee\", two syllables with the stress on the first (IPA /ˈɑː.hiː/). Saying the letters, \"A.H.Y.\", is fine too.</p>"
+    },
+    {
+      "title": "Is Ahy an abbreviation?",
+      "contentTitle": "Is Ahy an abbreviation?",
+      "content": "<p>No. The name comes from the surnames of the founding members.</p>"
+    },
+    {
+      "title": "Where is Ahy Consulting based?",
+      "contentTitle": "Where is Ahy Consulting based?",
+      "content": "<p>Our headquarters are in Thane, Maharashtra, India, and we have an office in Long Valley, New Jersey, USA.</p>"
+    },
+    {
+      "title": "Is Ahy Consulting related to AHY, the Indonesian politician?",
+      "contentTitle": "Is Ahy Consulting related to AHY, the Indonesian politician?",
+      "content": "<p>No. \"AHY\" is the common short name of Agus Harimurti Yudhoyono. Ahy Consulting is a separate company with no connection to him.</p>"
+    }
+  ]
 }

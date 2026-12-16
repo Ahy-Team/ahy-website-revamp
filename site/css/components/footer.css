@@ -238,6 +238,8 @@
 
 .ahy-legal-links {
     display: flex;
+    flex-wrap: wrap;
+    row-gap: 10px;
     gap: 28px;
     align-items: center;
     z-index: 110;

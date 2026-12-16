@@ -399,3 +399,89 @@ section {
 .btn-anim span:nth-child(20) {
     transition-delay: 1s;
 }
+
+/* Visible breadcrumb nav (pages.csv / handoff package requirement):
+   shown above the H1 on every page except the home page. Global, not
+   per-component, so every page shares one definition.
+
+   Top spacing must clear the fixed header (logo top-left, menu button
+   top-right -- see header.css's .menu-toggle), which overlays the page
+   at a fixed position regardless of scroll. Other pages' hero text avoids
+   this by being vertically centered in a 100vh section; this nav sits at
+   the very top of the content, so it needs real clearance instead. */
+.ahy-breadcrumb {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 7rem 20px 0;
+    position: relative;
+    z-index: 5;
+}
+
+@media (max-width: 600px) {
+    .ahy-breadcrumb {
+        padding-top: 6rem;
+    }
+}
+
+/* The hero section below is min-height: 100vh with its content vertically
+   centered -- a rule that predates the breadcrumb and applies on every page.
+   Left alone, it recalculates "a full viewport" starting from wherever the
+   breadcrumb ends, so the breadcrumb's own height gets added a second time
+   on top of its clearance padding, visibly pushing the H1 down further than
+   intended. Shrinking the hero by exactly the breadcrumb's rendered height
+   cancels that out, restoring the same H1 position as before the breadcrumb
+   existed. Measured heights: ~145px desktop, ~129px at the breadcrumb's own
+   mobile breakpoint.
+   Selector note: componentLoader.js strips the wrapping div's
+   data-component attribute right after load (see componentLoader.js), so
+   an attribute selector stops matching almost immediately -- this targets
+   the wrapper by DOM position (a bare "div" sibling) instead, which never
+   changes. */
+.ahy-breadcrumb + div .line-split-section {
+    min-height: calc(100vh - 145px);
+}
+
+@media (max-width: 600px) {
+    .ahy-breadcrumb + div .line-split-section {
+        min-height: calc(100vh - 129px);
+    }
+}
+
+.ahy-breadcrumb ol {
+    list-style: none;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    margin: 0;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.5);
+    font-family: var(--ahy-body-font-grandstander);
+    font-size: 0.8rem;
+    color: #ffffff;
+}
+
+.ahy-breadcrumb li:not(:last-child)::after {
+    content: "/";
+    margin-left: 0.4rem;
+    opacity: 0.6;
+}
+
+.ahy-breadcrumb a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Small closing links line (e.g. "Contact · About us · Careers") used on
+   /what-is-ahy, after its main content, before the footer. */
+.ahy-closing-links {
+    text-align: center;
+    padding: 1.5rem 20px 2.5rem;
+    font-family: var(--ahy-body-font-grandstander);
+    color: #ffffff;
+}
+
+.ahy-closing-links a {
+    color: inherit;
+    text-decoration: underline;
+}

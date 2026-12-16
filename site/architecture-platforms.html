@@ -60,10 +60,14 @@
         </style>
 
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
-        <title>Architecture & Platforms Expertise | Ahy Consulting</title>
+        <title>Architecture and Platform Selection | Ahy Consulting</title>
         <link rel="canonical" href="https://www.ahyconsulting.com/architecture-platforms" />
 
-        <meta name="description" content="Explore Ahy Consulting’s approach to building robust digital architectures and scalable platforms. Discover how our technology solutions, integrations, and platform strategies drive seamless user experiences and business growth." />
+        <meta name="description" content="Ahy Consulting plans the commerce and system architecture first, then chooses the platforms that fit it, so the stack can change without a rebuild." />
+  <meta property="og:title" content="Architecture and Platform Selection | Ahy Consulting" />
+  <meta property="og:description" content="Ahy Consulting plans the commerce and system architecture first, then chooses the platforms that fit it, so the stack can change without a rebuild." />
+  <meta name="twitter:title" content="Architecture and Platform Selection | Ahy Consulting" />
+  <meta name="twitter:description" content="Ahy Consulting plans the commerce and system architecture first, then chooses the platforms that fit it, so the stack can change without a rebuild." />
         <!-- Cookie Consent (OrestBida v2) -->
         <link
             rel="preload"
@@ -876,7 +880,8 @@
 }
 
 .card-content, 
-.card-content h1,
+.card-content h2,
+.card-content h3,
 .card-content p {
     overflow-wrap: break-word;
     word-break: break-word;
@@ -935,9 +940,16 @@
         line-height: 1.9;
     }
 
+    /* Fluid, not a fixed value: at this width some pages' H1 text (e.g.
+       "Mobile and cross-platform apps") is long enough that a fixed 3rem
+       (this rule previously set 3rem here -- larger than the 2.6rem used
+       one breakpoint up at 768px, which was itself a pre-existing bug)
+       overflows its own box and gets clipped by the section's overflow:
+       hidden. clamp() keeps short titles close to their old size while
+       shrinking long ones enough to always fit, with no HTML/JS involved. */
     .service-hero-title {
-        font-size: 3rem;
-        line-height: 1.5;
+        font-size: clamp(1.8rem, 9vw, 2.6rem);
+        line-height: 1.3;
     }
 }
 
@@ -950,7 +962,8 @@
     }
 
     .service-hero-title {
-        font-size: 3rem;
+        font-size: clamp(1.6rem, 9.5vw, 2.4rem);
+        line-height: 1.3;
     }
 }
 
@@ -1633,6 +1646,12 @@ body.loading {
                     <li class="submenu-item">
                         <a href="/team" class="submenu-link">Our Team</a>
                     </li>
+                    <li class="submenu-item">
+                        <a href="/what-is-ahy" class="submenu-link">What is Ahy?</a>
+                    </li>
+                    <li class="submenu-item">
+                        <a href="/us-clients" class="submenu-link">US Clients</a>
+                    </li>
                     <!-- <li class="submenu-item">
                         <a href="/partners" class="submenu-link">Partners</a>
                     </li> -->
@@ -1650,6 +1669,7 @@ body.loading {
                     <li class="submenu-item"><a href="/digital-experience-engineering" class="submenu-link">Digital Experience Engineering</a></li>
                     <li class="submenu-item"><a href="/mobile-multiplatform-apps" class="submenu-link">Mobile & Multi-Platform Apps</a></li>
                     <li class="submenu-item"><a href="/research-innovation" class="submenu-link">Research & Innovation</a></li>
+                    <li class="submenu-item"><a href="/branding" class="submenu-link">Branding</a></li>
 
                     <!-- <li class="submenu-item"><a href="/hyva" class="submenu-link">Hyvä Themes</a></li>
                     <li class="submenu-item"><a href="/shopify-development" class="submenu-link">Shopify</a></li>
@@ -1710,167 +1730,167 @@ body.loading {
 
         <!-- Schema.Org Text -->
         <!-- 1. Website -->
+        <!-- Schema.org: sitewide (Organization + WebSite) -->
         <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
             {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "name": "Ahy Consulting",
-                "alternateName": "eCommerce Website Design Agency",
-                "url": "https://www.ahyconsulting.com/architecture-platforms"
-            }
-        </script>
-
-        <!-- 2. Breadcrumb -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://www.ahyconsulting.com/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "architecture-platforms",
-                        "item": "https://www.ahyconsulting.com/architecture-platforms"
-                    }
-                ]
-            }
-        </script>
-
-        <!-- 3. Dataset -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org/",
-                "@type": "Dataset",
-                "name": "Ahy Consulting",
-                "description": "Magento Development experts, Wordpress Development Experts, Highly Skilled and reliable progressive stack developmeent agency.",
-                "url": "https://www.ahyconsulting.com",
-                "keywords": ["WEB DESIGN > ECOMMERCE > MAGENTO DEVELOPMENT", "WEB DESIGN > ECOMMERCE > WORDPRESS DEVELOPMENT", "WEB DESIGN > CMS > WORDPRESS DEVELOPMENT", "WEB DESIGN > ECOMMERCE > SHOPIFY DEVELOPMENT", "APP DESIGN > MOBILE > PROGRESSIVE WEB APP"],
-                "creator": {
-                    "@type": "Organization",
-                    "url": "https://www.ahyconsulting.com/",
-                    "name": "Ahy Consulting > Website Design and Development Agency",
-                    "contactPoint": {
-                        "@type": "ContactPoint",
-                        "contactType": "customer service",
-                        "telephone": "+91-91-6767-6599",
-                        "email": "harpreet@ahyconsulting.com"
-                    }
-                },
-                "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-                "includedInDataCatalog": {
-                    "@type": "DataCatalog",
-                    "name": "Ahyconsulting.com"
-                },
-                "temporalCoverage": "2015-01-01/2019-12-18",
-                "spatialCoverage": {
-                    "@type": "Place",
-                    "geo": {
-                        "@type": "GeoShape",
-                        "box": "18.0 -65.0 72.0 172.0"
-                    }
+              "@type": "Organization",
+              "@id": "https://www.ahyconsulting.com/#organization",
+              "name": "Ahy Consulting",
+              "legalName": "Ahy Consulting LLP",
+              "alternateName": ["AHY Consulting", "A.H.Y. Consulting", "Ahy"],
+              "url": "https://www.ahyconsulting.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "@id": "https://www.ahyconsulting.com/#logo",
+                "url": "https://www.ahyconsulting.com/assets/ahy-favicon.png"
+              },
+              "image": { "@id": "https://www.ahyconsulting.com/#logo" },
+              "description": "Ahy Consulting is a commerce and AI systems partner. Since 2015 we have planned, built and improved the commerce platforms and AI systems businesses run on, across Magento (Adobe Commerce), Shopify, WooCommerce and WordPress, for clients in the US and Europe.",
+              "foundingDate": "2015-09-11",
+              "slogan": "Technology Simplified",
+              "email": "info@ahyconsulting.com",
+              "telephone": "+91-91676-76599",
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "sales",
+                  "email": "info@ahyconsulting.com",
+                  "telephone": "+91-91676-76599",
+                  "url": "https://www.ahyconsulting.com/contact",
+                  "availableLanguage": ["English", "Hindi"]
                 }
-            }
-        </script>
-
-        <!-- 4. Professional Service -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": ["ProfessionalService", "CreativeWork", "Service"],
-                "@id": "https://www.ahyconsulting.com/",
-                "name": "Website Design and Development Agency",
-                "description": "Magento Development experts, Wordpress Development Experts, Highly Skilled and reliable progressive stack developmeent agency.",
-                "image": ["https://www.ahyconsulting.com/img/logo/ahyblacklogo.png", "https://www.ahyconsulting.com/img/team/team-3/harpreet.jpg", "https://www.ahyconsulting.com/img/team/team-3/harisingh.jpg", "https://www.ahyconsulting.com/img/team/team-3/mona.jpg"],
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "Thane",
-                    "addressLocality": "Mumbai",
-                    "addressRegion": "MH",
-                    "postalCode": "400601",
-                    "addressCountry": "IN"
+              ],
+              "address": [
+                {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Thane",
+                  "addressRegion": "Maharashtra",
+                  "postalCode": "400601",
+                  "addressCountry": "IN"
                 },
-                "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 19.1906291,
-                    "longitude": 72.977028
+                {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Long Valley",
+                  "addressRegion": "NJ",
+                  "addressCountry": "US"
+                }
+              ],
+              "areaServed": ["US", "GB", "EU", "IN"],
+              "knowsAbout": [
+                "Magento", "Adobe Commerce", "Hyvä Themes", "Shopify", "WooCommerce", "WordPress",
+                "React", "React Native", "Composable commerce", "AI in commerce", "Generative AI",
+                "Design systems", "UX design", "Brand identity design"
+              ],
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Hyvä Partner Program",
+                "url": "https://www.hyva.io/find-an-agency",
+                "hostingOrganization": { "@type": "Organization", "name": "Hyvä Themes", "url": "https://www.hyva.io/" }
+              },
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q142464583",
+                "https://www.linkedin.com/company/ahyconsulting",
+                "https://x.com/ahyconsulting",
+                "https://www.facebook.com/ahyconsulting",
+                "https://www.instagram.com/ahyconsulting/",
+                "https://clutch.co/profile/ahy-consulting",
+                "https://www.crunchbase.com/organization/ahy-consulting",
+                "https://github.com/ahyconsulting",
+                "https://stories.ahyconsulting.com/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.ahyconsulting.com/#website",
+              "url": "https://www.ahyconsulting.com/",
+              "name": "Ahy Consulting",
+              "alternateName": "AHY Consulting",
+              "inLanguage": "en",
+              "publisher": { "@id": "https://www.ahyconsulting.com/#organization" }
+            }
+          ]
+        }
+        </script>
+
+        <!-- Schema.org: this page -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://www.ahyconsulting.com/architecture-platforms#webpage",
+              "url": "https://www.ahyconsulting.com/architecture-platforms",
+              "name": "Architecture and Platform Selection",
+              "description": "Ahy Consulting plans the commerce and system architecture first, then chooses the platforms that fit it, so the stack can change without a rebuild.",
+              "inLanguage": "en",
+              "isPartOf": {
+                "@id": "https://www.ahyconsulting.com/#website"
+              },
+              "publisher": {
+                "@id": "https://www.ahyconsulting.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://www.ahyconsulting.com/architecture-platforms#breadcrumb"
+              },
+              "mainEntity": {
+                "@id": "https://www.ahyconsulting.com/architecture-platforms#service"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://www.ahyconsulting.com/architecture-platforms#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.ahyconsulting.com/"
                 },
-                "telephone": "+91 9167676599",
-                "priceRange": "$$$",
-                "brand": "Ahy Consulting",
-                "sameAs": ["https://www.facebook.com/ahyconsulting", "https://www.twitter.com/ahyconsulting", "https://www.instagram.com/ahyconsulting/", "https://www.linkedin.com/in/ahyharpreet"],
-                "isSimilarTo": [
-                    "https://inchoo.net",
-                    "https://www.absolutewebservices.com/",
-                    "https://www.brainvire.com/",
-                    "https://devtechnosys.com",
-                    "https://www.mobikasa.com",
-                    "https://www.ravedigital.agency",
-                    "https://www.thedroidsonroids.com/",
-                    "https://www.smartsites.com",
-                    "https://nextbigtechnology.com"
-                ],
-                "slogan": "Technology Simplified"
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Services",
+                  "item": "https://www.ahyconsulting.com/services"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Architecture and platforms",
+                  "item": "https://www.ahyconsulting.com/architecture-platforms"
+                }
+              ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://www.ahyconsulting.com/architecture-platforms#service",
+              "name": "Commerce and systems architecture",
+              "serviceType": "Commerce and systems architecture",
+              "description": "Ahy Consulting plans the commerce and system architecture first, then chooses the platforms that fit it, so the stack can change without a rebuild.",
+              "url": "https://www.ahyconsulting.com/architecture-platforms",
+              "provider": {
+                "@id": "https://www.ahyconsulting.com/#organization"
+              },
+              "areaServed": [
+                "US",
+                "GB",
+                "EU",
+                "IN"
+              ]
             }
+          ]
+        }
         </script>
 
-        <!-- 5. Organization -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                "url": "https://www.ahyconsulting.com",
-                "logo": "https://www.ahyconsulting.com/img/logo/ahyblacklogo.png"
-            }
-        </script>
-
-        <!-- 6. FAQPage -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "Is Magento better than WooCommerce?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Magento and WooCommerce are two entirely different systems for one purpose. Magento is recommended for enterprise solutions while WooCommerce suits small to midscale stores."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How much time does it take to build an eCommerce Website?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "You can start selling online in 2 days for a basic store. Custom solutions may take 6–10 weeks."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How to get a website developed for free?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "You can learn HTML, CSS, JavaScript, PHP, and WordPress to build a basic website, but outsourcing lets you focus on your business."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How can I bring my business online?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "With the right advisor, a simple setup may take one week, while complex projects can take several months."
-                        }
-                    }
-                ]
-            }
-        </script>
-    </head>
+<!-- 2. Breadcrumb -->
+<!-- 3. Dataset -->
+<!-- 4. Professional Service -->
+<!-- 5. Organization -->
+<!-- 6. FAQPage -->
+</head>
 
     <body data-page="architecture-platforms">
         <style>
@@ -1910,6 +1930,13 @@ body.loading {
         <div id="smooth-wrapper">
             <div id="smooth-content">
                 <main>
+                <nav aria-label="Breadcrumb" class="ahy-breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li aria-current="page">Architecture and platforms</li>
+                    </ol>
+                </nav>
                     <div data-component="heroSection" data-built>
 <!-- Updated: Removed inline styles from hero-loader -->
 <div id="hero-loader">
@@ -1958,7 +1985,7 @@ body.loading {
 
     <div class="line-split-container">
         <div class="hero-big-text-wrapper">
-            <h1 id="service-hero-text" class="service-hero-title shiny-text">Build Platforms</h1>
+            <h1 id="service-hero-text" class="service-hero-title shiny-text">Architecture and platforms</h1>
         </div>
 
         <p id="hero-subtext" class="line-split-text-hero" role="text">We design scalable, high-performing architectures guided by strategy, resilience, and long-term growth. Platform choices are framed as architectural decisions that support business outcomes, not as technology showcases.</p>
@@ -1973,7 +2000,7 @@ body.loading {
     <!-- Card 1 -->
     <div class="tiles-stack-item" style="background:#edf7ff">
       <div class="card-content full-width">
-        <h1>Architecture Before Platform Selection</h1>
+        <h2>Architecture Before Platform Selection</h2>
         <p class="role">Platforms serve the system, not the other way around</p>
         <p class="card-content-desc">
           Platform decisions are <span class="highlight">architectural choices</span> that shape scalability, data flow, and embedded intelligence over time.
@@ -1984,7 +2011,7 @@ body.loading {
     <!-- Card 3 -->
     <div class="tiles-stack-item" style="background:#edf0ff">
       <div class="card-content full-width">
-        <h1>Shopify</h1>
+        <h2>Shopify</h2>
         <p class="role">Speed, simplicity, and operational efficiency</p>
         <p class="card-content-desc">
           Shopify enables <span class="highlight">fast time to market</span> and scalable commerce while maintaining operational ease through integrations and modular extensions.
@@ -2001,7 +2028,7 @@ body.loading {
     <!-- Card 4 -->
     <div class="tiles-stack-item" style="background:#fff0ed">
       <div class="card-content full-width">
-        <h1>Hyvä</h1>
+        <h2>Hyvä</h2>
         <p class="role">Performance-led frontend transformation</p>
         <p class="card-content-desc">
           Hyvä modernizes customer experience with <span class="highlight">faster performance</span> and reduced frontend complexity without overhauling backend systems.
@@ -2018,7 +2045,7 @@ body.loading {
     <!-- Card 5 -->
     <div class="tiles-stack-item" style="background:#f0fff6">
       <div class="card-content full-width">
-        <h1>React</h1>
+        <h2>React</h2>
         <p class="role">Modular, component-driven interfaces</p>
         <p class="card-content-desc">
           React ensures <span class="highlight">maintainable, high-performance interfaces</span> that evolve seamlessly across channels and integrate cleanly with backend systems.
@@ -2033,7 +2060,7 @@ body.loading {
     </div>
     <div class="tiles-stack-item" style="background:#ffeded">
     <div class="card-content full-width">
-        <h1>React Native</h1>
+        <h2>React Native</h2>
         <p class="role">Cross-platform mobile apps with native performance</p>
         <p class="card-content-desc">
           React Native enables <span class="highlight">fast development, code reuse across iOS and Android</span>, and near-native performance for building modern mobile applications.
@@ -2099,10 +2126,12 @@ body.loading {
     <div class="ahy-footer-content">
         <div class="ahy-content-wrapper">
             <div class="ahy-social-links">
-                <a href="https://www.instagram.com/ahyconsulting/" class="ahy-social-link" target="_blank">Instagram</a>
-                <a href="https://www.facebook.com/ahyconsulting" class="ahy-social-link" target="_blank">Facebook</a>
-                <a href="https://x.com/ahyconsulting" class="ahy-social-link" target="_blank">Twitter</a>
-                <a href="https://www.linkedin.com/in/ahyharpreet" class="ahy-social-link" target="_blank">LinkedIn</a>
+                <a href="https://www.linkedin.com/company/ahyconsulting" class="ahy-social-link" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://x.com/ahyconsulting" class="ahy-social-link" target="_blank" rel="noopener">X</a>
+                <a href="https://www.instagram.com/ahyconsulting/" class="ahy-social-link" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.facebook.com/ahyconsulting" class="ahy-social-link" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://github.com/ahyconsulting" class="ahy-social-link" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://stories.ahyconsulting.com/" class="ahy-social-link">Blog</a>
             </div>
 
             <div class="ahy-main-row">
@@ -2113,21 +2142,25 @@ body.loading {
 
                 <div class="ahy-contact-info" aria-label="Contact information">
                     <div class="ahy-contact-location">
-                        <span>Mumbai | New Jersey</span>
+                        <span>Thane, India | Long Valley, New Jersey, USA</span>
                     </div>
                     <div class="ahy-contact-email"><a href="mailto:info@ahyconsulting.com">info@ahyconsulting.com</a></div>
                     <div class="ahy-contact-phone">
-                        <a href="tel:+919167676599">(+91) 91 6767 65 99</a>
+                        <a href="tel:+919167676599">+91 91676 76599</a>
                     </div>
                 </div>
             </div>
 
             <div class="ahy-footer-bottom">
                 <span class="ahy-copyright" id="ahy-copyright"></span>
-                <div class="ahy-legal-links">
+                <nav class="ahy-legal-links" aria-label="Footer">
+                    <a href="/what-is-ahy" class="ahy-legal-link">What is Ahy?</a>
+                    <a href="/us-clients" class="ahy-legal-link">US clients</a>
+                    <a href="/branding" class="ahy-legal-link">Branding</a>
+                    <a href="/career" class="ahy-legal-link">Careers</a>
                     <a href="/privacy-policy" class="ahy-legal-link">Privacy Policy</a>
                     <a href="/terms-of-use" class="ahy-legal-link">Terms of Use</a>
-                </div>
+                </nav>
                 <!-- <a href="#" class="ahy-back-to-top" id="ahy-backToTop">Back to Top</a> -->
                 <!-- <p>Back to Top</p> -->
             </div>

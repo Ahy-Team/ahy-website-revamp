@@ -1,10 +1,16 @@
 ---
-title: Architecture & Platforms Expertise | Ahy Consulting
-description: Explore Ahy Consulting’s approach to building robust digital architectures and scalable platforms. Discover how our technology solutions, integrations, and platform strategies drive seamless user experiences and business growth.
+title: AI and Generative AI Systems | Ahy Consulting
+description: Ahy Consulting designs and builds AI and generative AI systems: models in production, ML pipelines and versioning, with serving cost and speed under control.
 canonical: https://www.ahyconsulting.com/ai-genai-intelligent-systems
 ---
 
-# AI, GenAI Intelligent Systems
+# AI and Generative AI Systems
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. AI and generative AI systems
+
+# AI and generative AI systems
 
 We develop production-grade AI solutions, including LLMs, agents, and complex automations. Our focus is on responsible, reliable, and integrated AI that streamlines workflows and enhances decision-making.
 
@@ -56,31 +62,31 @@ Production AI requires structured pipelines, observability, and governance for s
 
 Human oversight and iterative improvements ensure AI stays reliable at scale.
 
-# Commerce Architecture
+## Commerce Architecture
 
 Building systems that scale
 
 We design commerce architectures that balance flexibility, performance, and operational resilience. Platforms, services, and data flows are structured to support long-term growth without technical debt.
 
-# Platform Selection & Integration
+## Platform Selection & Integration
 
 The right tools for the right outcomes
 
 We choose platforms like Magento, Shopify, or Hyvä based on business context, not trends. Integration with modular systems ensures performance, governance, and scalability from day one.
 
-# Scalable Web & Mobile Systems
+## Scalable Web & Mobile Systems
 
 Performance across touchpoints
 
 Web and mobile systems are engineered to handle high traffic, complex workflows, and multi-platform consistency. Modular design allows teams to extend features without disruption or downtime.
 
-# Data & Analytics Foundations
+## Data & Analytics Foundations
 
 Insights that drive decisions
 
 We structure data pipelines and analytics to provide actionable insights while ensuring reliability and security. Decisions at every level are supported by accurate, real-time information across the system.
 
-# Operational Resilience
+## Operational Resilience
 
 Systems built to endure change
 

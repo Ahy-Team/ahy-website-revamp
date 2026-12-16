@@ -53,7 +53,7 @@ section {
     text-align: left;
 }
 
-.research-lab-content-width h1 {
+.research-lab-content-width h2 {
     font-size: clamp(1.5rem, 2vw, 2.2rem);
     font-family: var(--ahy-body-font-grandstander);
     color: #ec1865;
@@ -216,7 +216,7 @@ section {
         font-size: 1.1rem;
     }
 
-    .research-lab-content-width h1 {
+    .research-lab-content-width h2 {
         font-size: 1.6rem;
     }
 }
@@ -252,7 +252,7 @@ section {
 }
 
 /* Title spacing adjust for card layout */
-.research-lab-content-width h1 {
+.research-lab-content-width h2 {
     margin-top: 0;
 }
 

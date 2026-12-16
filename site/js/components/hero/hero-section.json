@@ -1,42 +1,42 @@
 {
     "hyva": {
-        "title": "Hyvä Themes",
-        "subtitle": "We build Magento storefronts with a strong focus on performance, structure, and long-term maintainability. Using Hyvä as a foundation, we remove unnecessary complexity and design frontends that are fast, predictable, and easy to evolve as business and customer expectations grow."
+        "title": "Hyvä Themes development for Magento",
+        "subtitle": "Ahy Consulting is an official Hyvä partner and supplier. We build Magento (Adobe Commerce) storefronts on Hyvä Themes, move existing Luma stores to Hyvä, and build checkouts on Hyvä Checkout."
     },
     "react": {
-        "title": "React Js",
+        "title": "React development",
         "subtitle": "We use React to build structured, high-performance web applications designed for clarity and scale. Our approach emphasizes clean architecture, reusable patterns, and interfaces that remain stable and adaptable as products mature and requirements become more complex."
     },
     "reactnative": {
-        "title": "React <br> Native",
+        "title": "React Native app development",
         "subtitle": "We develop cross-platform mobile applications with a focus on performance, consistency, and long-term usability. By prioritizing shared logic and disciplined architecture, we create mobile systems that scale smoothly without sacrificing user experience or reliability."
     },
     "shopify": {
-        "title": "Shopify",
+        "title": "Shopify development",
         "subtitle": "We design Shopify experiences that balance speed, flexibility, and operational clarity. Our work focuses on building commerce systems that are easy to manage, optimized for conversion, and structured to support growth without introducing technical friction."
     },
     "researchLab": {
-        "title": "How We Think",
+        "title": "How we think",
         "subtitle": "We think beyond features and trends to understand the systems underneath. By focusing on constraints, trade-offs, and long-term impact, we design solutions that remain adaptable, resilient, and aligned with evolving business realities."
     },
     "career": {
-        "title": "Career",
+        "title": "Careers",
         "subtitle": "We work with people who value clarity, ownership, and thoughtful problem-solving. Our environment is built around learning, accountability, and creating systems that have real-world impact beyond short-term delivery."
     },
     "services": {
-        "title": "What We Do",
+        "title": "What we do",
         "subtitle": "We design and engineer digital systems that align technology with business intent. By combining strategy, data, and software, we help organizations reduce complexity, make better decisions, and execute change with confidence."
     },
     "team": {
-        "title": "Our Team",
+        "title": "Our team",
         "subtitle": "A team built around clarity, accountability and high standards. We turn complex ideas into systems that work in the real world, delivering experiences that are purposeful, reliable, and designed to last. Innovation, for us, is not about novelty, but about raising the quality of outcomes we create."
     },
     "about": {
-        "title": "Who We Are",
+        "title": "About Ahy Consulting",
         "subtitle": "We help businesses improve how they operate, decide, and scale. By aligning strategy, experience, and intelligent systems, we design digital platforms that reduce complexity, enable better decisions, and support sustainable long-term growth."
     },
     "contact": {
-        "title": "Contact Us",
+        "title": "Contact Ahy Consulting",
         "subtitle": "We work with organizations facing important digital decisions. Whether planning what comes next, rethinking system foundations, or navigating complexity at scale, we help turn uncertainty into clear, actionable direction."
     },
     "partners": {
@@ -44,59 +44,71 @@
         "subtitle": "We collaborate with a global network of trusted technology and solution partners. Together, we deliver enterprise-grade systems that combine proven platforms, deep expertise, and outcomes that create measurable business value."
     },
     "our-story": {
-        "title": "Our Story",
+        "title": "Our story",
         "subtitle": "We help businesses solve complex commerce and operational challenges by building integrated digital systems that connect strategy, user experience, and AI-driven workflows. Our focus is on long-term outcomes, not just technology."
     },
     "omniCommerce-systems": {
-        "title": "Omni Commerce",
+        "title": "Omnichannel commerce systems",
         "subtitle": "We enable brands to unify commerce across all channels, simplifying backend complexity and orchestrating operations. Our systems improve performance, efficiency, and resilience while removing technical friction."
     },
     "composable-commerce": {
-        "title": "Composable <br> Commerce",
+        "title": "Composable commerce",
         "subtitle": "We design modular commerce architectures that balance flexibility, scale, and maintainability. Our approach allows businesses to adapt across channels and regions, making systems future-ready without locking them into a single platform."
     },
     "commerce-ai": {
-        "title": "Commerce AI",
+        "title": "AI for commerce",
         "subtitle": "We empower brands with AI-driven merchandising, optimized operations, and real-time insights. By automating complex workflows, we reduce manual bottlenecks and enable intelligent, scalable commerce systems."
     },
     "product-experience-design": {
-        "title": "Product Design",
+        "title": "Product experience design",
         "subtitle": "We create enterprise-grade, user-centric designs that are functional, accessible, and built to scale. Our approach blends UX strategy, in-depth research, and thoughtful design thinking to deliver seamless digital experiences that support complex systems."
     },
     "digital-experience-engineering": {
-        "title": "Digital Experience",
+        "title": "Digital experience engineering",
         "subtitle": "We build scalable UX and design systems that evolve with AI and growing complexity. By combining usability research with strategic UX engineering, we deliver intuitive, high-performing digital experiences."
     },
     "mobile-multiplatform-apps": {
-        "title": "Cross Platform Apps",
+        "title": "Mobile and cross-platform apps",
         "subtitle": "We build native and cross-platform applications designed to scale with your business. Our systems integrate AI and commerce capabilities to create intelligent, high-performing mobile experiences that solve real-world problems."
     },
     "research-innovation": {
-        "title": "Research Innovation",
+        "title": "Research and innovation",
         "subtitle": "We drive applied innovation through exploration, prototyping, and emerging technologies. Our focus is on practical R&D that transforms ideas into effective systems, bridging cutting-edge research with business impact."
     },
     "our-approach": {
-        "title": "Our Approach",
+        "title": "Our approach",
         "subtitle": "We approach challenges thoughtfully, evaluating trade-offs to craft solutions that fit each business’s unique needs. Rather than one-size-fits-all, we focus on outcomes and systems that scale over time."
     },
     "architecture-platforms": {
-        "title": "Build Platforms",
+        "title": "Architecture and platforms",
         "subtitle": "We design scalable, high-performing architectures guided by strategy, resilience, and long-term growth. Platform choices are framed as architectural decisions that support business outcomes, not as technology showcases."
     },
     "ai-genai-intelligent-systems": {
-        "title": "AI, GenAI Intelligent Systems",
+        "title": "AI and generative AI systems",
         "subtitle": "We develop production-grade AI solutions, including LLMs, agents, and complex automations. Our focus is on responsible, reliable, and integrated AI that streamlines workflows and enhances decision-making."
     },
     "advanced-systems": {
-        "title": "Systems and AI",
+        "title": "Systems and AI engineering",
         "subtitle": "We design and operate distributed systems, AI runtime integration, and system orchestration for regulated, high-stakes environments. We build for enterprise teams in banking, healthcare, and education, where downtime is a business failure."
     },
     "design-systems-usability": {
-        "title": "Design Systems Usability",
+        "title": "Design systems and usability",
         "subtitle": "We create research-driven, scalable design systems that prioritize usability, accessibility, and performance. Our designs support engineering, AI workflows, and complex business processes, ensuring long-term maintainability."
     },
     "insights": {
         "title": "Insights",
         "subtitle": "Explore articles, expert opinions, and lessons from real-world projects. Gain practical insights that reflect hands-on experience, highlighting what works, what doesn’t, and how to approach complex commerce and AI challenges."
+    },
+    "branding": {
+        "title": "Branding for new products and rebrands",
+        "subtitle": "We design brand identities for established companies at two moments: launching a new product or product line, and changing how the whole company looks and is positioned. The same team then builds the brand into your website, store and apps."
+    },
+    "us-clients": {
+        "title": "Working with Ahy from the US",
+        "subtitle": "Ahy Consulting has worked with clients in the US and Europe since 2017. Our sales office is in Long Valley, New Jersey, and our delivery team works from our headquarters in Thane, India. That team covers the US morning every working day, and the full US shift when you ask for it or when a critical release is going live."
+    },
+    "what-is-ahy": {
+        "title": "What is Ahy?",
+        "subtitle": "Ahy Consulting is a commerce and AI systems partner. We plan, build and improve the commerce platforms and AI systems businesses run on, across Magento (Adobe Commerce), Shopify, WooCommerce and WordPress. We were founded in 2015 and have offices in Thane, India, and Long Valley, New Jersey."
     }
 }

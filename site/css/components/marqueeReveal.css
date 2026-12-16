@@ -89,7 +89,7 @@
     flex-wrap: nowrap; /* Prevent items from wrapping to next line */
 }
 
-.marquee-track h1 {
+.marquee-track h2 {
     flex: 0 0 auto;
     white-space: nowrap;
     display: inline-block;
@@ -284,7 +284,7 @@
         border-radius: clamp(50px, 6vw, 100px);
     }
 
-    .marquee-track h1 {
+    .marquee-track h2 {
         font-size: clamp(5rem, 9vw, 10rem);
         margin-right: clamp(30px, 5vw, 80px);
     }
@@ -311,7 +311,7 @@
         border-radius: clamp(40px, 5vw, 80px);
     }
 
-    .marquee-track h1 {
+    .marquee-track h2 {
         font-size: clamp(4rem, 7vw, 8rem);
         margin-right: 40px;
     }
@@ -337,7 +337,7 @@
         margin-right: 15px;
     }
 
-    .marquee-track h1 {
+    .marquee-track h2 {
         font-size: clamp(3rem, 8vw, 6rem);
         margin-right: 20px;
     }
@@ -370,7 +370,7 @@
         margin-right: 10px;
     }
 
-    .marquee-track h1 {
+    .marquee-track h2 {
         font-size: clamp(2.5rem, 9vw, 4rem);
         margin-right: 12px;
     }
@@ -386,7 +386,7 @@
         min-width: 200px;
     }
 
-    h1.block-featured-heading {
+    h2.block-featured-heading {
         font-size: 1.6rem;
         line-height: 2rem;
     }
@@ -417,7 +417,7 @@
         width: 90%;
     }
 
-    h1.block-featured-heading {
+    h2.block-featured-heading {
         font-size: 2.05rem;
         line-height: 2.75rem;
     }
@@ -486,7 +486,7 @@
 }
 
 
-.marquee-track h1 {
+.marquee-track h2 {
   color: #ffffff !important;
    text-shadow: 4.2px 5px 0 #7e7e7edc !important;
 }

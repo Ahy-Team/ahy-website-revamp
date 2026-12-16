@@ -1,86 +1,122 @@
 ---
-title: Hyva Themes & Checkout Development for Magento | Ahy Consulting
-description: Expert Hyva Themes and Hyva Checkout development for high-performance Magento websites by Ahy Consulting.
+title: Hyvä Theme Development for Magento | Ahy Consulting
+description: Ahy Consulting is an official Hyvä partner and supplier. We build Magento stores on Hyvä Themes and Hyvä Checkout, and move Luma stores to Hyvä.
 canonical: https://www.ahyconsulting.com/hyva
 ---
 
-# Hyvä Themes
+# Hyvä Theme Development for Magento
 
-We build Magento storefronts with a strong focus on performance, structure, and long-term maintainability. Using Hyvä as a foundation, we remove unnecessary complexity and design frontends that are fast, predictable, and easy to evolve as business and customer expectations grow.
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. Hyvä Themes
 
-## When Magento is installed with a Jet Engine to fly!
+# Hyvä Themes development for Magento
 
-### We’re an official Hyvä Themes Supplier, delivering modern, fast, performance-first Magento builds.
+Ahy Consulting is an official Hyvä partner and supplier. We build Magento (Adobe Commerce) storefronts on Hyvä Themes, move existing Luma stores to Hyvä, and build checkouts on Hyvä Checkout.
 
-## Modern Hyvä Beyond Magento’s Default Theme
+## What Hyvä changes in a Magento store
 
-### Hyvä simplifies Magento with speed, efficiency, and clean architecture. Your store loads faster and delivers a modern shopping experience.
+### We’re an official Hyvä partner and supplier, delivering fast, modern Magento builds.
 
-## Hyvä Advantages at a Glance
+Hyvä replaces Magento's Luma frontend (RequireJS, Knockout.js, jQuery) with Tailwind CSS and Alpine.js, so pages load faster and the theme is easier to change. Your backend, catalog and integrations stay the same.
 
-### Enhanced Performance & Optimized Frontend
+## How a Hyvä project runs
 
-Hyvä Themes reduce payload and significantly boost speed. It's lightweight stack delivers faster rendering and a cleaner UI.
+### Audit, plan and design, build, test and launch, then measure.
 
-### Improved Conversions & Accessibility Ready
+We audit your extensions and current page speed, then you review the design as clickable prototypes before we build and test on a staging copy. After launch we measure page speed again and share the results.
 
-User focused patterns create a smoother shopping experience. Accessible code ensures an inclusive experience for every customer.
+## What we do with Hyvä
 
-## Built for Modern Ecommerce
+### New Hyvä storefronts
 
-### Performance, flexibility, and accessibility enhance Magento. Fast loads and smooth navigation improve engagement and conversions.
+A new store, or a full redesign, built on Hyvä from the start.
 
-# Turning Ideas Into Impact.
+### Luma to Hyvä migration
+
+Page by page, keeping your URLs and SEO settings intact.
+
+### Hyvä Checkout
+
+Checkout builds on Hyvä Checkout, alone or with a full project.
+
+### Extension compatibility
+
+Most already support Hyvä; for the rest, we write the integration.
+
+### Support after launch
+
+Ongoing development, upgrades, and speed checks after each release.
+
+## When Hyvä is a good fit, and when to wait
+
+### Good fit: page speed affects your sales and you plan to keep improving the store.
+
+Plan first if your store depends on extensions without Hyvä support yet — that doesn't rule it out, but audit the integration cost before you commit. Already planning to leave Magento? We work on Shopify and WooCommerce too.
+
+## Turning Ideas Into Impact.
 
 Crafting digital experiences that drive results and elevate brands.
 
-# 230
+300+
 
-Projects Delivered
+Digital products delivered
 
-# 20
+2015
 
-Years of Expertise
+Building since
 
-# 183
+183
 
-5-Star Client Reviews
+Five-star client reviews
 
-## Frequently Asked Questions
+## Questions people ask
 
-Are Hyvä Themes suitable for all types of eCommerce businesses?
+Is Ahy Consulting an official Hyvä partner?
 
-What makes Hyvä Themes different from other Magento themes?
+What makes Hyvä different from Magento's default Luma theme?
 
-How does Hyvä impact website loading speed?
+Is Hyvä right for every Magento store?
 
-Is Hyvä compatible with existing Magento extensions?
+Does Hyvä work with our existing Magento extensions?
 
-Can I customize my site's design with Hyvä?
+Will Hyvä make our store faster?
 
-## Are Hyvä Themes suitable for all types of eCommerce businesses?
+Can we keep our own design?
 
-Hyvä Themes are versatile and can be adapted for various types of eCommerce businesses, from small startups to large enterprises. The themes are especially beneficial for businesses looking for a bespoke, high-performance, scalable, and user-friendly online presence.
+Do you build Hyvä Checkout?
 
-## What makes Hyvä Themes different from other Magento themes?
+### Is Ahy Consulting an official Hyvä partner?
 
-Hyvä Themes stand out due to their minimalistic approach, focusing on performance and simplicity. They use less JavaScript and fewer dependencies compared to other themes, resulting in faster load times and a more streamlined development process.
+Yes. Ahy Consulting is an official Hyvä partner and supplier. We build Magento stores on Hyvä Themes and Hyvä Checkout, and move existing Luma stores to Hyvä.
 
-## How does Hyvä impact website loading speed?
+### What makes Hyvä different from Magento's default Luma theme?
 
-Hyvä significantly enhances website loading speed by employing a leaner approach to front-end design, reducing the amount of code and external libraries needed. This leads to quicker page rendering and a more responsive user experience.
+Hyvä replaces Luma's frontend stack (RequireJS, Knockout.js and jQuery) with Tailwind CSS and Alpine.js. Pages load far less JavaScript, so they render faster and are simpler to change.
 
-## Is Hyvä compatible with existing Magento extensions?
+### Is Hyvä right for every Magento store?
 
-Hyvä is designed to be compatible with many Magento extensions. However, since it uses a different approach for front-end design, some extensions may require additional integration work. It's recommended to check compatibility with specific extensions beforehand.
+It suits most stores, from mid-size retailers to large enterprises, and fits best when page speed affects your sales and you plan to keep improving the store. If you rely on many extensions that have no Hyvä support yet, plan that work before you commit.
 
-## Can I customize my site's design with Hyvä?
+### Does Hyvä work with our existing Magento extensions?
 
-Yes, Hyvä offers extensive customization capabilities. It uses Tailwind CSS, which allows for a high degree of flexibility in designing unique and responsive eCommerce websites.
+Many extensions already support Hyvä, either from the vendor or through Hyvä compatibility modules. The rest need integration work. Our audit lists every extension you use and says which ones need work, before the build starts.
 
-## Supercharge Your
-Hyvä Store
+### Will Hyvä make our store faster?
 
-Ready to elevate your storefront?
+Usually, yes. Hyvä ships much less code than Luma, so pages render sooner, especially on phones. How much faster depends on your extensions, images and hosting, so we measure before and after the move.
+
+### Can we keep our own design?
+
+Yes. Hyvä uses Tailwind CSS, so we can rebuild your current design or refresh it during the move. You see the design as a clickable HTML prototype before we build it.
+
+### Do you build Hyvä Checkout?
+
+Yes. We build and customise checkouts on Hyvä Checkout, as part of a Hyvä project or on their own.
+
+## Talk to us
+about Hyvä
+
+Tell us about your store and we'll tell you what a Hyvä move involves for it.
 
 [Contact Us](https://www.ahyconsulting.com/contact)

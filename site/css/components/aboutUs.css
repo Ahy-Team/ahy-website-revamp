@@ -208,10 +208,6 @@
     font-family: var(--ahy-heading-font-tomorrow);
 }
 
-.count::after {
-    content: "+";
-}
-
 .about-counter-box h6 {
     font-size: 1.4rem;
     font-weight: 600;

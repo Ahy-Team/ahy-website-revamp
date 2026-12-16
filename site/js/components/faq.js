@@ -23,6 +23,17 @@
 
         if (!sections.length) return;
 
+        // The handoff package's rebuilt/new pages all use one <h2>
+        // "Questions people ask", with each question as <h3> underneath it,
+        // not its own <h2>, unlike the shared default.
+        const REBUILT_FAQ_PAGES = ["hyva", "branding", "us-clients", "what-is-ahy"];
+        const isRebuiltFaq = REBUILT_FAQ_PAGES.includes(page);
+        const headingTag = isRebuiltFaq ? "h3" : "h2";
+        if (isRebuiltFaq) {
+            const sectionTitleEl = document.querySelector(".faq-section-title");
+            if (sectionTitleEl) sectionTitleEl.textContent = "Questions people ask";
+        }
+
         let activeSection = 0; // Set first section as active dynamically
         let currentHoverIndex = -1;
 
@@ -53,7 +64,7 @@
             contentDiv.className = "faq-accordion-content";
             if (index === activeSection) contentDiv.classList.add("active");
             contentDiv.innerHTML = `
-                <h2 class="faq-content-title">${item.contentTitle}</h2>
+                <${headingTag} class="faq-content-title">${item.contentTitle}</${headingTag}>
                 <div class="faq-content-text">${item.content}</div>
             `;
             contentContainer.appendChild(contentDiv);

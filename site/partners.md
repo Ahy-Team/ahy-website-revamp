@@ -1,8 +1,14 @@
 ---
-title: Partners & Ecosystem | Ahy Consulting
-description: We work with trusted partners across platforms and systems, building an ecosystem focused on long-term thinking, quality, and shared outcomes.
+title: Partners | Ahy Consulting
+description: The platform and technology partners Ahy Consulting works with, including Hyvä, where we are an official partner and supplier.
 canonical: https://www.ahyconsulting.com/partners
 ---
+
+# Partners
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [About](https://www.ahyconsulting.com/about)
+1. Partners
 
 # Partners
 

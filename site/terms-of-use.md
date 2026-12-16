@@ -1,8 +1,13 @@
 ---
 title: Terms of Use | Ahy Consulting
-description: AHY Consulting LLP's Terms of Use govern your access to and use of our websites, applications, software, platforms, and digital services.
+description: The terms that govern your use of Ahy Consulting LLP's websites, applications and services.
 canonical: https://www.ahyconsulting.com/terms-of-use
 ---
+
+# Terms of Use
+
+1. [Home](https://www.ahyconsulting.com/)
+1. Terms of use
 
 # Terms of Use
 

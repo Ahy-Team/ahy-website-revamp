@@ -209,7 +209,8 @@
 }
 
 .card-content, 
-.card-content h1,
+.card-content h2,
+.card-content h3,
 .card-content p {
     overflow-wrap: break-word;
     word-break: break-word;
@@ -268,9 +269,16 @@
         line-height: 1.9;
     }
 
+    /* Fluid, not a fixed value: at this width some pages' H1 text (e.g.
+       "Mobile and cross-platform apps") is long enough that a fixed 3rem
+       (this rule previously set 3rem here -- larger than the 2.6rem used
+       one breakpoint up at 768px, which was itself a pre-existing bug)
+       overflows its own box and gets clipped by the section's overflow:
+       hidden. clamp() keeps short titles close to their old size while
+       shrinking long ones enough to always fit, with no HTML/JS involved. */
     .service-hero-title {
-        font-size: 3rem;
-        line-height: 1.5;
+        font-size: clamp(1.8rem, 9vw, 2.6rem);
+        line-height: 1.3;
     }
 }
 
@@ -283,7 +291,8 @@
     }
 
     .service-hero-title {
-        font-size: 3rem;
+        font-size: clamp(1.6rem, 9.5vw, 2.4rem);
+        line-height: 1.3;
     }
 }
 

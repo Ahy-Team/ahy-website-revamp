@@ -1,0 +1,58 @@
+/* Ahy pronunciation widget. Accent colour uses the site's own brand token;
+   the pale-blue tile/line colours are the deliberate "pronunciation tile"
+   look (matching Google's, in our own drawing) and are kept as-is. */
+.ahy-say {
+  --ahy-say-ink: #1d2433;
+  --ahy-say-muted: #5b6475;
+  --ahy-say-accent: var(--primary-theme-color, #1f5fd6);
+  --ahy-say-size: 120px;          /* tile size, same as Google's pronunciation tile */
+  --ahy-say-tile: #e8f0fe;        /* pale blue face */
+  --ahy-say-neck: #d3e3fd;        /* lighter blue below the jaw */
+  --ahy-say-line: #5b84e0;        /* outline blue */
+  --ahy-say-mouth: #202124;       /* mouth line and inside of the mouth */
+  --ahy-say-bg: #f6f7f9;
+  display: grid;
+  grid-template-columns: var(--ahy-say-size) 1fr;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  max-width: 34rem;
+  padding: 1.25rem;
+  border: 1px solid #dde1e8;
+  border-radius: 12px;
+  background: var(--ahy-say-bg);
+  color: var(--ahy-say-ink);
+}
+@media (max-width: 30rem) {
+  .ahy-say { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}
+.ahy-say__face { width: var(--ahy-say-size); height: var(--ahy-say-size); }
+.ahy-say__mouth { width: 100%; height: 100%; display: block; }
+.ahy-say__mouth .bg { fill: var(--ahy-say-tile); }
+.ahy-say__mouth .jaw { fill: var(--ahy-say-neck); stroke: var(--ahy-say-line); stroke-width: 2.5; }
+.ahy-say__mouth .line { fill: none; stroke: var(--ahy-say-line); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.ahy-say__mouth .chin { stroke: #c9daf8; stroke-width: 5; }
+.ahy-say__mouth .inside { fill: var(--ahy-say-mouth); stroke: var(--ahy-say-mouth); stroke-width: 5; stroke-linejoin: round; }
+.ahy-say__mouth .teeth { fill: #fff; }
+
+.ahy-say__word { margin: 0 0 .25rem; font-size: 1.75rem; line-height: 1.2; letter-spacing: .01em; }
+.ahy-say__word [data-syl] { border-radius: 4px; padding: 0 .1em; transition: background-color .08s, color .08s; }
+.ahy-say__word .stress { font-weight: 700; }
+.ahy-say__word [data-syl].is-active { background: var(--ahy-say-accent); color: #fff; }
+.ahy-say__dot { color: var(--ahy-say-muted); padding: 0 .05em; }
+.ahy-say__ipa { margin: 0 0 .75rem; color: var(--ahy-say-muted); }
+.ahy-say__controls { display: flex; gap: .5rem; flex-wrap: wrap; }
+.ahy-say__controls button {
+  font: inherit; font-size: .95rem; cursor: pointer;
+  min-height: 44px; padding: .5rem 1rem; border-radius: 999px;
+  border: 1px solid var(--ahy-say-accent); background: #fff; color: var(--ahy-say-accent);
+}
+.ahy-say__controls button[aria-pressed="true"],
+.ahy-say__controls button:hover { background: var(--ahy-say-accent); color: #fff; }
+.ahy-say__controls button:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+.ahy-say audio { grid-column: 1 / -1; width: 100%; }
+/* With JS running, the custom buttons replace the native player. Without JS, the native player shows. */
+.ahy-say.is-ready audio { display: none; }
+.ahy-say:not(.is-ready) .ahy-say__controls { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ahy-say__word [data-syl] { transition: none; }
+}

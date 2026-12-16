@@ -1,14 +1,20 @@
 ---
-title: Digital Experience Engineering | Ahy Consulting | Scalable & Innovative Digital Solutions
-description: Ahy Consulting delivers digital experience engineering services, creating scalable, high-performance web and mobile solutions. We design robust architectures and optimize digital systems for seamless user experiences and business impact.
+title: Digital Experience Engineering | Ahy Consulting
+description: Fast, scalable web and mobile front ends for commerce platforms and digital products, designed and engineered by Ahy Consulting.
 canonical: https://www.ahyconsulting.com/digital-experience-engineering
 ---
 
-# Digital Experience
+# Digital Experience Engineering
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. Digital experience engineering
+
+# Digital experience engineering
 
 We build scalable UX and design systems that evolve with AI and growing complexity. By combining usability research with strategic UX engineering, we deliver intuitive, high-performing digital experiences.
 
-# Digital Experience Engineering
+## Digital Experience Engineering
 
 We design frontend systems built for performance, usability, and scale.
 Interfaces are engineered to deliver fast load times, smooth interactions, and consistent experiences across devices.

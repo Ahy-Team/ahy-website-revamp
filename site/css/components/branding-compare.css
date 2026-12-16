@@ -1,0 +1,100 @@
+/* Comparison table (task 06): plain, non-animated section -- a real table
+   doesn't fit inside the fixed-viewport-height tiles-stack-item cards, so
+   this sits in normal document flow right after them. */
+.branding-compare-section {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.branding-compare-container {
+    max-width: 900px;
+    width: 100%;
+}
+
+.branding-compare-container h2 {
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: var(--ahy-weight-bold);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: #ffffff;
+    margin: 0 0 1rem;
+    text-align: center;
+}
+
+.branding-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.branding-compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: var(--ahy-body-font-grandstander);
+}
+
+.branding-compare-table th,
+.branding-compare-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 0.9rem;
+    color: #000000;
+}
+
+.branding-compare-table thead th {
+    background: rgba(0, 0, 0, 0.06);
+    font-weight: 700;
+}
+
+.branding-compare-table tbody th[scope="row"] {
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .branding-compare-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .branding-compare-table,
+    .branding-compare-table tbody,
+    .branding-compare-table tr,
+    .branding-compare-table th,
+    .branding-compare-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .branding-compare-table tr {
+        margin-bottom: 1rem;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .branding-compare-table th,
+    .branding-compare-table td {
+        border: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .branding-compare-table tr > :last-child {
+        border-bottom: none;
+    }
+
+    .branding-compare-table td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+    }
+}
