@@ -6,51 +6,67 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 4rem 2rem;
+    padding: 2rem 2rem;
     text-align: center;
+    overflow: hidden;
 }
 
 .panel-inner {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 1rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 3rem;
+    gap: 0.85rem;
 }
 
 .panel-title {
     color: white;
-    font-size: 3.5rem;
+    font-size: clamp(2.3rem, 1.5rem + 2vw, 3.4rem);
     font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 1rem;
+    line-height: 1.15;
+    margin-bottom: 0.25rem;
     font-family: var(--ahy-heading-font-tomorrow);
 }
 
 .panel-subtitle {
     color: #e8e8e8;
-    font-size: 1.5rem;
-    line-height: 1.4;
+    font-size: clamp(1rem, 0.75rem + 0.6vw, 1.4rem);
+    line-height: 1.3;
     font-family: var(--ahy-heading-font-tomorrow);
     font-weight: var(--ahy-weight-medium);
 }
 
 .panel-text {
     color: #f3f3f3;
-    font-size: 1.4rem;
-    line-height: 1.3;
-    margin-top: 1rem;
+    font-size: clamp(0.8rem, 0.55rem + 0.6vw, 1.1rem);
+    line-height: 1.35;
+    margin-top: 0.5rem;
     font-family: var(--ahy-body-font-grandstander);
     font-weight: var(--ahy-weight-light);
 }
 
+.panel-text-list {
+    width: 100%;
+    text-align: left;
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+    color: #f3f3f3;
+    font-size: clamp(0.8rem, 0.55rem + 0.6vw, 1.1rem);
+    line-height: 1.35;
+    font-family: var(--ahy-body-font-grandstander);
+    font-weight: var(--ahy-weight-light);
+}
+
+.panel-text-list li {
+    margin-bottom: 0.4rem;
+}
+
 .panel-img {
-    margin-top: 2rem;
-    width: 60%;
-    max-width: 400px;
+    margin-top: 0.5rem;
+    width: clamp(120px, 16vw, 230px);
     border-radius: 10px;
 }
 
@@ -87,53 +103,68 @@
     width: 100%;
 }
 
-/* MOBILE - Stack panels with sticky container */
-@media (max-width: 768px) {
-    #section-reveal-wrapper {
-        height: 300vh;
-    }
-
-    #panel-container {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-    }
-}
-
 .third-panel {
     padding: 4rem 1rem;
 }
 
-/* MOBILE */
+/* MOBILE - no pin, no crossfade: plain stacked sections, normal scroll.
+   The pinned/crossfade animation (see sectionReveal.js) is desktop-only;
+   fitting full paragraph copy into a one-screen pinned slide, with a
+   nested scroll area to reach the overflow, fought with the browser's
+   own scroll-anchoring and caused headings to render cut off/hidden
+   (see conversation this was fixed in). Simplest reliable fix: don't
+   pin or crossfade on mobile at all. */
 @media (max-width: 768px) {
-    /* The fixed header (logo + MENU button) overlays the top ~84px of
-       every viewport. This panel is pinned flush to the top on mobile
-       (see #panel-container's position:sticky; top:0 above), and its
-       content was vertically centered in a box shorter than its own
-       content -- so the overflow pushed the title up behind the header
-       instead of only overflowing the (harmless) bottom edge. */
+    #section-reveal-wrapper {
+        height: auto;
+    }
+
+    #panel-container {
+        position: static;
+        min-height: 0;
+        overflow: visible;
+    }
+
     .panel {
-        align-items: flex-start;
-        padding-top: 6rem;
-        padding-bottom: 1.5rem;
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 2.5rem 1.25rem;
+        transform: none !important;
+    }
+
+    .panel-inner {
+        max-height: none;
+        overflow: visible;
+        gap: 1rem;
     }
 
     .panel-title {
-        font-size: 1.5rem;
+        font-size: 1.6rem;
         letter-spacing: 1px;
     }
 
     .panel-subtitle {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
     }
 
-    .panel-text {
+    .panel-text,
+    .panel-text-list {
         font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .adv-card h3.panel-subtitle {
+        font-size: 1.05rem;
+    }
+
+    .adv-card p.panel-text {
+        font-size: 0.95rem;
     }
 
     .panel-img {
-        width: 75%;
-        margin-top: 0.5rem;
+        width: 55%;
+        margin-top: 0.75rem;
     }
 
     .third-panel-margin-top {
@@ -150,13 +181,13 @@
 .card-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
+    gap: 0.75rem;
+    margin-top: 1rem;
 }
 
 .adv-card {
     background: rgb(255 255 255 / 18%);
-    padding: 2rem;
+    padding: 0.85rem 1rem;
     border-radius: 16px;
     backdrop-filter: blur(10px);
     border: 3px solid rgba(255, 255, 255, 0.5);
@@ -169,16 +200,13 @@
 }
 
 .adv-card h3.panel-subtitle {
-    font-size: 1.6rem;
+    font-size: clamp(1rem, 0.75rem + 0.6vw, 1.4rem);
     color: #fff;
 }
 
 .adv-card p.panel-text {
-    font-size: 1.2rem;
     color: #ffffff;
-    line-height: 1.4;
-    font-family: var(--ahy-body-font-grandstander);
-    font-weight: var(--ahy-weight-light);
+    margin-top: 0.35rem;
 }
 
 @media (max-width: 1024px) {
@@ -237,8 +265,8 @@
         display: flex;
         flex-direction: column;
         gap: 0rem;
-        min-height: 300px;
-        justify-content: space-evenly;
+        min-height: 110px;
+        justify-content: center;
     }
 }
 

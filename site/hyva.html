@@ -2097,57 +2097,65 @@ body.loading {
         <section class="panel gradient-green">
             <div class="panel-inner">
                 <h2 class="panel-title">What Hyvä changes in a Magento store</h2>
-                <h3 class="panel-subtitle panel-subtitle-uppercase" role="text">We’re an official Hyvä partner and supplier,
+                <h3 class="panel-subtitle panel-subtitle-uppercase" role="text">We're an official Hyvä partner and supplier,
                     delivering fast, modern Magento builds.</h3>
-                <p class="panel-text" role="text">Hyvä replaces Magento's Luma frontend (RequireJS, Knockout.js, jQuery) with Tailwind CSS and Alpine.js, so pages load faster and the theme is easier to change. Your backend, catalog and integrations stay the same.</p>
+                <p class="panel-text" role="text">Magento's default Luma theme loads RequireJS, Knockout.js and jQuery on every page. Hyvä replaces that frontend with Tailwind CSS and Alpine.js, so each page sends far less JavaScript to the browser.</p>
+                <p class="panel-text" role="text">For your customers, pages appear sooner, especially on phones. For your team, the theme code is smaller and easier to change, so new features take less time to build and test.</p>
+                <p class="panel-text" role="text">The backend stays the same. Your catalog, orders, customers, admin and integrations keep running on Magento as they do today.</p>
 
                 <img src="/assets/technology/hyva-page-img1-resized.webp" alt="Hyvä Theme Image" class="panel-img" height="100%"
                     width="100%" />
             </div>
         </section>
 
-        <!-- PANEL 2: "How a Hyvä project runs" (page-content.html #how-we-work) -->
-        <section class="panel gradient-orange">
-            <div class="panel-inner second-panel-inner">
-                <h2 class="panel-title">How a Hyvä project runs</h2>
-                <h3 class="panel-subtitle panel-subtitle-uppercase" role="text">Audit, plan and design, build, test and launch, then measure.</h3>
-                <p class="panel-text" role="text">We audit your extensions and current page speed, then you review the design as clickable prototypes before we build and test on a staging copy. After launch we measure page speed again and share the results.</p>
-                <img src="/assets/technology/hyva-page-img2-resized.webp" alt="Hyvä Theme Image" class="panel-img" height="100%"
-                    width="100%" />
-            </div>
-        </section>
-
-        <!-- PANEL 3: "What we do with Hyvä" (page-content.html #what-we-do) -->
-        <section class="panel gradient-purple third-panel">
+        <!-- PANEL 2: "What we do with Hyvä" (page-content.html #what-we-do) -->
+        <section class="panel gradient-orange third-panel">
             <div class="panel-inner third-panel-gap">
                 <h2 class="panel-title third-panel-margin-top">What we do with Hyvä</h2>
 
                 <div class="card-grid">
                     <div class="adv-card">
                         <h3 class="panel-subtitle" role="text">New Hyvä storefronts</h3>
-                        <p class="panel-text" role="text">A new store, or a full redesign, built on Hyvä from the start.</p>
+                        <p class="panel-text" role="text">A new Magento store, or a full redesign, built on Hyvä from the start. You review the design as a clickable HTML prototype before we build it.</p>
                     </div>
 
                     <div class="adv-card">
                         <h3 class="panel-subtitle" role="text">Luma to Hyvä migration</h3>
-                        <p class="panel-text" role="text">Page by page, keeping your URLs and SEO settings intact.</p>
+                        <p class="panel-text" role="text">We move your current store from Luma to Hyvä, page type by page type, keeping your URLs, content and SEO settings. You can keep the current design or refresh it during the move.</p>
                     </div>
 
                     <div class="adv-card">
                         <h3 class="panel-subtitle" role="text">Hyvä Checkout</h3>
-                        <p class="panel-text" role="text">Checkout builds on Hyvä Checkout, alone or with a full project.</p>
+                        <p class="panel-text" role="text">Checkout builds and customisation on Hyvä Checkout, as part of a Hyvä project or on their own.</p>
                     </div>
 
                     <div class="adv-card">
                         <h3 class="panel-subtitle" role="text">Extension compatibility</h3>
-                        <p class="panel-text" role="text">Most already support Hyvä; for the rest, we write the integration.</p>
+                        <p class="panel-text" role="text">Many Magento extensions already support Hyvä, through the vendor or a Hyvä compatibility module. For the rest, we write the integration work so the extension works on the new frontend.</p>
                     </div>
 
                     <div class="adv-card">
                         <h3 class="panel-subtitle" role="text">Support after launch</h3>
-                        <p class="panel-text" role="text">Ongoing development, upgrades, and speed checks after each release.</p>
+                        <p class="panel-text" role="text">Ongoing development, Magento and Hyvä upgrades, and speed checks after each release.</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- PANEL 3: "How a Hyvä project runs" (page-content.html #how-we-work) -->
+        <section class="panel gradient-purple">
+            <div class="panel-inner second-panel-inner">
+                <h2 class="panel-title">How a Hyvä project runs</h2>
+                <h3 class="panel-subtitle panel-subtitle-uppercase" role="text">Audit, plan and design, build, test and launch, then measure.</h3>
+                <ol class="panel-text-list" role="text">
+                    <li><strong>Audit.</strong> We list every extension and customisation in your store and mark which ones work with Hyvä, which have a compatibility module, and which need integration work. We record your current page speed so you can compare after launch.</li>
+                    <li><strong>Plan and design.</strong> We agree the scope and order of work. You review the design as clickable HTML prototypes.</li>
+                    <li><strong>Build.</strong> We build the theme and integrate the extensions on a staging copy of your store.</li>
+                    <li><strong>Test and launch.</strong> We test on real devices, check URLs and tracking, then launch.</li>
+                    <li><strong>Measure.</strong> We measure page speed again and share the before and after figures.</li>
+                </ol>
+                <img src="/assets/technology/hyva-page-img2-resized.webp" alt="Hyvä Theme Image" class="panel-img" height="100%"
+                    width="100%" />
             </div>
         </section>
 
@@ -2156,7 +2164,9 @@ body.loading {
             <div class="panel-inner">
                 <h2 class="panel-title">When Hyvä is a good fit, and when to wait</h2>
                 <h3 class="panel-subtitle panel-subtitle-uppercase" role="text">Good fit: page speed affects your sales and you plan to keep improving the store.</h3>
-                <p class="panel-text" role="text">Plan first if your store depends on extensions without Hyvä support yet — that doesn't rule it out, but audit the integration cost before you commit. Already planning to leave Magento? We work on Shopify and WooCommerce too.</p>
+                <p class="panel-text" role="text"><strong>Good fit:</strong> your store runs on Magento 2 or Adobe Commerce, page speed affects your sales, and you plan to keep improving the store over the next few years.</p>
+                <p class="panel-text" role="text"><strong>Plan first:</strong> your store depends on extensions with no Hyvä support yet. That doesn't rule Hyvä out, but the audit should price the integration work before you commit.</p>
+                <p class="panel-text" role="text"><strong>Consider other options:</strong> you are already planning to leave Magento for another platform. Talk to us about the move itself; we work on Shopify and WooCommerce too.</p>
                 <img src="/assets/technology/hyva-page-img3.webp" alt="Hyvä Theme Image" class="panel-img" height="100%"
                     width="100%" style="background-color: white" />
             </div>

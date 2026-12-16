@@ -107,6 +107,19 @@
     color: #000000;
 }
 
+.card-content-desc dt {
+    font-weight: 700;
+    margin-top: 0.75rem;
+}
+
+.card-content-desc dt:first-child {
+    margin-top: 0;
+}
+
+.card-content-desc dd {
+    margin: 0;
+}
+
 .img-wrapper {
     flex-shrink: 0;
     width: 40%;
@@ -132,7 +145,13 @@
     color: #fff;
 }
 
-.card-content p {
+.card-content p,
+.card-content ul,
+.card-content ol,
+.card-content dl,
+.card-content li,
+.card-content dt,
+.card-content dd {
     font-family: var(--ahy-body-font-grandstander);
 }
 
