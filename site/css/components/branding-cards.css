@@ -166,6 +166,14 @@
         min-height: 70vh;
     }
 
+    /* Bullet/numbered lists read as centered, wrapped-under-the-bullet
+       text otherwise -- normal lists need left-aligned text even when
+       everything else on the card is centered. */
+    ul.card-content-desc,
+    ol.card-content-desc {
+        text-align: left;
+    }
+
     .card-content {
         padding: 0;
         width: 95%;
