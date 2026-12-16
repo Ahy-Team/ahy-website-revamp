@@ -94,6 +94,21 @@
     font-weight: 700;
 }
 
+.card-content h3 {
+    font-size: clamp(1.8rem, 3.1vw + 1rem, 2.5rem);
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+}
+
+.card-content-kicker {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: clamp(0.8rem, 0.9vw + 0.4rem, 0.95rem);
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0 0 0.75rem 0;
+}
+
 .role {
     font-weight: 600;
     margin-bottom: 1rem;
@@ -132,7 +147,10 @@
     color: #fff;
 }
 
-.card-content p {
+.card-content p,
+.card-content ul,
+.card-content ol,
+.card-content li {
     font-family: var(--ahy-body-font-grandstander);
 }
 
@@ -209,3 +227,4 @@
         max-width: 100%;
     }
 }
+

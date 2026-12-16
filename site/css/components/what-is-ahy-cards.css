@@ -150,7 +150,9 @@
     color: #fff;
 }
 
-.card-content p {
+.card-content p,
+.card-content ul,
+.card-content li {
     font-family: var(--ahy-body-font-grandstander);
 }
 

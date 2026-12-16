@@ -47,23 +47,10 @@
                 pin: true,
                 anticipatePin: 1,
             });
-        } else {
-            /* MOBILE - Wait until section is in view */
-            gsap.set(".gradient-orange", { xPercent: -100 });
-            gsap.set(".gradient-purple", { xPercent: 100 });
-            gsap.set(".gradient-blue", { yPercent: -100 });
-
-            const sectionReveal = gsap.timeline();
-            sectionReveal.to(".gradient-orange", { xPercent: 0 }).to(".gradient-purple", { xPercent: 0 }).to(".gradient-blue", { yPercent: 0 });
-
-            ScrollTrigger.create({
-                animation: sectionReveal,
-                trigger: "#panel-container",
-                start: "top top",
-                end: "200%",
-                scrub: true,
-            });
         }
+        /* MOBILE: no pin, no crossfade. The panels render as plain stacked
+           sections (see sectionReveal.css's mobile media query) and scroll
+           normally, so there's nothing to animate here. */
     }
 
     if (document.readyState === "loading") {
