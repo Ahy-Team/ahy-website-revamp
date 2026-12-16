@@ -61,4 +61,4 @@ React Application
 
 Let’s build something exceptional.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

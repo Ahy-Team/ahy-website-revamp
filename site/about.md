@@ -116,4 +116,4 @@ Launched new AI-driven and cloud-native service lines.
 
 We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

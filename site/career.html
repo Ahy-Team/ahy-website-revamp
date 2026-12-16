@@ -747,6 +747,19 @@
     text-shadow: 6.2px 5.2px 0 #ec1966dc;
 }
 
+/* Scoped to the 3 new pages (what-is-ahy, branding, us-clients) only --
+   their hero <h1> carries this class in addition to .service-hero-title.
+   The fixed 7rem above overflows and gets clipped at viewport widths
+   around 1280-1440px for longer headings like "Branding for new products
+   and rebrands". Fluid sizing fixes that without touching the base rule
+   every other page still uses. Guarded to >1024px so it doesn't fight
+   with the existing mobile breakpoints below, which are already tuned. */
+@media (min-width: 1025px) {
+    .service-hero-title.hero-title-fluid {
+        font-size: clamp(3rem, 4vw + 1.5rem, 7rem);
+    }
+}
+
 .service-hero-title .letter {
     display: inline-block;
     opacity: 0;
@@ -2082,12 +2095,12 @@ body.loading {
                   <!-- <a href="/contact"><button class="btn-anim">Contact Us</button></a>  -->
                    <a class="contactUs-center-btn"
            href="/contact"
-           data-default="Contact Us"
-           data-hover="Contact Us">
+           data-default="Contact Ahy Consulting"
+           data-hover="Contact Ahy Consulting">
             <!-- Wrapper for Grid Stacking -->
             <div class="contactUs-btn-text-wrapper">
                 <!-- Text inserted via JS -->
-                <noscript>Contact Us</noscript>
+                <noscript>Contact Ahy Consulting</noscript>
             </div>
         </a>   
                 </div>

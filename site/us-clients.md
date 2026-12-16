@@ -18,25 +18,36 @@ Ahy Consulting has worked with clients in the US and Europe since 2017. Our sale
 
 Sales in New Jersey, delivery from Thane, India
 
-Sales office: Long Valley, New Jersey, USA — your first conversations, scoping and proposals. Delivery: Thane, Maharashtra, India — design, engineering, testing and project management. Daily cover: the US morning, every working day. Extended cover: the full US shift, on request and during critical deployments.
+Sales office Long Valley, New Jersey, USA. Your first conversations, scoping and proposals. Delivery Thane, Maharashtra, India. Design, engineering, testing and project management. Daily cover The US morning, every working day. Extended cover The full US shift, on request and during critical deployments.
 
 ## What a working day looks like
 
 Your questions answered before your office opens
 
-Because of the time difference, most build and testing happens while your office is closed, so you start the day with yesterday's work done. The US morning is for calls and decisions with the people doing the work, and for releases you can't afford to get wrong, we cover the full US shift.
+Because of the time difference, most of our build and testing happens while your office is closed. You start the day with the previous day's work done and your questions answered. The US morning is for calls, reviews and decisions, with the people doing the work.
+
+For a launch, a migration or any release you can't afford to get wrong, we cover the entire US shift so the release happens during your business hours with our engineers online.
 
 ## What we help US businesses with
 
 Commerce platforms, AI, branding and apps
 
-Magento (Adobe Commerce) and Hyvä storefronts, Shopify and WooCommerce/WordPress development. AI for commerce: product discovery, pricing and workflow automation with a person approving decisions. Branding for new products, plus React and React Native apps.
+- [Magento (Adobe Commerce) and Hyvä storefronts](https://www.ahyconsulting.com/hyva)
+- [Shopify development and replatforming](https://www.ahyconsulting.com/shopify-development)
+- WooCommerce and WordPress
+- [AI for commerce](https://www.ahyconsulting.com/commerce-ai): product discovery, demand and pricing, and workflow automation with a person approving decisions
+- [Branding for new products and rebrands](https://www.ahyconsulting.com/branding)
+- [React](https://www.ahyconsulting.com/reactjs-development) and [React Native](https://www.ahyconsulting.com/reactnative-development) apps
 
 ## Ahy Consulting in brief
 
 Since 2015, official Hyvä partner and supplier
 
-Founded in 2015. Clients in the US and Europe since 2017. More than 300 digital products and solutions delivered by 2024. 183 five-star client reviews. Official Hyvä partner and supplier.
+- Founded in 2015
+- Clients in the US and Europe since 2017
+- More than 300 digital products and solutions delivered by 2024
+- 183 five-star client reviews
+- Official Hyvä partner and supplier
 
 ## Questions people ask
 
@@ -81,4 +92,4 @@ New Jersey office
 
 Tell us what you're planning, and we'll set up a call in your morning.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

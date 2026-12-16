@@ -46,4 +46,4 @@ Design is more than visuals. It’s about emotion, clarity, and giving users an 
 
 We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.
 
-[Contact Us](https://www.ahyconsulting.com/contact)
+[Contact Ahy Consulting](https://www.ahyconsulting.com/contact)
