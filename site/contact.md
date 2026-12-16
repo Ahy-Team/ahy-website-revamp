@@ -1,10 +1,15 @@
 ---
-title: Contact | Start a Serious Conversation | Ahy Consulting
-description: Start a conversation about your challenges. We partner with teams designing complex commerce and AI systems for long-term impact.
+title: Contact Ahy Consulting
+description: Talk to Ahy Consulting about a commerce platform, an AI system or a rebrand. Offices in Thane, India and Long Valley, New Jersey.
 canonical: https://www.ahyconsulting.com/contact
 ---
 
-# Contact Us
+# Contact Ahy Consulting
+
+1. [Home](https://www.ahyconsulting.com/)
+1. Contact
+
+# Contact Ahy Consulting
 
 We work with organizations facing important digital decisions. Whether planning what comes next, rethinking system foundations, or navigating complexity at scale, we help turn uncertainty into clear, actionable direction.
 

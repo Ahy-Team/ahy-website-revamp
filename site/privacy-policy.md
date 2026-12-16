@@ -1,8 +1,13 @@
 ---
 title: Privacy Policy | Ahy Consulting
-description: AHY Consulting LLP's Privacy Policy explains how we collect, use, disclose, store, and protect your personal information across our websites, applications, and digital services.
+description: How Ahy Consulting LLP collects, uses, stores and protects personal information across our websites, applications and services.
 canonical: https://www.ahyconsulting.com/privacy-policy
 ---
+
+# Privacy Policy
+
+1. [Home](https://www.ahyconsulting.com/)
+1. Privacy policy
 
 # Privacy Policy
 

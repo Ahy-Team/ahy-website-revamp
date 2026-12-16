@@ -124,6 +124,7 @@ i {
         padding: 1.6rem 1.4rem;
         display: flex;
         align-items: center;
+        justify-content: flex-start;
         gap: 1.4rem;
         text-align: left;
     }

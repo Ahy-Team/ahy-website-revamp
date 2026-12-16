@@ -1,10 +1,16 @@
 ---
-title: Design Systems & Usability | Ahy Consulting
-description: Discover how Ahy Consulting creates intuitive design systems and enhances usability across digital products. Our approach ensures consistent, user-friendly experiences that drive engagement and satisfaction.
+title: Design Systems and Usability | Ahy Consulting
+description: Ahy Consulting builds design systems and fixes usability problems, so your sites and apps stay consistent and easy to use as they grow.
 canonical: https://www.ahyconsulting.com/design-systems-usability
 ---
 
-# Design Systems Usability
+# Design Systems and Usability
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. Design systems and usability
+
+# Design systems and usability
 
 We create research-driven, scalable design systems that prioritize usability, accessibility, and performance. Our designs support engineering, AI workflows, and complex business processes, ensuring long-term maintainability.
 

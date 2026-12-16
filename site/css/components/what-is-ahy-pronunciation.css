@@ -1,0 +1,55 @@
+.ahy-pronunciation-section {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1.5rem 3rem;
+}
+
+.ahy-pronunciation-container {
+    max-width: 760px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 16px;
+    padding: 2rem;
+    color: #ffffff;
+    font-family: var(--ahy-body-font-grandstander);
+}
+
+.ahy-pronunciation-container h2 {
+    font-family: var(--ahy-heading-font-tomorrow);
+    font-weight: var(--ahy-weight-bold);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin: 0 0 1rem;
+}
+
+.ahy-pronunciation-container p {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+}
+
+/* The <audio> fallback link (only ever shown if a browser can't render the
+   native player): same unstyled-default-blue issue as the other two sites
+   fixed alongside this one. White text here since the container itself is
+   white-on-dark (rgba(0,0,0,0.5)), unlike the light-card instances. */
+.ahy-pronunciation-container audio a {
+    color: inherit;
+    text-decoration: none;
+    background-image: linear-gradient(#ec1865, #ec1865);
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 2px;
+    padding-bottom: 2px;
+    transition: color 0.25s ease, background-size 0.25s ease;
+}
+
+.ahy-pronunciation-container audio a:hover {
+    background-size: 100% 100%;
+}
+
+.ahy-pronunciation-caption {
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.ahy-pronunciation-container .ahy-say {
+    margin: 1.5rem 0;
+}

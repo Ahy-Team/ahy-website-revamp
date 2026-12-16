@@ -2,18 +2,8 @@
     function numberSpeeksSection() {
         gsap.registerPlugin(ScrollTrigger, SplitText);
 
-        // Calculate years since founding
-        function calculateYearsSinceFounding() {
-            const FOUNDING_YEAR = 2006;
-            const currentYear = new Date().getFullYear();
-            return currentYear - FOUNDING_YEAR;
-        }
-
-        // Update the years counter data-target dynamically
-        const yearsCounter = document.querySelector('#years-counter .stat-number');
-        if (yearsCounter) {
-            yearsCounter.setAttribute('data-target', calculateYearsSinceFounding());
-        }
+        // #years-counter's number (founding year) is static text, not
+        // animated: a year counting up from 0 looks odd.
 
         // ---------- SPLIT TEXT ANIMATION ----------
         const titleSplit = new SplitText(".stats-title", { type: "words, chars" });
@@ -67,7 +57,7 @@
 
         // ---------- STATS COUNT ANIMATION ----------
         function animateNumbers() {
-            document.querySelectorAll(".stat-number").forEach((num) => {
+            document.querySelectorAll(".stat-number-value:not([data-static])").forEach((num) => {
                 let target = +num.dataset.target;
 
                 gsap.fromTo(

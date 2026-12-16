@@ -1,10 +1,15 @@
 ---
-title: Careers at Ahy Consulting | Empowering Innovation and Growth
-description: Join a workplace that values learning, creativity, and meaningful impact. Discover opportunities to grow your career at Ahy Consulting.
+title: Careers at Ahy Consulting
+description: See open roles at Ahy Consulting and what it's like to work on commerce platforms and AI systems with our team.
 canonical: https://www.ahyconsulting.com/career
 ---
 
-# Career
+# Careers at Ahy Consulting
+
+1. [Home](https://www.ahyconsulting.com/)
+1. Careers
+
+# Careers
 
 We work with people who value clarity, ownership, and thoughtful problem-solving. Our environment is built around learning, accountability, and creating systems that have real-world impact beyond short-term delivery.
 

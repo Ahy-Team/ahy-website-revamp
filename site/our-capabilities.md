@@ -1,10 +1,16 @@
 ---
-title: Advanced Systems & AI Infrastructure | Ahy Consulting
-description: AHY engineering capability in distributed systems, AI runtime integration, control plane architecture, secure identity, and enterprise deployment. Built for reliability and validated under stress before production exposure.
+title: Systems and AI Engineering Capabilities | Ahy Consulting
+description: Distributed systems, AI runtime integration, APIs and SDKs, high availability and CI/CD: the engineering Ahy Consulting brings to enterprise platforms.
 canonical: https://www.ahyconsulting.com/our-capabilities
 ---
 
-# Systems and AI
+# Systems and AI Engineering Capabilities
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [About](https://www.ahyconsulting.com/about)
+1. Our capabilities
+
+# Systems and AI engineering
 
 We design and operate distributed systems, AI runtime integration, and system orchestration for regulated, high-stakes environments. We build for enterprise teams in banking, healthcare, and education, where downtime is a business failure.
 

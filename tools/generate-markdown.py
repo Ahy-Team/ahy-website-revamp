@@ -20,7 +20,6 @@ src/mcp.ts) and site/agent-discovery/agent-skills/index.json (Agent Skills
 index; its digests must match the SKILL.md files byte for byte).
 """
 
-import datetime
 import hashlib
 import html
 import json
@@ -247,30 +246,23 @@ def fill_stats(name, markup):
     takes the figures from the same scripts (no second copy to keep in sync):
       aboutUs.js              #counterN .count targets; counter2 = years since
                               FOUNDING_YEAR
-      numberSpeaksSection.js  .stat-number -> its data-target; #years-counter
-                              = years since FOUNDING_YEAR
+      numberSpeaksSection.js  .stat-number-value -> its data-target; #years-counter
+                              is static text, not counted
       research-*.js           .number -> the skill bar's data-percent
     A figure that can't be found is left as is (the checker then flags it).
     """
-    def years(js):
-        m = re.search(r"FOUNDING_YEAR\s*=\s*(\d{4})", _read(js))
-        return str(datetime.date.today().year - int(m.group(1))) if m else None
-
     if name == "aboutUs":
+        # counter2 (founding year) is static text in the markup already, not
+        # animated/counted -- nothing to inject for it here.
         js = _read("js/components/aboutUs.js")
         targets = dict(re.findall(r'id:\s*"#(counter\d) \.count",\s*target:\s*(\d+)', js))
-        targets.setdefault("counter2", years("js/components/aboutUs.js"))
         for cid, value in targets.items():
-            if value:
-                markup = re.sub(r'(id="%s"[\s\S]*?<span class="count">)\d*(</span>)' % cid,
-                                lambda m: m.group(1) + value + m.group(2), markup, count=1)
+            markup = re.sub(r'(id="%s"[\s\S]*?<span class="count">)\d*(</span>)' % cid,
+                            lambda m: m.group(1) + value + m.group(2), markup, count=1)
     elif name == "numberSpeaksSection":
-        markup = re.sub(r'(<h1 class="stat-number" data-target="(\d+)">)\d*(</h1>)',
+        # #years-counter's number is static text already, not animated.
+        markup = re.sub(r'(<span class="stat-number-value" data-target="(\d+)">)\d*(</span>)',
                         lambda m: m.group(1) + m.group(2) + m.group(3), markup)
-        y = years("js/components/numberSpeaksSection.js")
-        if y:
-            markup = re.sub(r'(id="years-counter"[\s\S]*?<h1 class="stat-number"[^>]*>)\d*(</h1>)',
-                            lambda m: m.group(1) + y + m.group(2), markup, count=1)
     elif name in ("research-innovation-third-fold", "research-lab-slider-section"):
         markup = re.sub(r'(data-percent="(\d+)">[\s\S]*?<span class="number">)\d*(</span>)',
                         lambda m: m.group(1) + m.group(2) + m.group(3), markup)
@@ -311,6 +303,16 @@ def fill_faq(name, markup, key):
     if not items:
         return markup
 
+    # The handoff package's rebuilt/new pages (tasks 01, 05, 06, 07) all use
+    # one <h2> "Questions people ask" with each question as <h3> underneath,
+    # not its own <h2> -- unlike every other page's FAQ, which keeps the
+    # shared default. Mirrored in faq.js.
+    REBUILT_FAQ_PAGES = {"hyva", "branding", "us-clients", "what-is-ahy"}
+    heading_tag = "h3" if key in REBUILT_FAQ_PAGES else "h2"
+    if key in REBUILT_FAQ_PAGES:
+        markup = re.sub(r'(<h2 class="faq-section-title">)[^<]*(</h2>)',
+                        r"\1Questions people ask\2", markup, count=1)
+
     nav_items, content_items = [], []
     for i, item in enumerate(items):
         active = " active" if i == 0 else ""
@@ -323,9 +325,9 @@ def fill_faq(name, markup, key):
         content_title = html.escape(item.get("contentTitle", ""))
         content_items.append(
             '<div class="faq-accordion-content%s">'
-            '<h2 class="faq-content-title">%s</h2>'
+            '<%s class="faq-content-title">%s</%s>'
             '<div class="faq-content-text">%s</div></div>'
-            % (active, content_title, item.get("content", ""))
+            % (active, heading_tag, content_title, heading_tag, item.get("content", ""))
         )
 
     markup = re.sub(

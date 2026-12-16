@@ -105,15 +105,11 @@
         }
 
         window.addEventListener("resize", debounce(handleResponsive, 120), { passive: true });
-        function calculateYearsSinceFounding() {
-            const FOUNDING_YEAR = 2006; // Set your company's founding year here
-            const currentYear = new Date().getFullYear();
-            return currentYear - FOUNDING_YEAR;
-        }
         function animateCounters() {
+            // counter2 (founding year) is static text, not animated: a year
+            // counting up from 0 looks odd.
             const counters = [
-                { id: "#counter1 .count", target: 230 },
-                { id: "#counter2 .count", target: calculateYearsSinceFounding()},
+                { id: "#counter1 .count", target: 300 },
                 { id: "#counter3 .count", target: 183 }
             ];
 

@@ -1,7 +1,7 @@
 {
     "hyva": {
-        "title": "Supercharge Your <br><span>Hyvä Store</span>",
-        "subtitle": "Ready to elevate your storefront?",
+        "title": "Talk to us <br><span>about Hyvä</span>",
+        "subtitle": "Tell us about your store and we'll tell you what a Hyvä move involves for it.",
         "button": "Contact Us",
         "bgText": "HYVÄ"
     },
@@ -29,25 +29,25 @@
         "button": "Send Message",
         "bgText": "CONTACT"
     },
-     "services": {
+    "services": {
         "title": "Get In Touch",
         "subtitle": "We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.",
         "button": "Send Message",
         "bgText": "CONTACT"
     },
-     "career": {
+    "career": {
         "title": "Get In Touch",
         "subtitle": "We’d love to hear from you. Whether you’re exploring new opportunities or believe your ideas can help shape meaningful experiences, let’s start a conversation.",
         "button": "Send Message",
         "bgText": "CONTACT"
     },
-     "team": {
+    "team": {
         "title": "Get In Touch",
         "subtitle": "We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer all your questions.",
         "button": "Send Message",
         "bgText": "CONTACT"
     },
-     "partners": {
+    "partners": {
         "title": "Get In Touch",
         "subtitle": "We work with forward-thinking partners who share our commitment to building meaningful, scalable experiences. If you’re looking to collaborate, integrate, or grow together, we’d love to start the conversation..",
         "button": "Send Message",
@@ -130,6 +130,23 @@
         "subtitle": "We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.",
         "button": "Contact Us",
         "bgText": "CONTACT"
+    },
+    "branding": {
+        "title": "Planning a launch <br><span>or a rebrand?</span>",
+        "subtitle": "Tell us what is changing in your business, and we'll tell you what the brand work involves.",
+        "button": "Contact Us",
+        "bgText": "BRANDING"
+    },
+    "us-clients": {
+        "title": "Talk to our <br><span>New Jersey office</span>",
+        "subtitle": "Tell us what you're planning, and we'll set up a call in your morning.",
+        "button": "Contact Us",
+        "bgText": "US"
+    },
+    "what-is-ahy": {
+        "title": "Get in Touch",
+        "subtitle": "We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.",
+        "button": "Contact Us",
+        "bgText": "CONTACT"
     }
 }
-

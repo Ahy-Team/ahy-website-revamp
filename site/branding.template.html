@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+        <script>document.documentElement.classList.add('ahy-js');</script>
+        <!-- Same no-JS visibility fixes as every other page using heroSection,
+             the tiles-stack cards and the FAQ accordion (see services.template.html
+             and hyva.template.html for the same rules). -->
+        <style>
+            html:not(.ahy-js) #smooth-wrapper,
+            html:not(.ahy-js) #smooth-content {
+                overflow: visible !important;
+                overscroll-behavior-y: auto !important;
+            }
+            html:not(.ahy-js) #hero-loader {
+                display: none !important;
+            }
+            html:not(.ahy-js) .line-split-section {
+                opacity: 1 !important;
+            }
+            /* components/branding-cards.html: 3D-pinned cards cross-fading
+               on scroll. GSAP absolutely-positions all cards at the same
+               spot. Without JS they stack directly on top of each other --
+               only the last one in DOM order is visible. Same fix as
+               services.html/ourCapabilities.html. */
+            html:not(.ahy-js) .tiles-stack-wrapper,
+            html:not(.ahy-js) .tiles-stack-list {
+                height: auto !important;
+                display: block !important;
+            }
+            html:not(.ahy-js) .tiles-stack-item {
+                position: static !important;
+                margin: 2rem auto;
+                transform: none !important;
+            }
+            html:not(.ahy-js) .faq-accordion-content {
+                display: block !important;
+                opacity: 1 !important;
+                transform: none !important;
+                margin-bottom: 2rem;
+            }
+        </style>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
+    <title>Branding and Rebranding for Enterprises | Ahy Consulting</title>
+    <link rel="canonical" href="https://www.ahyconsulting.com/branding" />
+    <meta name="description"
+        content="Brand identity, logo design and rebranding for large companies launching a new product or product line, or changing how they look and are positioned." />
+  <meta property="og:title" content="Branding and Rebranding for Enterprises | Ahy Consulting" />
+  <meta property="og:description" content="Brand identity, logo design and rebranding for large companies launching a new product or product line, or changing how they look and are positioned." />
+  <meta name="twitter:title" content="Branding and Rebranding for Enterprises | Ahy Consulting" />
+  <meta name="twitter:description" content="Brand identity, logo design and rebranding for large companies launching a new product or product line, or changing how they look and are positioned." />
+    <!-- Cookie Consent (OrestBida v2) -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.css"
+        as="style" onload="
+                this.onload = null;
+                this.rel = 'stylesheet';
+            " />
+
+    <noscript>
+        <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.css" />
+    </noscript>
+
+    <link rel="preload" href="/css/cookieConsent.css" as="style" />
+    <link rel="stylesheet" href="/css/cookieConsent.css" media="print" onload="this.media = 'all'" />
+
+    <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.js"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        let gaLoaded = false;
+
+        function loadGA() {
+            if (gaLoaded) return;
+            gaLoaded = true;
+
+            const s = document.createElement("script");
+            s.src = "https://www.googletagmanager.com/gtag/js?id=UA-72482257-1";
+            s.async = true;
+            document.head.appendChild(s);
+
+            gtag("js", new Date());
+            gtag("config", "UA-72482257-1", {
+                send_page_view: true,
+            });
+        }
+
+        ["scroll", "click", "mousemove", "touchstart"].forEach((e) => window.addEventListener(e, loadGA, { once: true, passive: true }));
+    </script>
+    <script>
+        window.ASSET_VERSION = Date.now();
+    </script>
+    <!-- Schema.org: sitewide (Organization + WebSite) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.ahyconsulting.com/#organization",
+          "name": "Ahy Consulting",
+          "legalName": "Ahy Consulting LLP",
+          "alternateName": ["AHY Consulting", "A.H.Y. Consulting", "Ahy"],
+          "url": "https://www.ahyconsulting.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://www.ahyconsulting.com/#logo",
+            "url": "https://www.ahyconsulting.com/assets/ahy-favicon.png"
+          },
+          "image": { "@id": "https://www.ahyconsulting.com/#logo" },
+          "description": "Ahy Consulting is a commerce and AI systems partner. Since 2015 we have planned, built and improved the commerce platforms and AI systems businesses run on, across Magento (Adobe Commerce), Shopify, WooCommerce and WordPress, for clients in the US and Europe.",
+          "foundingDate": "2015-09-11",
+          "slogan": "Technology Simplified",
+          "email": "info@ahyconsulting.com",
+          "telephone": "+91-91676-76599",
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "email": "info@ahyconsulting.com",
+              "telephone": "+91-91676-76599",
+              "url": "https://www.ahyconsulting.com/contact",
+              "availableLanguage": ["English", "Hindi"]
+            }
+          ],
+          "address": [
+            {
+              "@type": "PostalAddress",
+              "addressLocality": "Thane",
+              "addressRegion": "Maharashtra",
+              "postalCode": "400601",
+              "addressCountry": "IN"
+            },
+            {
+              "@type": "PostalAddress",
+              "addressLocality": "Long Valley",
+              "addressRegion": "NJ",
+              "addressCountry": "US"
+            }
+          ],
+          "areaServed": ["US", "GB", "EU", "IN"],
+          "knowsAbout": [
+            "Magento", "Adobe Commerce", "Hyvä Themes", "Shopify", "WooCommerce", "WordPress",
+            "React", "React Native", "Composable commerce", "AI in commerce", "Generative AI",
+            "Design systems", "UX design", "Brand identity design"
+          ],
+          "memberOf": {
+            "@type": "ProgramMembership",
+            "programName": "Hyvä Partner Program",
+            "url": "https://www.hyva.io/find-an-agency",
+            "hostingOrganization": { "@type": "Organization", "name": "Hyvä Themes", "url": "https://www.hyva.io/" }
+          },
+          "sameAs": [
+            "https://www.wikidata.org/wiki/Q142464583",
+            "https://www.linkedin.com/company/ahyconsulting",
+            "https://x.com/ahyconsulting",
+            "https://www.facebook.com/ahyconsulting",
+            "https://www.instagram.com/ahyconsulting/",
+            "https://clutch.co/profile/ahy-consulting",
+            "https://www.crunchbase.com/organization/ahy-consulting",
+            "https://github.com/ahyconsulting",
+            "https://stories.ahyconsulting.com/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.ahyconsulting.com/#website",
+          "url": "https://www.ahyconsulting.com/",
+          "name": "Ahy Consulting",
+          "alternateName": "AHY Consulting",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://www.ahyconsulting.com/#organization" }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Schema.org: this page -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.ahyconsulting.com/branding#webpage",
+          "url": "https://www.ahyconsulting.com/branding",
+          "name": "Branding and Rebranding for Enterprises",
+          "description": "Brand identity, logo design and rebranding for large companies launching a new product or product line, or changing how they look and are positioned.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://www.ahyconsulting.com/#website"
+          },
+          "publisher": {
+            "@id": "https://www.ahyconsulting.com/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://www.ahyconsulting.com/branding#breadcrumb"
+          },
+          "mainEntity": {
+            "@id": "https://www.ahyconsulting.com/branding#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.ahyconsulting.com/branding#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.ahyconsulting.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services",
+              "item": "https://www.ahyconsulting.com/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Branding and rebranding",
+              "item": "https://www.ahyconsulting.com/branding"
+            }
+          ]
+        },
+        {
+          "@type": "Service",
+          "@id": "https://www.ahyconsulting.com/branding#service",
+          "name": "Brand identity and rebranding",
+          "serviceType": "Brand identity and rebranding",
+          "description": "Brand identity, logo design and rebranding for large companies launching a new product or product line, or changing how they look and are positioned.",
+          "url": "https://www.ahyconsulting.com/branding",
+          "provider": {
+            "@id": "https://www.ahyconsulting.com/#organization"
+          },
+          "areaServed": [
+            "US",
+            "GB",
+            "EU",
+            "IN"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://www.ahyconsulting.com/branding#faq",
+          "isPartOf": {
+            "@id": "https://www.ahyconsulting.com/branding#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Who is this service for?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Established companies launching a new product or product line, and companies rebranding or changing how they are positioned."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you design logos for startups and small businesses?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually not, and we'll say so up front. A new business gets more from an AI logo generator: a usable logo the same day, for little or no cost. Put the money into your product and your first customers, and come back when the brand has to carry a product line or a new market."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you use AI in brand design?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Designing with AI lets us explore far more directions early. Our designers choose and refine the strongest ones, and you review them as clickable HTML prototypes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What will we see during the project?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Clickable HTML prototypes of the brand on real pages, such as your homepage, a product page and checkout, so you judge it where customers will meet it. Wireframes stay internal."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you build the new brand into our website, store or app?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The same team that designs the brand builds it into Magento (Adobe Commerce), Shopify, WooCommerce, WordPress, React and React Native."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can our own team design part of it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. If your team has the time, we show them how we design with AI so they can explore ideas themselves. We then refine the work and engineer it for production."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+<!-- Preload main CSS asynchronously -->
+    <link rel="preload" href="css/main.css?v=dev" as="style" onload="this.rel = 'stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="css/main.css?v=dev" />
+    </noscript>
+
+    <!-- Preload fonts CSS asynchronously -->
+    <link rel="preload" href="fonts.css" as="style" onload="this.rel = 'stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="fonts.css" />
+    </noscript>
+
+    <!-- Preconnect for Google Fonts (keep in head, not render-blocking) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="/assets/ahy-favicon.png" type="image/png" />
+    <link rel="preload" as="image" href="/assets/ahy-logo.webp" fetchpriority="high" />
+
+    <div data-component="header"></div>
+</head>
+
+<body data-page="branding">
+    <style>
+        .blob-img {
+            width: 100%;
+            height: 100%;
+        }
+        @media (min-width: 768px) {
+            .blob-img {
+                height: auto;
+                width: 100%;
+            }
+        }
+    </style>
+    <div class="gradient-blobs">
+        <video class="blobs-video" src="/assets/video/background-video.mp4" autoplay muted loop playsinline></video>
+        <picture>
+            <source srcset="/assets/blobs-desktop.webp" media="(min-width: 768px)" />
+            <source
+                srcset="/assets/blobs-mobile.webp 1x, /assets/blobs-mobile%401.5x.webp 1.5x, /assets/blobs-mobile%402x.webp 2x"
+                media="(max-width: 767px)" />
+            <img class="blob-img" src="/assets/blobs-desktop.webp" alt="blobs image" width="100%" height="100%" />
+        </picture>
+    </div>
+    <!-- ScrollSmoother wrapper structure -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            <main>
+                <nav aria-label="Breadcrumb" class="ahy-breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li aria-current="page">Branding and rebranding</li>
+                    </ol>
+                </nav>
+                <div data-component="heroSection"></div>
+                <div data-component="branding-cards"></div>
+                <div data-component="branding-compare"></div>
+                <div data-component="faq"></div>
+                <div data-component="contactUsSection"></div>
+            </main>
+            <div data-component="footer"></div>
+        </div>
+    </div>
+
+    <!-- GSAP Scripts -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+    <script defer src="https://unpkg.com/gsap@3.15.1/dist/MorphSVGPlugin.min.js"></script>
+    <script defer src="https://unpkg.com/gsap@3.15.1/dist/Observer.min.js"></script>
+    <script defer src="https://unpkg.com/gsap@3.15.1/dist/SplitText.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/circletype@2.3.0/dist/circletype.min.js"></script>
+    <script defer src="/js/cookieConsent-otherPages.js?v=dev"></script>
+    <div data-component="rotatingBadge"></div>
+
+    <script defer src="/js/componentLoader.js?v=dev"></script>
+    <script defer src="js/main.js"></script>
+</body>
+
+</html>

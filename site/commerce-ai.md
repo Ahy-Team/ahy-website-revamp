@@ -1,10 +1,16 @@
 ---
-title: Commerce & AI | Ahy Consulting | AI-Driven Commerce & Intelligent Automation
-description: Discover how Ahy Consulting integrates AI into commerce systems to automate decision-heavy workflows, enhance merchandising, and provide actionable insights—delivering smarter, scalable business outcomes.
+title: AI for Commerce | Ahy Consulting
+description: Product discovery and recommendations, demand prediction and pricing, and workflow automation with a person approving decisions: AI in commerce by Ahy.
 canonical: https://www.ahyconsulting.com/commerce-ai
 ---
 
-# Commerce AI
+# AI for Commerce
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. AI for commerce
+
+# AI for commerce
 
 We empower brands with AI-driven merchandising, optimized operations, and real-time insights. By automating complex workflows, we reduce manual bottlenecks and enable intelligent, scalable commerce systems.
 

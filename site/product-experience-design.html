@@ -42,10 +42,14 @@
         </style>
 
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
-        <title>Product Experience Design | Ahy Consulting | UX & UI Solutions for Engaging Digital Products</title>
+        <title>Product Experience Design (UX/UI) | Ahy Consulting</title>
         <link rel="canonical" href="https://www.ahyconsulting.com/product-experience-design" />
 
-        <meta name="description" content="Discover Ahy Consulting's product experience design services, creating intuitive, user-centered digital experiences through UX/UI strategy, interaction design, and seamless interfaces that drive engagement and satisfaction." />
+        <meta name="description" content="UX and UI design you review as clickable HTML prototypes, then built by the same team. Product experience design by Ahy Consulting." />
+  <meta property="og:title" content="Product Experience Design (UX/UI) | Ahy Consulting" />
+  <meta property="og:description" content="UX and UI design you review as clickable HTML prototypes, then built by the same team. Product experience design by Ahy Consulting." />
+  <meta name="twitter:title" content="Product Experience Design (UX/UI) | Ahy Consulting" />
+  <meta name="twitter:description" content="UX and UI design you review as clickable HTML prototypes, then built by the same team. Product experience design by Ahy Consulting." />
         <!-- Cookie Consent (OrestBida v2) -->
         <link
             rel="preload"
@@ -858,7 +862,8 @@
 }
 
 .card-content, 
-.card-content h1,
+.card-content h2,
+.card-content h3,
 .card-content p {
     overflow-wrap: break-word;
     word-break: break-word;
@@ -917,9 +922,16 @@
         line-height: 1.9;
     }
 
+    /* Fluid, not a fixed value: at this width some pages' H1 text (e.g.
+       "Mobile and cross-platform apps") is long enough that a fixed 3rem
+       (this rule previously set 3rem here -- larger than the 2.6rem used
+       one breakpoint up at 768px, which was itself a pre-existing bug)
+       overflows its own box and gets clipped by the section's overflow:
+       hidden. clamp() keeps short titles close to their old size while
+       shrinking long ones enough to always fit, with no HTML/JS involved. */
     .service-hero-title {
-        font-size: 3rem;
-        line-height: 1.5;
+        font-size: clamp(1.8rem, 9vw, 2.6rem);
+        line-height: 1.3;
     }
 }
 
@@ -932,7 +944,8 @@
     }
 
     .service-hero-title {
-        font-size: 3rem;
+        font-size: clamp(1.6rem, 9.5vw, 2.4rem);
+        line-height: 1.3;
     }
 }
 
@@ -1613,6 +1626,12 @@ body.loading {
                     <li class="submenu-item">
                         <a href="/team" class="submenu-link">Our Team</a>
                     </li>
+                    <li class="submenu-item">
+                        <a href="/what-is-ahy" class="submenu-link">What is Ahy?</a>
+                    </li>
+                    <li class="submenu-item">
+                        <a href="/us-clients" class="submenu-link">US Clients</a>
+                    </li>
                     <!-- <li class="submenu-item">
                         <a href="/partners" class="submenu-link">Partners</a>
                     </li> -->
@@ -1630,6 +1649,7 @@ body.loading {
                     <li class="submenu-item"><a href="/digital-experience-engineering" class="submenu-link">Digital Experience Engineering</a></li>
                     <li class="submenu-item"><a href="/mobile-multiplatform-apps" class="submenu-link">Mobile & Multi-Platform Apps</a></li>
                     <li class="submenu-item"><a href="/research-innovation" class="submenu-link">Research & Innovation</a></li>
+                    <li class="submenu-item"><a href="/branding" class="submenu-link">Branding</a></li>
 
                     <!-- <li class="submenu-item"><a href="/hyva" class="submenu-link">Hyvä Themes</a></li>
                     <li class="submenu-item"><a href="/shopify-development" class="submenu-link">Shopify</a></li>
@@ -1690,167 +1710,167 @@ body.loading {
 
         <!-- Schema.Org Text -->
         <!-- 1. Website -->
+        <!-- Schema.org: sitewide (Organization + WebSite) -->
         <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
             {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "name": "Ahy Consulting",
-                "alternateName": "eCommerce Website Design Agency",
-                "url": "https://www.ahyconsulting.com/product-experience-design"
-            }
-        </script>
-
-        <!-- 2. Breadcrumb -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://www.ahyconsulting.com/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "product-experience-design",
-                        "item": "https://www.ahyconsulting.com/product-experience-design"
-                    }
-                ]
-            }
-        </script>
-
-        <!-- 3. Dataset -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org/",
-                "@type": "Dataset",
-                "name": "Ahy Consulting",
-                "description": "Magento Development experts, Wordpress Development Experts, Highly Skilled and reliable progressive stack developmeent agency.",
-                "url": "https://www.ahyconsulting.com",
-                "keywords": ["WEB DESIGN > ECOMMERCE > MAGENTO DEVELOPMENT", "WEB DESIGN > ECOMMERCE > WORDPRESS DEVELOPMENT", "WEB DESIGN > CMS > WORDPRESS DEVELOPMENT", "WEB DESIGN > ECOMMERCE > SHOPIFY DEVELOPMENT", "APP DESIGN > MOBILE > PROGRESSIVE WEB APP"],
-                "creator": {
-                    "@type": "Organization",
-                    "url": "https://www.ahyconsulting.com/",
-                    "name": "Ahy Consulting > Website Design and Development Agency",
-                    "contactPoint": {
-                        "@type": "ContactPoint",
-                        "contactType": "customer service",
-                        "telephone": "+91-91-6767-6599",
-                        "email": "harpreet@ahyconsulting.com"
-                    }
-                },
-                "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-                "includedInDataCatalog": {
-                    "@type": "DataCatalog",
-                    "name": "Ahyconsulting.com"
-                },
-                "temporalCoverage": "2015-01-01/2019-12-18",
-                "spatialCoverage": {
-                    "@type": "Place",
-                    "geo": {
-                        "@type": "GeoShape",
-                        "box": "18.0 -65.0 72.0 172.0"
-                    }
+              "@type": "Organization",
+              "@id": "https://www.ahyconsulting.com/#organization",
+              "name": "Ahy Consulting",
+              "legalName": "Ahy Consulting LLP",
+              "alternateName": ["AHY Consulting", "A.H.Y. Consulting", "Ahy"],
+              "url": "https://www.ahyconsulting.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "@id": "https://www.ahyconsulting.com/#logo",
+                "url": "https://www.ahyconsulting.com/assets/ahy-favicon.png"
+              },
+              "image": { "@id": "https://www.ahyconsulting.com/#logo" },
+              "description": "Ahy Consulting is a commerce and AI systems partner. Since 2015 we have planned, built and improved the commerce platforms and AI systems businesses run on, across Magento (Adobe Commerce), Shopify, WooCommerce and WordPress, for clients in the US and Europe.",
+              "foundingDate": "2015-09-11",
+              "slogan": "Technology Simplified",
+              "email": "info@ahyconsulting.com",
+              "telephone": "+91-91676-76599",
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "contactType": "sales",
+                  "email": "info@ahyconsulting.com",
+                  "telephone": "+91-91676-76599",
+                  "url": "https://www.ahyconsulting.com/contact",
+                  "availableLanguage": ["English", "Hindi"]
                 }
-            }
-        </script>
-
-        <!-- 4. Professional Service -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": ["ProfessionalService", "CreativeWork", "Service"],
-                "@id": "https://www.ahyconsulting.com/",
-                "name": "Website Design and Development Agency",
-                "description": "Magento Development experts, Wordpress Development Experts, Highly Skilled and reliable progressive stack developmeent agency.",
-                "image": ["https://www.ahyconsulting.com/img/logo/ahyblacklogo.png", "https://www.ahyconsulting.com/img/team/team-3/harpreet.jpg", "https://www.ahyconsulting.com/img/team/team-3/harisingh.jpg", "https://www.ahyconsulting.com/img/team/team-3/mona.jpg"],
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "Thane",
-                    "addressLocality": "Mumbai",
-                    "addressRegion": "MH",
-                    "postalCode": "400601",
-                    "addressCountry": "IN"
+              ],
+              "address": [
+                {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Thane",
+                  "addressRegion": "Maharashtra",
+                  "postalCode": "400601",
+                  "addressCountry": "IN"
                 },
-                "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 19.1906291,
-                    "longitude": 72.977028
+                {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Long Valley",
+                  "addressRegion": "NJ",
+                  "addressCountry": "US"
+                }
+              ],
+              "areaServed": ["US", "GB", "EU", "IN"],
+              "knowsAbout": [
+                "Magento", "Adobe Commerce", "Hyvä Themes", "Shopify", "WooCommerce", "WordPress",
+                "React", "React Native", "Composable commerce", "AI in commerce", "Generative AI",
+                "Design systems", "UX design", "Brand identity design"
+              ],
+              "memberOf": {
+                "@type": "ProgramMembership",
+                "programName": "Hyvä Partner Program",
+                "url": "https://www.hyva.io/find-an-agency",
+                "hostingOrganization": { "@type": "Organization", "name": "Hyvä Themes", "url": "https://www.hyva.io/" }
+              },
+              "sameAs": [
+                "https://www.wikidata.org/wiki/Q142464583",
+                "https://www.linkedin.com/company/ahyconsulting",
+                "https://x.com/ahyconsulting",
+                "https://www.facebook.com/ahyconsulting",
+                "https://www.instagram.com/ahyconsulting/",
+                "https://clutch.co/profile/ahy-consulting",
+                "https://www.crunchbase.com/organization/ahy-consulting",
+                "https://github.com/ahyconsulting",
+                "https://stories.ahyconsulting.com/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.ahyconsulting.com/#website",
+              "url": "https://www.ahyconsulting.com/",
+              "name": "Ahy Consulting",
+              "alternateName": "AHY Consulting",
+              "inLanguage": "en",
+              "publisher": { "@id": "https://www.ahyconsulting.com/#organization" }
+            }
+          ]
+        }
+        </script>
+
+        <!-- Schema.org: this page -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://www.ahyconsulting.com/product-experience-design#webpage",
+              "url": "https://www.ahyconsulting.com/product-experience-design",
+              "name": "Product Experience Design (UX/UI)",
+              "description": "UX and UI design you review as clickable HTML prototypes, then built by the same team. Product experience design by Ahy Consulting.",
+              "inLanguage": "en",
+              "isPartOf": {
+                "@id": "https://www.ahyconsulting.com/#website"
+              },
+              "publisher": {
+                "@id": "https://www.ahyconsulting.com/#organization"
+              },
+              "breadcrumb": {
+                "@id": "https://www.ahyconsulting.com/product-experience-design#breadcrumb"
+              },
+              "mainEntity": {
+                "@id": "https://www.ahyconsulting.com/product-experience-design#service"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://www.ahyconsulting.com/product-experience-design#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.ahyconsulting.com/"
                 },
-                "telephone": "+91 9167676599",
-                "priceRange": "$$$",
-                "brand": "Ahy Consulting",
-                "sameAs": ["https://www.facebook.com/ahyconsulting", "https://www.twitter.com/ahyconsulting", "https://www.instagram.com/ahyconsulting/", "https://www.linkedin.com/in/ahyharpreet"],
-                "isSimilarTo": [
-                    "https://inchoo.net",
-                    "https://www.absolutewebservices.com/",
-                    "https://www.brainvire.com/",
-                    "https://devtechnosys.com",
-                    "https://www.mobikasa.com",
-                    "https://www.ravedigital.agency",
-                    "https://www.thedroidsonroids.com/",
-                    "https://www.smartsites.com",
-                    "https://nextbigtechnology.com"
-                ],
-                "slogan": "Technology Simplified"
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Services",
+                  "item": "https://www.ahyconsulting.com/services"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Product experience design",
+                  "item": "https://www.ahyconsulting.com/product-experience-design"
+                }
+              ]
+            },
+            {
+              "@type": "Service",
+              "@id": "https://www.ahyconsulting.com/product-experience-design#service",
+              "name": "Product experience design (UX and UI)",
+              "serviceType": "Product experience design (UX and UI)",
+              "description": "UX and UI design you review as clickable HTML prototypes, then built by the same team. Product experience design by Ahy Consulting.",
+              "url": "https://www.ahyconsulting.com/product-experience-design",
+              "provider": {
+                "@id": "https://www.ahyconsulting.com/#organization"
+              },
+              "areaServed": [
+                "US",
+                "GB",
+                "EU",
+                "IN"
+              ]
             }
+          ]
+        }
         </script>
 
-        <!-- 5. Organization -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                "url": "https://www.ahyconsulting.com",
-                "logo": "https://www.ahyconsulting.com/img/logo/ahyblacklogo.png"
-            }
-        </script>
-
-        <!-- 6. FAQPage -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "Is Magento better than WooCommerce?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Magento and WooCommerce are two entirely different systems for one purpose. Magento is recommended for enterprise solutions while WooCommerce suits small to midscale stores."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How much time does it take to build an eCommerce Website?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "You can start selling online in 2 days for a basic store. Custom solutions may take 6–10 weeks."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How to get a website developed for free?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "You can learn HTML, CSS, JavaScript, PHP, and WordPress to build a basic website, but outsourcing lets you focus on your business."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How can I bring my business online?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "With the right advisor, a simple setup may take one week, while complex projects can take several months."
-                        }
-                    }
-                ]
-            }
-        </script>
-    </head>
+<!-- 2. Breadcrumb -->
+<!-- 3. Dataset -->
+<!-- 4. Professional Service -->
+<!-- 5. Organization -->
+<!-- 6. FAQPage -->
+</head>
 
     <body data-page="product-experience-design">
         <style>
@@ -1890,6 +1910,13 @@ body.loading {
         <div id="smooth-wrapper">
             <div id="smooth-content">
                 <main>
+                <nav aria-label="Breadcrumb" class="ahy-breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li aria-current="page">Product experience design</li>
+                    </ol>
+                </nav>
                     <div data-component="heroSection" data-built>
 <!-- Updated: Removed inline styles from hero-loader -->
 <div id="hero-loader">
@@ -1938,7 +1965,7 @@ body.loading {
 
     <div class="line-split-container">
         <div class="hero-big-text-wrapper">
-            <h1 id="service-hero-text" class="service-hero-title shiny-text">Product Design</h1>
+            <h1 id="service-hero-text" class="service-hero-title shiny-text">Product experience design</h1>
         </div>
 
         <p id="hero-subtext" class="line-split-text-hero" role="text">We create enterprise-grade, user-centric designs that are functional, accessible, and built to scale. Our approach blends UX strategy, in-depth research, and thoughtful design thinking to deliver seamless digital experiences that support complex systems.</p>
@@ -1953,7 +1980,7 @@ body.loading {
     <!-- Card 1 -->
     <div class="tiles-stack-item" style="background:#edf7ff">
       <div class="card-content full-width">
-        <h1>Shared Patterns & Components</h1>
+        <h2>Shared Patterns & Components</h2>
         <p class="role">Reusable foundations for consistent experiences</p>
         <p class="card-content-desc">
           We create reusable components and standardized patterns teams can rely on across products.
@@ -1966,7 +1993,7 @@ body.loading {
     <!-- Card 2 -->
     <div class="tiles-stack-item" style="background:#ffeded">
       <div class="card-content full-width">
-        <h1>Design Governance</h1>
+        <h2>Design Governance</h2>
         <p class="role">Clarity, rules, and long-term consistency</p>
         <p class="card-content-desc">
           We define clear guidelines for components, layouts, and interactions.
@@ -1979,7 +2006,7 @@ body.loading {
     <!-- Card 3 -->
     <div class="tiles-stack-item" style="background:#edf0ff">
       <div class="card-content full-width">
-        <h1>Usability Research & UX Strategy</h1>
+        <h2>Usability Research & UX Strategy</h2>
         <p class="role">Design decisions grounded in real workflows</p>
         <p class="card-content-desc">
           We design experiences based on how people actually work, not assumptions.
@@ -1992,7 +2019,7 @@ body.loading {
     <!-- Card 4 -->
     <div class="tiles-stack-item" style="background:#fff0ed">
       <div class="card-content full-width">
-        <h1>Design for Scale & Complexity</h1>
+        <h2>Design for Scale & Complexity</h2>
         <p class="role">Interfaces that remain clear as systems grow</p>
         <p class="card-content-desc">
           We design experiences that stay usable as complexity, workflows, and AI capabilities expand.
@@ -2005,12 +2032,13 @@ body.loading {
     <!-- Card 5 -->
     <div class="tiles-stack-item" style="background:#f0fff6">
       <div class="card-content full-width">
-        <h1>Brand & Scalable Design</h1>
+        <h2>Brand & Scalable Design</h2>
         <p class="role">Consistent identity across products and platforms</p>
         <p class="card-content-desc">
           We translate brand strategy into cohesive visual systems that support usability and recognition.
           Designs are functional, accessible, and optimized for performance across devices.
           Systems remain flexible, maintainable, and ready to evolve with the business.
+          Launching a new product or rebranding? See <a href="/branding">branding and rebranding</a>.
         </p>
       </div>
     </div>
@@ -2059,10 +2087,12 @@ body.loading {
     <div class="ahy-footer-content">
         <div class="ahy-content-wrapper">
             <div class="ahy-social-links">
-                <a href="https://www.instagram.com/ahyconsulting/" class="ahy-social-link" target="_blank">Instagram</a>
-                <a href="https://www.facebook.com/ahyconsulting" class="ahy-social-link" target="_blank">Facebook</a>
-                <a href="https://x.com/ahyconsulting" class="ahy-social-link" target="_blank">Twitter</a>
-                <a href="https://www.linkedin.com/in/ahyharpreet" class="ahy-social-link" target="_blank">LinkedIn</a>
+                <a href="https://www.linkedin.com/company/ahyconsulting" class="ahy-social-link" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://x.com/ahyconsulting" class="ahy-social-link" target="_blank" rel="noopener">X</a>
+                <a href="https://www.instagram.com/ahyconsulting/" class="ahy-social-link" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.facebook.com/ahyconsulting" class="ahy-social-link" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://github.com/ahyconsulting" class="ahy-social-link" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://stories.ahyconsulting.com/" class="ahy-social-link">Blog</a>
             </div>
 
             <div class="ahy-main-row">
@@ -2073,21 +2103,25 @@ body.loading {
 
                 <div class="ahy-contact-info" aria-label="Contact information">
                     <div class="ahy-contact-location">
-                        <span>Mumbai | New Jersey</span>
+                        <span>Thane, India | Long Valley, New Jersey, USA</span>
                     </div>
                     <div class="ahy-contact-email"><a href="mailto:info@ahyconsulting.com">info@ahyconsulting.com</a></div>
                     <div class="ahy-contact-phone">
-                        <a href="tel:+919167676599">(+91) 91 6767 65 99</a>
+                        <a href="tel:+919167676599">+91 91676 76599</a>
                     </div>
                 </div>
             </div>
 
             <div class="ahy-footer-bottom">
                 <span class="ahy-copyright" id="ahy-copyright"></span>
-                <div class="ahy-legal-links">
+                <nav class="ahy-legal-links" aria-label="Footer">
+                    <a href="/what-is-ahy" class="ahy-legal-link">What is Ahy?</a>
+                    <a href="/us-clients" class="ahy-legal-link">US clients</a>
+                    <a href="/branding" class="ahy-legal-link">Branding</a>
+                    <a href="/career" class="ahy-legal-link">Careers</a>
                     <a href="/privacy-policy" class="ahy-legal-link">Privacy Policy</a>
                     <a href="/terms-of-use" class="ahy-legal-link">Terms of Use</a>
-                </div>
+                </nav>
                 <!-- <a href="#" class="ahy-back-to-top" id="ahy-backToTop">Back to Top</a> -->
                 <!-- <p>Back to Top</p> -->
             </div>

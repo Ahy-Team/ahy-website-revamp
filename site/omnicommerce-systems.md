@@ -1,10 +1,16 @@
 ---
-title: OmniCommerce Systems | Ahy Consulting | Unified, Scalable Commerce Solutions
-description: Explore Ahy Consulting’s OmniCommerce Systems approach—unifying commerce across channels, simplifying backend complexity, and delivering scalable, high-performance solutions for businesses at any scale.
+title: Omnichannel Commerce Systems | Ahy Consulting
+description: One commerce system across every channel you sell through, with simpler backend integration. Omnichannel commerce systems by Ahy Consulting.
 canonical: https://www.ahyconsulting.com/omnicommerce-systems
 ---
 
-# Omni Commerce
+# Omnichannel Commerce Systems
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. Omnichannel commerce systems
+
+# Omnichannel commerce systems
 
 We enable brands to unify commerce across all channels, simplifying backend complexity and orchestrating operations. Our systems improve performance, efficiency, and resilience while removing technical friction.
 

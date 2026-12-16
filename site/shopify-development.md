@@ -1,16 +1,22 @@
 ---
-title: Expert Shopify Development Services | Ahy Consulting
-description: Build high-performing Shopify stores with Ahy Consulting’s skilled development team for seamless eCommerce experiences.
+title: Shopify Development | Ahy Consulting
+description: Shopify replatforming, custom development when apps aren't enough, design revamps, UX audits, and BI, ERP and analytics integrations. Shopify since 2012.
 canonical: https://www.ahyconsulting.com/shopify-development
 ---
 
-# Shopify
+# Shopify Development
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. Shopify development
+
+# Shopify development
 
 We design Shopify experiences that balance speed, flexibility, and operational clarity. Our work focuses on building commerce systems that are easy to manage, optimized for conversion, and structured to support growth without introducing technical friction.
 
-## With 12+ years of Shopify expertise, we deliver trusted and mature development practices.
+## Our team has built on Shopify since 2012, and we bring those proven practices to every store.
 
-### Backed by 10+ years of Shopify experience, we use proven practices to build stable, scalable, and future-ready stores.
+### We build Shopify stores that stay stable as your catalogue, traffic and team grow.
 
 ## Replatforming & Custom Development
 
@@ -42,21 +48,21 @@ We integrate your store with BI, ERP, analytics, and other systems to keep data 
 
 Our support plans ensure smooth performance with priority fixes, updates, and ongoing maintenance.
 
-# Turning Ideas Into Impact.
+## Turning Ideas Into Impact.
 
 Crafting digital experiences that drive results and elevate brands.
 
-# 230
+300+
 
-Projects Delivered
+Digital products delivered
 
-# 20
+2015
 
-Years of Expertise
+Building since
 
-# 183
+183
 
-5-Star Client Reviews
+Five-star client reviews
 
 ## Scale Your
 Shopify Store

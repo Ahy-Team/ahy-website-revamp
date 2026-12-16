@@ -1,15 +1,20 @@
 ---
-title: Composable Commerce | Ahy Consulting | Modular & API-First Commerce Solutions
-description: Explore Ahy Consulting's composable commerce solutions, delivering flexible, modular, and API-first architectures that accelerate time-to-market, enhance customer experiences, and integrate best-of-breed commerce components seamlessly.
+title: Composable Commerce | Ahy Consulting
+description: Modular, API-first commerce: Ahy Consulting plans and builds composable commerce systems so you can add or swap parts without rebuilding the store.
 canonical: https://www.ahyconsulting.com/composable-commerce
 ---
 
-# Composable
-Commerce
+# Composable Commerce
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. Composable commerce
+
+# Composable commerce
 
 We design modular commerce architectures that balance flexibility, scale, and maintainability. Our approach allows businesses to adapt across channels and regions, making systems future-ready without locking them into a single platform.
 
-# Composable Commerce
+## Composable Commerce
 
 Flexible, modular architectures designed for evolving commerce ecosystems
 

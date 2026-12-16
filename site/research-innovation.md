@@ -1,24 +1,30 @@
 ---
-title: Research & Innovation Services | Ahy Consulting | Emerging Tech & Digital Solutions
-description: Ahy Consulting drives innovation through research and emerging technologies, delivering advanced digital solutions and insights that enhance products and customer experiences. Explore our research-led approach to digital excellence.
+title: Research and Innovation | Ahy Consulting
+description: How Ahy Consulting tests emerging technology, including AI, before it goes into client products.
 canonical: https://www.ahyconsulting.com/research-innovation
 ---
 
-# Research Innovation
+# Research and Innovation
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. Research and innovation
+
+# Research and innovation
 
 We drive applied innovation through exploration, prototyping, and emerging technologies. Our focus is on practical R&D that transforms ideas into effective systems, bridging cutting-edge research with business impact.
 
-# How we navigate change
+## How we navigate change
 
-# Exploration & Prototyping
+## Exploration & Prototyping
 
 We explore new technologies and prototype rapidly to discover practical solutions that work in real business contexts.
 
-# Applied R&D
+## Applied R&D
 
 Our applied research evaluates solutions in real environments, ensuring every innovation drives tangible business value.
 
-# Operational Relevance
+## Operational Relevance
 
 We test and adapt ideas in real workflows so systems remain effective and scalable as markets and AI evolve.
 
@@ -30,15 +36,15 @@ We test and adapt ideas in real workflows so systems remain effective and scalab
 
 We explore, prototype, and apply research to ensure systems are practical, scalable, and future-ready.
 
-# COMPOSABLE
+## COMPOSABLE
 
-# UNIFIED
+## UNIFIED
 
-# INTELLIGENT
+## INTELLIGENT
 
-# SCALABLE
+## SCALABLE
 
-# Research & Innovation That Deliver Real Value
+## Research & Innovation That Deliver Real Value
 
 We treat research and innovation as practical, applied disciplines. By prototyping, testing, and exploring new ideas in real-world contexts, we ensure every experiment generates tangible value and guides smarter business decisions.
 

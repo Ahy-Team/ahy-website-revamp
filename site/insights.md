@@ -1,14 +1,19 @@
 ---
-title: Insights & Thought Leadership | Ahy Consulting
-description: Explore Ahy Consulting’s insights on digital innovation, eCommerce, design, and technology trends. Stay informed with expert articles, case studies, and industry perspectives.
+title: Insights | Ahy Consulting
+description: Articles from Ahy Consulting on commerce platforms, AI systems, design and engineering, with more on our blog at stories.ahyconsulting.com.
 canonical: https://www.ahyconsulting.com/insights
 ---
 
 # Insights
 
+1. [Home](https://www.ahyconsulting.com/)
+1. Insights
+
+# Insights
+
 Explore articles, expert opinions, and lessons from real-world projects. Gain practical insights that reflect hands-on experience, highlighting what works, what doesn’t, and how to approach complex commerce and AI challenges.
 
-# System Insights in Action
+## System Insights in Action
 
 Lessons from real projects, applied to better systems
 
@@ -30,7 +35,7 @@ Raw observations from projects showing real-world outcomes, constraints, and ope
 
 Actionable insights and reflections that teams can use immediately to improve systems and workflows.
 
-# Insights, Shared as a System
+## Insights, Shared as a System
 
 ## Capture
 

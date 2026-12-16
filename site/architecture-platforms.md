@@ -1,20 +1,26 @@
 ---
-title: Architecture & Platforms Expertise | Ahy Consulting
-description: Explore Ahy Consulting’s approach to building robust digital architectures and scalable platforms. Discover how our technology solutions, integrations, and platform strategies drive seamless user experiences and business growth.
+title: Architecture and Platform Selection | Ahy Consulting
+description: Ahy Consulting plans the commerce and system architecture first, then chooses the platforms that fit it, so the stack can change without a rebuild.
 canonical: https://www.ahyconsulting.com/architecture-platforms
 ---
 
-# Build Platforms
+# Architecture and Platform Selection
+
+1. [Home](https://www.ahyconsulting.com/)
+1. [Services](https://www.ahyconsulting.com/services)
+1. Architecture and platforms
+
+# Architecture and platforms
 
 We design scalable, high-performing architectures guided by strategy, resilience, and long-term growth. Platform choices are framed as architectural decisions that support business outcomes, not as technology showcases.
 
-# Architecture Before Platform Selection
+## Architecture Before Platform Selection
 
 Platforms serve the system, not the other way around
 
 Platform decisions are architectural choices that shape scalability, data flow, and embedded intelligence over time.
 
-# Shopify
+## Shopify
 
 Speed, simplicity, and operational efficiency
 
@@ -22,7 +28,7 @@ Shopify enables fast time to market and scalable commerce while maintaining oper
 
 [Explore](https://www.ahyconsulting.com/shopify-development)
 
-# Hyvä
+## Hyvä
 
 Performance-led frontend transformation
 
@@ -30,7 +36,7 @@ Hyvä modernizes customer experience with faster performance and reduced fronten
 
 [Explore](https://www.ahyconsulting.com/hyva)
 
-# React
+## React
 
 Modular, component-driven interfaces
 
@@ -38,7 +44,7 @@ React ensures maintainable, high-performance interfaces that evolve seamlessly a
 
 [Explore](https://www.ahyconsulting.com/reactjs-development)
 
-# React Native
+## React Native
 
 Cross-platform mobile apps with native performance
 

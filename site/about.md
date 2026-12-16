@@ -1,12 +1,19 @@
 ---
-title: Who We Are | Ahy Consulting | Driven by Innovation, Defined by Quality
-description: Ahy Consulting is a systems partner focused on architecture, AI, and commerce—bringing clarity, judgment, and long-term thinking to complex digital challenges.
+title: About Ahy Consulting | Commerce and AI Systems Partner
+description: Ahy Consulting is a commerce and AI systems partner founded in 2015, with offices in Thane, India and Long Valley, New Jersey. Our milestones and how we work.
 canonical: https://www.ahyconsulting.com/about
 ---
 
-# Who We Are
+# About Ahy Consulting
+
+1. [Home](https://www.ahyconsulting.com/)
+1. About
+
+# About Ahy Consulting
 
 We help businesses improve how they operate, decide, and scale. By aligning strategy, experience, and intelligent systems, we design digital platforms that reduce complexity, enable better decisions, and support sustainable long-term growth.
+
+New to us? Read [what Ahy means and how to say it](https://www.ahyconsulting.com/what-is-ahy), or [how we work with US clients](https://www.ahyconsulting.com/us-clients).
 
 ## Milestones Achieved
 
@@ -99,6 +106,11 @@ Achieved global presence in 15+ countries.
 Launched new AI-driven and cloud-native service lines.
 
 ## For each project, it seems natural to us to...
+
+- 01. Set standards, don't just meet them.
+- 02. Make it beautifully functional.
+- 03. Build experiences.
+- 04. Deliver value and impact.
 
 ## Get In Touch
 

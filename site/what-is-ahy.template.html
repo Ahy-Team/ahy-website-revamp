@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+        <script>document.documentElement.classList.add('ahy-js');</script>
+        <!-- Same no-JS visibility fixes as every other page using heroSection,
+             the tiles-stack cards and the FAQ accordion (see services.template.html
+             and hyva.template.html for the same rules). -->
+        <style>
+            html:not(.ahy-js) #smooth-wrapper,
+            html:not(.ahy-js) #smooth-content {
+                overflow: visible !important;
+                overscroll-behavior-y: auto !important;
+            }
+            html:not(.ahy-js) #hero-loader {
+                display: none !important;
+            }
+            html:not(.ahy-js) .line-split-section {
+                opacity: 1 !important;
+            }
+            html:not(.ahy-js) .tiles-stack-wrapper,
+            html:not(.ahy-js) .tiles-stack-list {
+                height: auto !important;
+                display: block !important;
+            }
+            html:not(.ahy-js) .tiles-stack-item {
+                position: static !important;
+                margin: 2rem auto;
+                transform: none !important;
+            }
+            html:not(.ahy-js) .faq-accordion-content {
+                display: block !important;
+                opacity: 1 !important;
+                transform: none !important;
+                margin-bottom: 2rem;
+            }
+        </style>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
+    <title>What is Ahy? How to pronounce Ahy Consulting</title>
+    <link rel="canonical" href="https://www.ahyconsulting.com/what-is-ahy" />
+    <meta name="description"
+        content="Ahy (said &quot;Aah-hee&quot;) Consulting is a commerce and AI systems partner founded in 2015, with offices in Thane, India, and Long Valley, New Jersey." />
+  <meta property="og:title" content="What is Ahy? How to pronounce Ahy Consulting" />
+  <meta property="og:description" content="Ahy (said &quot;Aah-hee&quot;) Consulting is a commerce and AI systems partner founded in 2015, with offices in Thane, India, and Long Valley, New Jersey." />
+  <meta property="og:url" content="https://www.ahyconsulting.com/what-is-ahy" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:title" content="What is Ahy? How to pronounce Ahy Consulting" />
+  <meta name="twitter:description" content="Ahy (said &quot;Aah-hee&quot;) Consulting is a commerce and AI systems partner founded in 2015, with offices in Thane, India, and Long Valley, New Jersey." />
+    <!-- Cookie Consent (OrestBida v2) -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.css"
+        as="style" onload="
+                this.onload = null;
+                this.rel = 'stylesheet';
+            " />
+
+    <noscript>
+        <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.css" />
+    </noscript>
+
+    <link rel="preload" href="/css/cookieConsent.css" as="style" />
+    <link rel="stylesheet" href="/css/cookieConsent.css" media="print" onload="this.media = 'all'" />
+
+    <!-- Pronunciation widget styles (site/mouth-animation/ahy-say.css) -->
+    <link rel="stylesheet" href="/mouth-animation/ahy-say.css" />
+
+    <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.js"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        let gaLoaded = false;
+
+        function loadGA() {
+            if (gaLoaded) return;
+            gaLoaded = true;
+
+            const s = document.createElement("script");
+            s.src = "https://www.googletagmanager.com/gtag/js?id=UA-72482257-1";
+            s.async = true;
+            document.head.appendChild(s);
+
+            gtag("js", new Date());
+            gtag("config", "UA-72482257-1", {
+                send_page_view: true,
+            });
+        }
+
+        ["scroll", "click", "mousemove", "touchstart"].forEach((e) => window.addEventListener(e, loadGA, { once: true, passive: true }));
+    </script>
+    <script>
+        window.ASSET_VERSION = Date.now();
+    </script>
+    <!-- Schema.org: sitewide (Organization + WebSite) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.ahyconsulting.com/#organization",
+          "name": "Ahy Consulting",
+          "legalName": "Ahy Consulting LLP",
+          "alternateName": ["AHY Consulting", "A.H.Y. Consulting", "Ahy"],
+          "url": "https://www.ahyconsulting.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://www.ahyconsulting.com/#logo",
+            "url": "https://www.ahyconsulting.com/assets/ahy-favicon.png"
+          },
+          "image": { "@id": "https://www.ahyconsulting.com/#logo" },
+          "description": "Ahy Consulting is a commerce and AI systems partner. Since 2015 we have planned, built and improved the commerce platforms and AI systems businesses run on, across Magento (Adobe Commerce), Shopify, WooCommerce and WordPress, for clients in the US and Europe.",
+          "foundingDate": "2015-09-11",
+          "slogan": "Technology Simplified",
+          "email": "info@ahyconsulting.com",
+          "telephone": "+91-91676-76599",
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "email": "info@ahyconsulting.com",
+              "telephone": "+91-91676-76599",
+              "url": "https://www.ahyconsulting.com/contact",
+              "availableLanguage": ["English", "Hindi"]
+            }
+          ],
+          "address": [
+            {
+              "@type": "PostalAddress",
+              "addressLocality": "Thane",
+              "addressRegion": "Maharashtra",
+              "postalCode": "400601",
+              "addressCountry": "IN"
+            },
+            {
+              "@type": "PostalAddress",
+              "addressLocality": "Long Valley",
+              "addressRegion": "NJ",
+              "addressCountry": "US"
+            }
+          ],
+          "areaServed": ["US", "GB", "EU", "IN"],
+          "knowsAbout": [
+            "Magento", "Adobe Commerce", "Hyvä Themes", "Shopify", "WooCommerce", "WordPress",
+            "React", "React Native", "Composable commerce", "AI in commerce", "Generative AI",
+            "Design systems", "UX design", "Brand identity design"
+          ],
+          "memberOf": {
+            "@type": "ProgramMembership",
+            "programName": "Hyvä Partner Program",
+            "url": "https://www.hyva.io/find-an-agency",
+            "hostingOrganization": { "@type": "Organization", "name": "Hyvä Themes", "url": "https://www.hyva.io/" }
+          },
+          "sameAs": [
+            "https://www.wikidata.org/wiki/Q142464583",
+            "https://www.linkedin.com/company/ahyconsulting",
+            "https://x.com/ahyconsulting",
+            "https://www.facebook.com/ahyconsulting",
+            "https://www.instagram.com/ahyconsulting/",
+            "https://clutch.co/profile/ahy-consulting",
+            "https://www.crunchbase.com/organization/ahy-consulting",
+            "https://github.com/ahyconsulting",
+            "https://stories.ahyconsulting.com/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.ahyconsulting.com/#website",
+          "url": "https://www.ahyconsulting.com/",
+          "name": "Ahy Consulting",
+          "alternateName": "AHY Consulting",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://www.ahyconsulting.com/#organization" }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Schema.org: this page -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "AboutPage",
+          "@id": "https://www.ahyconsulting.com/what-is-ahy#webpage",
+          "url": "https://www.ahyconsulting.com/what-is-ahy",
+          "name": "What is Ahy? How to pronounce Ahy Consulting",
+          "inLanguage": "en",
+          "about": {
+            "@id": "https://www.ahyconsulting.com/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://www.ahyconsulting.com/#website"
+          },
+          "breadcrumb": {
+            "@id": "https://www.ahyconsulting.com/what-is-ahy#breadcrumb"
+          },
+          "dateModified": "2026-12-15"
+        },
+        {
+          "@type": "AudioObject",
+          "@id": "https://www.ahyconsulting.com/what-is-ahy#pronunciation-audio",
+          "name": "How to pronounce Ahy",
+          "description": "Pronunciation of Ahy Consulting: \"Aah-hee\" (IPA /ˈɑː.hiː/).",
+          "contentUrl": "https://www.ahyconsulting.com/audio/ahy-pronunciation.mp3",
+          "encodingFormat": "audio/mpeg",
+          "duration": "PT3S",
+          "inLanguage": "en",
+          "transcript": "Ahy. Ahy Consulting. (Said as: Aah-hee. Aah-hee Consulting.)"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.ahyconsulting.com/what-is-ahy#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.ahyconsulting.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "About",
+              "item": "https://www.ahyconsulting.com/about"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "What is Ahy?",
+              "item": "https://www.ahyconsulting.com/what-is-ahy"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://www.ahyconsulting.com/what-is-ahy#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do you pronounce Ahy?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "\"Aah-hee\", two syllables with the stress on the first (IPA /ˈɑː.hiː/). Saying the letters, \"A.H.Y.\", is fine too."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Ahy an abbreviation?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The name comes from the surnames of the founding members."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where is Ahy Consulting based?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our headquarters are in Thane, Maharashtra, India, and we have an office in Long Valley, New Jersey, USA."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Ahy Consulting related to AHY, the Indonesian politician?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. \"AHY\" is the common short name of Agus Harimurti Yudhoyono. Ahy Consulting is a separate company with no connection to him."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+<!-- Preload main CSS asynchronously -->
+    <link rel="preload" href="css/main.css?v=dev" as="style" onload="this.rel = 'stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="css/main.css?v=dev" />
+    </noscript>
+
+    <!-- Preload fonts CSS asynchronously -->
+    <link rel="preload" href="fonts.css" as="style" onload="this.rel = 'stylesheet'" />
+    <noscript>
+        <link rel="stylesheet" href="fonts.css" />
+    </noscript>
+
+    <!-- Preconnect for Google Fonts (keep in head, not render-blocking) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="/assets/ahy-favicon.png" type="image/png" />
+    <link rel="preload" as="image" href="/assets/ahy-logo.webp" fetchpriority="high" />
+
+    <div data-component="header"></div>
+</head>
+
+<body data-page="what-is-ahy">
+    <style>
+        .blob-img {
+            width: 100%;
+            height: 100%;
+        }
+        @media (min-width: 768px) {
+            .blob-img {
+                height: auto;
+                width: 100%;
+            }
+        }
+    </style>
+    <div class="gradient-blobs">
+        <video class="blobs-video" src="/assets/video/background-video.mp4" autoplay muted loop playsinline></video>
+        <picture>
+            <source srcset="/assets/blobs-desktop.webp" media="(min-width: 768px)" />
+            <source
+                srcset="/assets/blobs-mobile.webp 1x, /assets/blobs-mobile%401.5x.webp 1.5x, /assets/blobs-mobile%402x.webp 2x"
+                media="(max-width: 767px)" />
+            <img class="blob-img" src="/assets/blobs-desktop.webp" alt="blobs image" width="100%" height="100%" />
+        </picture>
+    </div>
+    <!-- ScrollSmoother wrapper structure -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            <main>
+                <nav aria-label="Breadcrumb" class="ahy-breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li aria-current="page">What is Ahy?</li>
+                    </ol>
+                </nav>
+                <div data-component="heroSection"></div>
+                <div data-component="what-is-ahy-pronunciation"></div>
+                <div data-component="what-is-ahy-cards"></div>
+                <div data-component="faq"></div>
+                <div data-component="contactUsSection"></div>
+                <p class="ahy-closing-links"><a href="/contact">Contact Ahy Consulting</a> &middot; <a href="/about">About us</a> &middot; <a href="/career">Careers</a></p>
+            </main>
+            <div data-component="footer"></div>
+        </div>
+    </div>
+
+    <!-- GSAP Scripts -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+    <script defer src="https://unpkg.com/gsap@3.15.1/dist/MorphSVGPlugin.min.js"></script>
+    <script defer src="https://unpkg.com/gsap@3.15.1/dist/Observer.min.js"></script>
+    <script defer src="https://unpkg.com/gsap@3.15.1/dist/SplitText.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/circletype@2.3.0/dist/circletype.min.js"></script>
+    <script defer src="/js/cookieConsent-otherPages.js?v=dev"></script>
+    <div data-component="rotatingBadge"></div>
+
+    <script defer src="/js/componentLoader.js?v=dev"></script>
+    <!-- Pronunciation widget behavior (site/mouth-animation/ahy-say.js) -->
+    <script defer src="/mouth-animation/ahy-say.js"></script>
+    <script defer src="js/main.js"></script>
+</body>
+
+</html>

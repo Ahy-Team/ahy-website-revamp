@@ -1,6 +1,6 @@
 ---
-title: Commerce & AI Systems Partner for Impact | Ahy Consulting
-description: Ahy Consulting partners with businesses to design resilient commerce and AI systems—focused on architecture, scale, and long-term outcomes.
+title: Commerce and AI Systems Partner | Ahy Consulting
+description: Ahy Consulting plans, builds and improves commerce platforms and AI systems on Magento, Shopify, WooCommerce and WordPress. Since 2015, in India and the US.
 canonical: https://www.ahyconsulting.com/
 ---
 
@@ -12,23 +12,23 @@ PRO Showreel
 
 OUR CAPABILITIES
 
-230
+300+
 
-Projects Delivered
+Digital products delivered
 
-20
+2015
 
-Years of expertise
+Building since
 
 183
 
-Client Reviews
+Five-star client reviews
 
 Every business challenge requires a different combination of expertise. Explore the capabilities we bring together to design, engineer, modernize, and evolve intelligent digital systems.
 
 [Explore Our Capabilities](https://www.ahyconsulting.com/our-capabilities)
 
-# How We Think
+## How We Think
 
 Technology decisions shape businesses long after implementation is complete. We approach technology as a strategic lever, one that reduces operational drag, enables scale, and creates long-term advantage. Our responsibility is not to push tools or trends, but to design clear, resilient systems that produce clarity, resilience and results.
 
@@ -74,17 +74,17 @@ Technical Architecture
 
 Digital Modernization
 
-# Code. Create. Conquer. Building What's Next
+## Code. Create. Conquer. Building What's Next
 
-# INNOVATION
+## INNOVATION
 
-# TECHNOLOGY
+## TECHNOLOGY
 
-# STRATEGY
+## STRATEGY
 
-# GROWTH
+## GROWTH
 
-# What We Do
+## What We Do
 
 We design digital systems for businesses that think long-term. Through deliberate strategy and disciplined execution, we create platforms built to scale without friction, adapt without disruption, and endure beyond launch. Progress, for us, is measured in longevity, not just speed.
 
