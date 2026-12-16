@@ -14,13 +14,15 @@ canonical: https://www.ahyconsulting.com/branding
 
 We design brand identities for established companies at two moments: launching a new product or product line, and changing how the whole company looks and is positioned. The same team then builds the brand into your website, store and apps.
 
-## Companies launching a new product or line
+Who we work with
+
+### Companies launching a new product or line
 
 A new identity that sits next to the brands you already own
 
 A new product needs its own name, look and voice, and it has to sit next to the brands you already own without confusing your customers or your sales team. We design the new identity and the rules for how it relates to the parent brand.
 
-## Companies rebranding or repositioning
+### Companies rebranding or repositioning
 
 Reworking the identity to fit the business you are now
 
@@ -30,25 +32,37 @@ You have changed what you sell, who you sell to, or where you sell, and your bra
 
 Positioning, identity and rollout, end to end
 
-Positioning, naming, and visual identity: symbol, wordmark, colour, type and imagery. Brand architecture for how a new line relates to your existing brands, plus voice and messaging guidelines. Rollout across your website, store, apps and packaging.
+- Positioning: who the brand is for, what it promises, and how it differs from the alternatives your customers compare it with
+- Naming, for new products and lines
+- Logo and visual identity: symbol, wordmark, colour, type and imagery
+- Brand architecture: how a new product or line relates to your existing brands
+- Voice and messaging guidelines
+- A design system your teams and suppliers can build from
+- Rollout across your website, online store, apps and packaging
 
 ## How we work
 
 Frame the problem, explore with AI, build it in
 
-We agree what the brand must do for the business before anyone draws a logo, then explore directions with AI tools and refine the strongest ones. You review the brand as clickable HTML prototypes of real pages, and the same team builds it into your platform and hands over the design system.
+1. **Frame the problem.** We agree what the brand has to do for the business before anyone draws a logo.
+1. **Explore with AI, decide with people.** We design with AI tools, which lets us explore far more directions in the first weeks than a team could draw by hand. Our designers choose and refine the strongest ones.
+1. **Show it where customers will see it.** You review the brand as clickable HTML prototypes of real pages, such as your homepage, a product page and checkout, so you judge it in use.
+1. **Build it in.** The same team builds the brand into Magento (Adobe Commerce), Shopify, WooCommerce, WordPress, React and React Native.
+1. **Hand over.** Your teams get the guidelines, the design system and the source files. If they want to keep exploring, we show them how we design with AI.
 
 ## Just starting out?
 
 Start with an AI logo generator, come back when you've outgrown it
 
-If your business is new, start with an AI logo generator — usable the same day, for little or no cost. Put the money you save into your product and your first customers, then come back to us when the brand has to carry more: a second line, a new market, or growth past its first look.
+If your business is new and you need a first logo, start with an AI logo generator. You'll have something usable the same day, for little or no cost, and you can change it as you learn what your customers respond to. Put the money you save into your product and your first customers.
+
+Come back to us when the brand has to carry more: a second product line, a new market, or a company that has outgrown its first look.
 
 ## Choosing who designs your brand
 
 Choose Ahy when the brand has to work inside a site, store or app we also build
 
-Short answer: choose Ahy when the brand has to work inside a website, store or app that one team should also build. If you only need brand strategy and guidelines for other suppliers to apply, a specialist brand consultancy may suit you better. See the full comparison below.
+**Short answer:** choose Ahy when the brand has to work inside a website, store or app that one team should also build. If you only need brand strategy and guidelines for other suppliers to apply, a specialist brand consultancy may suit you better.
 
 ## Choosing who designs your brand
 

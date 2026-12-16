@@ -16,43 +16,55 @@ Ahy Consulting is an official Hyvä partner and supplier. We build Magento (Adob
 
 ## What Hyvä changes in a Magento store
 
-### We’re an official Hyvä partner and supplier, delivering fast, modern Magento builds.
+### We're an official Hyvä partner and supplier, delivering fast, modern Magento builds.
 
-Hyvä replaces Magento's Luma frontend (RequireJS, Knockout.js, jQuery) with Tailwind CSS and Alpine.js, so pages load faster and the theme is easier to change. Your backend, catalog and integrations stay the same.
+Magento's default Luma theme loads RequireJS, Knockout.js and jQuery on every page. Hyvä replaces that frontend with Tailwind CSS and Alpine.js, so each page sends far less JavaScript to the browser.
 
-## How a Hyvä project runs
+For your customers, pages appear sooner, especially on phones. For your team, the theme code is smaller and easier to change, so new features take less time to build and test.
 
-### Audit, plan and design, build, test and launch, then measure.
-
-We audit your extensions and current page speed, then you review the design as clickable prototypes before we build and test on a staging copy. After launch we measure page speed again and share the results.
+The backend stays the same. Your catalog, orders, customers, admin and integrations keep running on Magento as they do today.
 
 ## What we do with Hyvä
 
 ### New Hyvä storefronts
 
-A new store, or a full redesign, built on Hyvä from the start.
+A new Magento store, or a full redesign, built on Hyvä from the start. You review the design as a clickable HTML prototype before we build it.
 
 ### Luma to Hyvä migration
 
-Page by page, keeping your URLs and SEO settings intact.
+We move your current store from Luma to Hyvä, page type by page type, keeping your URLs, content and SEO settings. You can keep the current design or refresh it during the move.
 
 ### Hyvä Checkout
 
-Checkout builds on Hyvä Checkout, alone or with a full project.
+Checkout builds and customisation on Hyvä Checkout, as part of a Hyvä project or on their own.
 
 ### Extension compatibility
 
-Most already support Hyvä; for the rest, we write the integration.
+Many Magento extensions already support Hyvä, through the vendor or a Hyvä compatibility module. For the rest, we write the integration work so the extension works on the new frontend.
 
 ### Support after launch
 
-Ongoing development, upgrades, and speed checks after each release.
+Ongoing development, Magento and Hyvä upgrades, and speed checks after each release.
+
+## How a Hyvä project runs
+
+### Audit, plan and design, build, test and launch, then measure.
+
+1. **Audit.** We list every extension and customisation in your store and mark which ones work with Hyvä, which have a compatibility module, and which need integration work. We record your current page speed so you can compare after launch.
+1. **Plan and design.** We agree the scope and order of work. You review the design as clickable HTML prototypes.
+1. **Build.** We build the theme and integrate the extensions on a staging copy of your store.
+1. **Test and launch.** We test on real devices, check URLs and tracking, then launch.
+1. **Measure.** We measure page speed again and share the before and after figures.
 
 ## When Hyvä is a good fit, and when to wait
 
 ### Good fit: page speed affects your sales and you plan to keep improving the store.
 
-Plan first if your store depends on extensions without Hyvä support yet — that doesn't rule it out, but audit the integration cost before you commit. Already planning to leave Magento? We work on Shopify and WooCommerce too.
+**Good fit:** your store runs on Magento 2 or Adobe Commerce, page speed affects your sales, and you plan to keep improving the store over the next few years.
+
+**Plan first:** your store depends on extensions with no Hyvä support yet. That doesn't rule Hyvä out, but the audit should price the integration work before you commit.
+
+**Consider other options:** you are already planning to leave Magento for another platform. Talk to us about the move itself; we work on Shopify and WooCommerce too.
 
 ## Turning Ideas Into Impact.
 

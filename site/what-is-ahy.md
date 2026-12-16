@@ -30,7 +30,7 @@ You can also say the letters, "A.H.Y. Consulting". We answer to both.
 
 ## What does Ahy stand for?
 
-Nothing — it isn't an abbreviation
+Not an abbreviation
 
 Nothing. Ahy isn't an abbreviation. The name comes from the surnames of the founding members.
 
@@ -38,7 +38,13 @@ Nothing. Ahy isn't an abbreviation. The name comes from the surnames of the foun
 
 Commerce platforms, AI in commerce, design and apps
 
-Commerce platforms: Magento on Hyvä, Shopify, WooCommerce and WordPress. AI in commerce: product discovery, pricing and workflow automation with a person approving decisions. Design: UX/UI, branding and rebranding, plus apps in React and React Native. See [our capabilities](https://www.ahyconsulting.com/our-capabilities) for the full list.
+- Commerce platforms: [Magento storefronts on Hyvä](https://www.ahyconsulting.com/hyva), [Shopify](https://www.ahyconsulting.com/shopify-development), WooCommerce and WordPress, including replatforming.
+- [AI in commerce](https://www.ahyconsulting.com/commerce-ai): product discovery and recommendations, demand and pricing, and workflow automation with a person approving the decisions.
+- Integrations with ERP, CRM, accounting and analytics systems.
+- [Design](https://www.ahyconsulting.com/product-experience-design): UX/UI, branding, logo design and rebranding. We design with AI and build clickable HTML prototypes before anything goes into production.
+- Apps in [React](https://www.ahyconsulting.com/reactjs-development) and [React Native](https://www.ahyconsulting.com/reactnative-development).
+
+See [our capabilities](https://www.ahyconsulting.com/our-capabilities) for the full list.
 
 ## Where Ahy is based
 
