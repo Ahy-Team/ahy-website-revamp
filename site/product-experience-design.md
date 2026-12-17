@@ -12,7 +12,7 @@ canonical: https://www.ahyconsulting.com/product-experience-design
 
 # Product experience design
 
-We create enterprise-grade, user-centric designs that are functional, accessible, and built to scale. Our approach blends UX strategy, in-depth research, and thoughtful design thinking to deliver seamless digital experiences that support complex systems.
+We create enterprise-grade, user-centric designs that are functional, accessible, and built to scale. Our approach blends UX strategy, in-depth research, and thoughtful design thinking to deliver seamless digital experiences that support complex systems. Launching a new product or rebranding? See [branding and rebranding](https://www.ahyconsulting.com/branding).
 
 ## Shared Patterns & Components
 
@@ -40,12 +40,10 @@ We design experiences that stay usable as complexity, workflows, and AI capabili
 
 ## Brand & Scalable Design
 
-Consistent identity across products and platforms
-
-We translate brand strategy into cohesive visual systems that support usability and recognition. Designs are functional, accessible, and optimized for performance across devices. Systems remain flexible, maintainable, and ready to evolve with the business. Launching a new product or rebranding? See [branding and rebranding](https://www.ahyconsulting.com/branding).
+We translate brand strategy into cohesive visual systems that support usability and recognition. Designs are functional, accessible, and optimized for performance across devices. Systems remain flexible, maintainable, and ready to evolve with the business.
 
 ## Get in Touch
 
-We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+We work with teams building thoughtful, high-impact products and systems. Whether you're exploring an idea, planning a transformation, or looking for a trusted partner, we'd be glad to start the conversation.
 
 [Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

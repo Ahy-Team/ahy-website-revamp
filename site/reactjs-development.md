@@ -38,7 +38,7 @@ Our support plans provide priority fixes, security updates, and smooth ongoing p
 
 ## Hire React JavaScript Development Experts
 
-We have been working with React JavaScript since 2014, gaining deep insight into its evolution. Our team combines strong technical expertise with a keen sense of product design. We focus on delivering frontend solutions that are optimized, scalable, and high-performing. By blending technical skill with design insight, we ensure every project is robust and efficient. Our goal is to create solutions that are not only functional but also provide an excellent user experience.
+We have been working with React JavaScript since 2015, gaining deep insight into its evolution. Our team combines strong technical expertise with a keen sense of product design. We focus on delivering frontend solutions that are optimized, scalable, and high-performing. By blending technical skill with design insight, we ensure every project is robust and efficient. Our goal is to create solutions that are not only functional but also provide an excellent user experience.
 
 ## Turning Ideas Into Impact.
 
@@ -59,6 +59,6 @@ Five-star client reviews
 ## Build a Powerful
 React Application
 
-Let’s build something exceptional.
+Let's build something exceptional.
 
 [Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

@@ -16,8 +16,6 @@ Ahy Consulting is an official Hyvä partner and supplier. We build Magento (Adob
 
 ## What Hyvä changes in a Magento store
 
-### We're an official Hyvä partner and supplier, delivering fast, modern Magento builds.
-
 Magento's default Luma theme loads RequireJS, Knockout.js and jQuery on every page. Hyvä replaces that frontend with Tailwind CSS and Alpine.js, so each page sends far less JavaScript to the browser.
 
 For your customers, pages appear sooner, especially on phones. For your team, the theme code is smaller and easier to change, so new features take less time to build and test.
@@ -48,8 +46,6 @@ Ongoing development, Magento and Hyvä upgrades, and speed checks after each rel
 
 ## How a Hyvä project runs
 
-### Audit, plan and design, build, test and launch, then measure.
-
 1. **Audit.** We list every extension and customisation in your store and mark which ones work with Hyvä, which have a compatibility module, and which need integration work. We record your current page speed so you can compare after launch.
 1. **Plan and design.** We agree the scope and order of work. You review the design as clickable HTML prototypes.
 1. **Build.** We build the theme and integrate the extensions on a staging copy of your store.
@@ -57,8 +53,6 @@ Ongoing development, Magento and Hyvä upgrades, and speed checks after each rel
 1. **Measure.** We measure page speed again and share the before and after figures.
 
 ## When Hyvä is a good fit, and when to wait
-
-### Good fit: page speed affects your sales and you plan to keep improving the store.
 
 **Good fit:** your store runs on Magento 2 or Adobe Commerce, page speed affects your sales, and you plan to keep improving the store over the next few years.
 

@@ -12,7 +12,7 @@ canonical: https://www.ahyconsulting.com/our-approach
 
 # Our approach
 
-We approach challenges thoughtfully, evaluating trade-offs to craft solutions that fit each business’s unique needs. Rather than one-size-fits-all, we focus on outcomes and systems that scale over time.
+We approach challenges thoughtfully, evaluating trade-offs to craft solutions that fit each business's unique needs. Rather than one-size-fits-all, we focus on outcomes and systems that scale over time.
 
 ## How we navigate change
 
@@ -36,6 +36,6 @@ We focus on outcomes, surface trade-offs, and design adaptable systems that evol
 
 ## Get in Touch
 
-We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+We work with teams building thoughtful, high-impact products and systems. Whether you're exploring an idea, planning a transformation, or looking for a trusted partner, we'd be glad to start the conversation.
 
 [Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

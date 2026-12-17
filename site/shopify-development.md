@@ -26,7 +26,7 @@ We retain your key site features and recommend smart ecommerce upgrades to impro
 
 ### Custom Development
 
-When standard tools aren’t enough, we build custom solutions tailored to your business needs and long-term goals.
+When standard tools aren't enough, we build custom solutions tailored to your business needs and long-term goals.
 
 ## Design revamp & UX audit
 
@@ -68,6 +68,6 @@ Five-star client reviews
 Shopify Store
 with Confidence
 
-Let’s create a commerce experience that performs.
+Let's create a commerce experience that performs.
 
 [Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

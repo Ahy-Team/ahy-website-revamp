@@ -16,21 +16,15 @@ Ahy Consulting has worked with clients in the US and Europe since 2017. Our sale
 
 ## How we're set up
 
-Sales in New Jersey, delivery from Thane, India
-
 Sales office Long Valley, New Jersey, USA. Your first conversations, scoping and proposals. Delivery Thane, Maharashtra, India. Design, engineering, testing and project management. Daily cover The US morning, every working day. Extended cover The full US shift, on request and during critical deployments.
 
 ## What a working day looks like
-
-Your questions answered before your office opens
 
 Because of the time difference, most of our build and testing happens while your office is closed. You start the day with the previous day's work done and your questions answered. The US morning is for calls, reviews and decisions, with the people doing the work.
 
 For a launch, a migration or any release you can't afford to get wrong, we cover the entire US shift so the release happens during your business hours with our engineers online.
 
 ## What we help US businesses with
-
-Commerce platforms, AI, branding and apps
 
 - [Magento (Adobe Commerce) and Hyvä storefronts](https://www.ahyconsulting.com/hyva)
 - [Shopify development and replatforming](https://www.ahyconsulting.com/shopify-development)
@@ -40,8 +34,6 @@ Commerce platforms, AI, branding and apps
 - [React](https://www.ahyconsulting.com/reactjs-development) and [React Native](https://www.ahyconsulting.com/reactnative-development) apps
 
 ## Ahy Consulting in brief
-
-Since 2015, official Hyvä partner and supplier
 
 - Founded in 2015
 - Clients in the US and Europe since 2017

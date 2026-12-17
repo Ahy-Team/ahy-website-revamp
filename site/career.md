@@ -90,6 +90,6 @@ Manage client relationships and internal operations to ensure smooth, on-time pr
 
 ## Get In Touch
 
-We’d love to hear from you. Whether you’re exploring new opportunities or believe your ideas can help shape meaningful experiences, let’s start a conversation.
+We'd love to hear from you. Whether you're exploring new opportunities or believe your ideas can help shape meaningful experiences, let's start a conversation.
 
 [Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

@@ -22,7 +22,7 @@
         const subEl = document.getElementById("hero-subtext");
 
         if (titleEl) titleEl.innerHTML = content.title || "";
-        if (subEl) subEl.textContent = content.subtitle || "";
+        if (subEl) subEl.innerHTML = content.subtitle || "";
     }
 
     function hideLoader() {
