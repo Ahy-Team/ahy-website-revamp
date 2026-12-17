@@ -40,7 +40,7 @@ Innovation is not just about new tech, it's about choosing the right tech, keepi
 
 Creative Head
 
-Design is more than visuals. It’s about emotion, clarity, and giving users an experience they remember one that feels intuitive, purposeful, and human.
+Design is more than visuals. It's about emotion, clarity, and giving users an experience they remember one that feels intuitive, purposeful, and human.
 
 ## Get In Touch
 

@@ -70,6 +70,6 @@ Reliable performance and flexibility reduce operational friction and support lon
 
 ## Get in Touch
 
-We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+We work with teams building thoughtful, high-impact products and systems. Whether you're exploring an idea, planning a transformation, or looking for a trusted partner, we'd be glad to start the conversation.
 
 [Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

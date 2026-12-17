@@ -18,19 +18,13 @@ We design brand identities for established companies at two moments: launching a
 
 ### Companies launching a new product or line
 
-A new identity that sits next to the brands you already own
-
 A new product needs its own name, look and voice, and it has to sit next to the brands you already own without confusing your customers or your sales team. We design the new identity and the rules for how it relates to the parent brand.
 
 ### Companies rebranding or repositioning
 
-Reworking the identity to fit the business you are now
-
 You have changed what you sell, who you sell to, or where you sell, and your brand still describes the old company. We rework the identity and positioning so it fits the business you are now, then roll it out across every place customers meet you.
 
 ## What a brand project covers
-
-Positioning, identity and rollout, end to end
 
 - Positioning: who the brand is for, what it promises, and how it differs from the alternatives your customers compare it with
 - Naming, for new products and lines
@@ -42,8 +36,6 @@ Positioning, identity and rollout, end to end
 
 ## How we work
 
-Frame the problem, explore with AI, build it in
-
 1. **Frame the problem.** We agree what the brand has to do for the business before anyone draws a logo.
 1. **Explore with AI, decide with people.** We design with AI tools, which lets us explore far more directions in the first weeks than a team could draw by hand. Our designers choose and refine the strongest ones.
 1. **Show it where customers will see it.** You review the brand as clickable HTML prototypes of real pages, such as your homepage, a product page and checkout, so you judge it in use.
@@ -52,17 +44,17 @@ Frame the problem, explore with AI, build it in
 
 ## Just starting out?
 
-Start with an AI logo generator, come back when you've outgrown it
-
 If your business is new and you need a first logo, start with an AI logo generator. You'll have something usable the same day, for little or no cost, and you can change it as you learn what your customers respond to. Put the money you save into your product and your first customers.
 
 Come back to us when the brand has to carry more: a second product line, a new market, or a company that has outgrown its first look.
 
 ## Choosing who designs your brand
 
+**Short answer:** choose Ahy when the brand has to work inside a website, store or app that one team should also build. If you only need brand strategy and guidelines for other suppliers to apply, a specialist brand consultancy may suit you better.
+
 Comparison of four ways to get a brand identity
 
-OptionBest forWhat you getWatch out for
+Option Best for What you get Watch out for
 
 Ahy Consulting New products, lines and rebrands that must work across commerce sites and apps Identity, guidelines, design system, and the build on your platforms We don't run large research studies or media campaigns
 

@@ -41,7 +41,7 @@ Reach out to us
 
 [info@ahyconsulting.com](mailto:info@ahyconsulting.com)
 
-[(+91) 91 6767 65 99](tel:+919167676599)
+[+91 91676 76599](tel:+919167676599)
 
 1 of 5
 

@@ -156,6 +156,13 @@ class ToMarkdown(HTMLParser):
         elif tag == "blockquote":
             self.newblock()
             self.out.append("> ")
+        elif tag in ("td", "th"):
+            # Adjacent cells with no whitespace between their tags in the
+            # source ("<th>A</th><th>B</th>") would otherwise run together
+            # ("AB"); a plain space keeps cells readable without a full
+            # Markdown table renderer for the site's one table.
+            if self.out and not self.out[-1].endswith((" ", "\n")):
+                self.emit(" ")
         elif tag in BLOCK:
             self.newblock()
 
@@ -275,7 +282,7 @@ def fill_stats(name, markup):
 JSON_TEXT = {
     "heroSection": ("js/components/hero/hero-section.json", [
         (r'(<h1 id="service-hero-text"[^>]*>)[\s\S]*?(</h1>)', "title", "html"),
-        (r'(<p id="hero-subtext"[^>]*>)[\s\S]*?(</p>)', "subtitle", "text"),
+        (r'(<p id="hero-subtext"[^>]*>)[\s\S]*?(</p>)', "subtitle", "html"),
     ]),
     "contactUsSection": ("js/components/contact/contact-section.json", [
         (r'(<h2 id="contact-title"[^>]*>)[\s\S]*?(</h2>)', "title", "html"),

@@ -30,13 +30,9 @@ You can also say the letters, "A.H.Y. Consulting". We answer to both.
 
 ## What does Ahy stand for?
 
-Not an abbreviation
-
 Nothing. Ahy isn't an abbreviation. The name comes from the surnames of the founding members.
 
 ## What Ahy does
-
-Commerce platforms, AI in commerce, design and apps
 
 - Commerce platforms: [Magento storefronts on Hyvä](https://www.ahyconsulting.com/hyva), [Shopify](https://www.ahyconsulting.com/shopify-development), WooCommerce and WordPress, including replatforming.
 - [AI in commerce](https://www.ahyconsulting.com/commerce-ai): product discovery and recommendations, demand and pricing, and workflow automation with a person approving the decisions.
@@ -48,13 +44,12 @@ See [our capabilities](https://www.ahyconsulting.com/our-capabilities) for the f
 
 ## Where Ahy is based
 
-Thane, India (headquarters) and Long Valley, New Jersey
+- Thane, Maharashtra, India (headquarters)
+- Long Valley, New Jersey, USA
 
-Thane, Maharashtra, India (headquarters), and Long Valley, New Jersey, USA. We've worked with clients in the US and Europe since 2017, and had completed more than 300 digital products and solutions by 2024.
+We've worked with clients in the US and Europe since 2017, and had completed more than 300 digital products and solutions by 2024.
 
 ## Not to be confused with
-
-No connection to the Indonesian politician
 
 "AHY" is also the common short name of Agus Harimurti Yudhoyono, an Indonesian politician. Ahy Consulting has no connection to him.
 

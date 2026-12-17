@@ -11,7 +11,7 @@ canonical: https://www.ahyconsulting.com/insights
 
 # Insights
 
-Explore articles, expert opinions, and lessons from real-world projects. Gain practical insights that reflect hands-on experience, highlighting what works, what doesn’t, and how to approach complex commerce and AI challenges.
+Explore articles, expert opinions, and lessons from real-world projects. Gain practical insights that reflect hands-on experience, highlighting what works, what doesn't, and how to approach complex commerce and AI challenges.
 
 ## System Insights in Action
 
@@ -43,6 +43,6 @@ Document real project learnings and decisions, ensuring insights reflect practic
 
 ## Get in Touch
 
-We work with teams building thoughtful, high-impact products and systems. Whether you’re exploring an idea, planning a transformation, or looking for a trusted partner, we’d be glad to start the conversation.
+We work with teams building thoughtful, high-impact products and systems. Whether you're exploring an idea, planning a transformation, or looking for a trusted partner, we'd be glad to start the conversation.
 
 [Contact Ahy Consulting](https://www.ahyconsulting.com/contact)

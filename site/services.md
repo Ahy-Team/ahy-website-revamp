@@ -45,8 +45,6 @@ We design applications that deliver seamless, consistent experiences across devi
 
 ## Branding and rebranding
 
-Brand identity for new products and companies that have outgrown their first look
-
 Brand identity for new products, product lines and rebrands, built into your site and apps. [See branding and rebranding](https://www.ahyconsulting.com/branding).
 
 ## COMPOSABLE
