@@ -5,11 +5,14 @@
     display: flex;
     justify-content: center;
     padding: 2rem 1.5rem 4rem;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .branding-compare-container {
     max-width: 900px;
     width: 100%;
+    box-sizing: border-box;
 }
 
 .branding-compare-container h2 {

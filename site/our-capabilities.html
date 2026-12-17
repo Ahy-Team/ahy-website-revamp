@@ -739,6 +739,8 @@
 /* Hero Big Text Styles */
 .hero-big-text-wrapper {
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     text-align: center;
     overflow: hidden;
     padding-bottom: 2rem;
@@ -968,6 +970,11 @@
     .service-hero-title {
         font-size: clamp(1.8rem, 9vw, 2.6rem);
         line-height: 1.3;
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        padding: 0 1rem;
+        box-sizing: border-box;
     }
 }
 
@@ -982,6 +989,11 @@
     .service-hero-title {
         font-size: clamp(1.6rem, 9.5vw, 2.4rem);
         line-height: 1.3;
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        padding: 0 1rem;
+        box-sizing: border-box;
     }
 }
 
