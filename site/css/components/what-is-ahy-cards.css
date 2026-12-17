@@ -170,10 +170,20 @@
 
     /* Bullet/numbered lists read as centered, wrapped-under-the-bullet
        text otherwise -- normal lists need left-aligned text even when
-       everything else on the card is centered. */
+       everything else on the card is centered. A paragraph right after
+       one (e.g. "Where Ahy is based") inherits that same centering and,
+       with margins reset to 0 globally, sits with no gap directly under
+       the last bullet -- looks like it continues the list. Match its
+       alignment to the list and give it room to read as its own line. */
     ul.card-content-desc,
     ol.card-content-desc {
         text-align: left;
+    }
+
+    ul.card-content-desc + p.card-content-desc,
+    ol.card-content-desc + p.card-content-desc {
+        text-align: left;
+        margin-top: 0.75rem;
     }
 
     /* "What Ahy does" card only: its 5-item list is longer than any other
