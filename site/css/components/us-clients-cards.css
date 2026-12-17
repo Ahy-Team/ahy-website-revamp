@@ -120,6 +120,34 @@
     margin: 0;
 }
 
+/* Inline links in the card text: same unstyled-default-blue issue as
+   product-design-cards.css's "branding and rebranding" link, same fix. */
+.card-content-desc a[href="/hyva"],
+.card-content-desc a[href="/shopify-development"],
+.card-content-desc a[href="/commerce-ai"],
+.card-content-desc a[href="/branding"],
+.card-content-desc a[href="/reactjs-development"],
+.card-content-desc a[href="/reactnative-development"] {
+    color: inherit;
+    text-decoration: none;
+    background-image: linear-gradient(#ec1865, #ec1865);
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 2px;
+    padding-bottom: 2px;
+    transition: background-size 0.25s ease;
+}
+
+.card-content-desc a[href="/hyva"]:hover,
+.card-content-desc a[href="/shopify-development"]:hover,
+.card-content-desc a[href="/commerce-ai"]:hover,
+.card-content-desc a[href="/branding"]:hover,
+.card-content-desc a[href="/reactjs-development"]:hover,
+.card-content-desc a[href="/reactnative-development"]:hover {
+    color: #ffffff;
+    background-size: 100% 100%;
+}
+
 .img-wrapper {
     flex-shrink: 0;
     width: 40%;
@@ -153,6 +181,23 @@
 .card-content dt,
 .card-content dd {
     font-family: var(--ahy-body-font-grandstander);
+}
+
+/* The sitewide `* { padding: 0 }` reset strips the browser's default list
+   indentation, leaving bullets/numbers flush against the card edge. Restore
+   a normal, readable indent -- same value used across all three card pages
+   (what-is-ahy, branding, us-clients) for consistency. */
+ul.card-content-desc,
+ol.card-content-desc {
+    padding-left: 1.25rem;
+}
+
+.card-content-desc li {
+    margin-bottom: 0.5rem;
+}
+
+.card-content-desc li:last-child {
+    margin-bottom: 0;
 }
 
 @media (max-width: 768px) {
@@ -235,5 +280,95 @@
 
     .card-content-desc {
         max-width: 100%;
+    }
+}
+
+/* Mobile: drop the pinned stacking-card animation (see the matching JS
+   change in us-clients-cards.js). Card content length varies a lot per card,
+   which doesn't suit forcing every card into the same fixed-viewport-height
+   slot -- cards now flow normally, one after another, each sized to its own
+   content. */
+@media (max-width: 768px) {
+    .tiles-stack-wrapper {
+        height: auto;
+    }
+
+    .tiles-stack-title-container {
+        position: static;
+        pointer-events: auto;
+        margin-bottom: 1.5rem;
+    }
+
+    .tiles-stack-list {
+        position: relative;
+        height: auto;
+        flex-direction: column;
+        gap: 2.75rem;
+        padding: 2rem 0;
+    }
+
+    .tiles-stack-item {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        min-height: auto;
+    }
+}
+
+/* Mobile: a numbered "timeline" marker per card, connected by a vertical
+   line -- same visual language as the About page's timelineAbout component
+   (numbered marker on a line, filling solid pink once reached), adapted
+   here to a single centered column instead of a two-column year/content
+   grid. Pure CSS counters + pseudo-elements: no HTML or text content
+   changes. The JS reveal (us-clients-cards.js) adds "card-step-active" to a
+   card's classList the moment its ScrollTrigger fires. */
+@media (max-width: 768px) {
+    .tiles-stack-list {
+        counter-reset: card-step;
+    }
+
+    .tiles-stack-list::before {
+        content: "";
+        position: absolute;
+        top: 22px;
+        bottom: 22px;
+        left: 50%;
+        width: 2px;
+        background: rgba(236, 25, 101, 0.25);
+        transform: translateX(-50%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .tiles-stack-item {
+        counter-increment: card-step;
+    }
+
+    .tiles-stack-item::before {
+        content: counter(card-step, decimal-leading-zero);
+        position: absolute;
+        top: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid #ec1865;
+        color: #ec1865;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--ahy-heading-font-tomorrow);
+        font-weight: 700;
+        font-size: 0.95rem;
+        z-index: 2;
+        transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tiles-stack-item.card-step-active::before {
+        background: #ec1865;
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(236, 25, 101, 0.35);
     }
 }
