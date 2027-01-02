@@ -403,6 +403,10 @@
             #loading-text {
                 margin-top: 1rem;
                 font-size: 1.25rem;
+                /* Must stay wider than the longest phrase on one line
+                   ("ASSEMBLING THE ESSENTIALS" = 391px desktop); see
+                   css/components/preloader.css */
+                width: min(420px, 90vw);
                 color: #4b5563;
                 font-weight: var(--ahy-weight-semibold, 600);
                 letter-spacing: 0.1em;
@@ -503,6 +507,20 @@
         <link rel="stylesheet" href="/css/main.css?v=dev" media="print" onload="this.media = 'all'" />
         <noscript>
             <link rel="stylesheet" href="/css/main.css?v=dev" />
+        </noscript>
+
+        <!-- Fonts. css/main.css already pulls fonts.css in via @import, but that
+             hides the @font-face rules behind two serial round trips
+             (html -> main.css -> fonts.css -> woff2). The font then lands late,
+             font-display: swap re-wraps the hero copy and causes layout shift.
+             Linking fonts.css here, and preloading the two faces used above the
+             fold, starts the font bytes immediately instead. Every other page
+             already links fonts.css this way; index was the only one that did not. -->
+        <link rel="preload" href="/fonts/TuskerGrotesk-7600Semibold.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts.css" as="style" onload="this.rel = 'stylesheet'" />
+        <noscript>
+            <link rel="stylesheet" href="/fonts.css" />
         </noscript>
 
         <link rel="icon" href="/assets/ahy-favicon.png" type="image/png" />
@@ -1162,6 +1180,15 @@
     font-size: 78px;
     font-weight: var(--ahy-weight-semibold);
     font-family: var(--ahy-body-font-grandstander);
+}
+
+/* The showreel year ("2025 - 2026") is injected by js/components/hero.js after
+   load. An empty <p> generates no line box, so filling it would grow the video
+   title and shift the hero. A non-breaking space reserves exactly one line box
+   at the element's own line-height; it disappears the moment JS sets the text. */
+#showreel-year-mobile:empty::before,
+#showreel-year-desktop:empty::before {
+    content: "\00a0";
 }
 
 /* ===========================================

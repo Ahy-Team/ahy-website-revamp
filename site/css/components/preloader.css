@@ -27,8 +27,14 @@
 }
 
 #loading-text {
-    margin-top: 1rem; 
+    margin-top: 1rem;
     font-size: 1.25rem;
+    /* Fixed width so swapping between loading phrases of different lengths
+       doesn't change this element's shrink-to-fit width and re-center it
+       horizontally each time. Must stay wider than the longest phrase on one
+       line -- "ASSEMBLING THE ESSENTIALS" measures 391px on desktop -- or the
+       phrase wraps and the height change causes a worse vertical shift. */
+    width: min(420px, 90vw);
     color: #4b5563;
     font-weight: var(--ahy-weight-semibold, 600);
     letter-spacing: 0.1em;
