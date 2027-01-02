@@ -7,6 +7,14 @@ html, body {
     overscroll-behavior-y: auto !important; /* Allow pull-to-refresh */
 }
 
+/* Reserve scrollbar space permanently so the preloader's overflow:hidden -> auto
+   toggle (see index.template.html) never changes the viewport width and causes
+   a layout shift once loading completes. */
+html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+}
+
 #smooth-wrapper, #smooth-content {
     touch-action: pan-y pinch-zoom !important;
     overscroll-behavior-y: contain; /* Prevent double-bounce but allow refresh */
